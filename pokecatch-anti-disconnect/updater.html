@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-scheme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>伊布助手 · 一键覆盖安装</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0e1118;
+    --card: #1b1f2b;
+    --card2: #222735;
+    --line: #2c3242;
+    --text: #e8ecf4;
+    --muted: #9aa4b8;
+    --faint: #6f7a90;
+    --green: #3ddc84;
+    --gold: #ffcb05;
+    --warn: #ffd479;
+    --danger: #ff9a9a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 18px 60px;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.7 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 6px; letter-spacing: .4px; }
+  h1 b { color: var(--gold); }
+  .sub { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin: 0 0 14px;
+  }
+  .ver { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 15px; }
+  .ver .from { color: var(--muted); }
+  .ver .to { color: var(--green); font-weight: 700; }
+  .ver .arrow { color: var(--faint); }
+  .notes { margin: 10px 0 0; padding: 10px 12px; background: var(--card2); border-radius: 8px;
+    color: #cdd5e4; font-size: 13px; white-space: pre-wrap; }
+  .notes:empty { display: none; }
+  .step { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; }
+  .step + .step { border-top: 1px dashed var(--line); }
+  .num {
+    flex: 0 0 22px; height: 22px; border-radius: 50%; background: #2c3446; color: var(--muted);
+    font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    margin-top: 3px;
+  }
+  .step.on .num { background: rgba(61,220,132,.18); color: var(--green); }
+  .step-main { flex: 1 1 auto; min-width: 0; }
+  .step-t { font-weight: 600; margin-bottom: 6px; }
+  .step-d { color: var(--muted); font-size: 12.5px; }
+  button {
+    font: inherit; font-size: 13px; padding: 8px 16px; border-radius: 8px; cursor: pointer;
+    border: 1px solid #3b4458; background: #2c3446; color: var(--text);
+  }
+  button:hover:not(:disabled) { background: #343d52; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button.primary {
+    background: linear-gradient(180deg, #43e08c, #2fae6a); color: #0e1512;
+    border-color: #2fae6a; font-weight: 700;
+  }
+  button.primary:hover:not(:disabled) { background: linear-gradient(180deg, #52eda0, #34bd75); }
+  .picked { color: var(--green); font-size: 12.5px; margin-left: 8px; }
+  .picked.bad { color: var(--danger); }
+  .bar { height: 8px; background: #12161f; border-radius: 6px; overflow: hidden; margin: 12px 0 6px; }
+  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #3ddc84, #7ef0b3); transition: width .18s; }
+  .bar-t { color: var(--muted); font-size: 12.5px; }
+  #log {
+    margin: 10px 0 0; padding: 0; list-style: none; max-height: 220px; overflow: auto;
+    font: 12px/1.65 ui-monospace, Consolas, "Courier New", monospace; color: var(--muted);
+    background: #12161f; border-radius: 8px; padding: 10px 12px;
+  }
+  #log:empty { display: none; }
+  #log li { white-space: pre-wrap; word-break: break-all; }
+  #log li.ok { color: var(--green); }
+  #log li.warn { color: var(--warn); }
+  #log li.err { color: var(--danger); }
+  .msg { margin: 12px 0 0; padding: 10px 12px; border-radius: 8px; font-size: 13px; border-left: 3px solid var(--line); background: var(--card2); }
+  .msg.ok { color: var(--green); border-left-color: var(--green); }
+  .msg.warn { color: var(--warn); border-left-color: #6b5a10; }
+  .msg.err { color: var(--danger); border-left-color: #7a2b2b; }
+  .msg:empty { display: none; }
+  details.fold { margin-top: 12px; }
+  details.fold > summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  details.fold > div { margin-top: 8px; color: #cdd5e4; font-size: 13px; }
+  ol { margin: 8px 0 0; padding-left: 22px; }
+  ol li { margin: 4px 0; }
+  code { background: #12161f; padding: 1px 5px; border-radius: 4px; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; }
+  a { color: #8fc4f0; }
+  .foot { color: var(--faint); font-size: 12px; margin-top: 22px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>伊布助手 · <b id="mode-title">一键覆盖安装</b></h1>
+  <p class="sub" id="mode-sub">把新版直接装进去：浏览器能写文件夹时（电脑 Chrome / Edge）自动写进插件文件夹并刷新游戏页；不能时（手机上的 Kiwi / 狐猴等）自动换成「下载 zip → 打开扩展管理重新导入」这一步。</p>
+
+  <div class="card">
+    <div class="ver">
+      <span class="from">当前安装 v<span id="cur-ver">—</span></span>
+      <span class="arrow">→</span>
+      <span class="to" id="new-ver">—</span>
+    </div>
+    <div class="notes" id="notes"></div>
+  </div>
+
+  <div class="card" id="card-apply">
+    <div class="step" id="step1">
+      <span class="num">1</span>
+      <div class="step-main">
+        <div class="step-t">选一次插件文件夹<span class="picked" id="dir-name"></span></div>
+        <div class="step-d">选你现在在 <code>chrome://extensions</code> 里加载的那个 <code>pokecatch-anti-disconnect</code> 文件夹本身（里面要有 <code>manifest.json</code>）。选一次就记住了，以后升级不用再选。</div>
+        <div style="margin-top:8px"><button id="btn-pick" type="button">选择插件文件夹…</button></div>
+      </div>
+    </div>
+    <div class="step" id="step2">
+      <span class="num">2</span>
+      <div class="step-main">
+        <div class="step-t">开始覆盖安装</div>
+        <div class="step-d">下载新版压缩包 → 校验 → 逐个文件写进上面的文件夹 → 重载插件 → 刷新游戏页。</div>
+        <div style="margin-top:8px"><button id="btn-apply" class="primary" type="button" disabled>开始覆盖安装</button></div>
+        <div class="bar"><i id="bar"></i></div>
+        <div class="bar-t" id="bar-t">待开始</div>
+      </div>
+    </div>
+    <p class="msg" id="msg"></p>
+    <ul id="log"></ul>
+  </div>
+
+  <!-- v1.151：这张卡不再按设备藏起来（以前手机上整块换成下载卡，玩家以为功能被砍了）。
+       现在一键卡和下载卡都常显：能写文件夹就走上半张，不能就走这张，
+       并且这张卡多一颗「打开扩展管理」——把「下载 → 导入」压成两步点。 -->
+  <div class="card" id="card-mobile">
+    <div class="step-t" id="mob-title">没有写文件夹能力时：下载 zip → 打开扩展管理重新导入</div>
+    <div class="step-d" id="mob-desc">这不叫「不能用」——只是这台浏览器没给网页写文件夹的权限（File System Access API）。手机上的 Kiwi / 狐猴本来也是直接加载压缩包的，所以更新就是：下新版 zip，再导入一次。</div>
+    <div style="margin:12px 0 0; display:flex; gap:8px; flex-wrap:wrap">
+      <button id="btn-zip-mobile" class="primary" type="button">下载新版本压缩包</button>
+      <button id="btn-open-ext" type="button">打开扩展管理</button>
+    </div>
+    <p style="margin:10px 0 0" class="step-d">直链：<a id="zip-link-m" href="#" target="_blank" rel="noreferrer">（更新源里还没填 download_url）</a></p>
+    <ol style="margin-top:12px">
+      <li>点「下载新版本压缩包」把新版 zip 存到本机（记一下下载目录）。</li>
+      <li>点「打开扩展管理」（或手动进 <code>chrome://extensions</code>），用「从文件安装 / 导入扩展」选刚下的这个 zip。同一个扩展会直接升级；如果提示已存在，先移除旧版再装。</li>
+      <li>如果刚才是移除旧版再装的，装好后到面板「配置备份」里点「从本地备份恢复」，把开关和参数找回来。</li>
+      <li>回到游戏页刷新一次（F5 / 下拉刷新）。</li>
+    </ol>
+    <p class="msg warn" id="mobile-note" style="margin-top:12px">手机浏览器请导入 zip 本身，不要解压后再导入（认的是压缩包）。</p>
+  </div>
+
+  <div class="card" id="card-manual">
+    <p class="msg warn" id="unsupported" style="display:none"></p>
+    <details class="fold" open id="manual">
+      <summary>手动方式（上面这一步走不通时用）</summary>
+      <div>
+        <ol>
+          <li>把新版 zip 下载到本机（下面的直链可以直接点）。</li>
+          <li>用文件管理器解压，把 <code>pokecatch-anti-disconnect</code> 文件夹里的内容整体覆盖到原来那个文件夹。</li>
+          <li>回到 <code>chrome://extensions</code>，点插件卡片上的「重新加载」（↻）。</li>
+          <li>回到游戏页按 F5 刷新一次。</li>
+        </ol>
+        <p style="margin:10px 0 0">压缩包直链：<a id="zip-link" href="#" target="_blank" rel="noreferrer">（更新源里还没填 download_url）</a></p>
+      </div>
+    </details>
+  </div>
+
+  <p class="foot" id="foot">浏览器规定插件不能改写自己的安装目录，所以第一次要你自己指一下文件夹；指过之后每次升级都是一键。浏览器没有这个能力时，用上面的「下载 → 打开扩展管理」两步。</p>
+</div>
+<script src="updater.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff5b6e"/>
+      <stop offset="1" stop-color="#c0293f"/>
+    </linearGradient>
+  </defs>
+  <!-- 团体战星芒底 -->
+  <path d="M12 1.2l2.2 4.4 4.9.7-3.5 3.4.8 4.9L12 12.2l-4.4 2.4.8-4.9L4.9 6.3l4.9-.7z" fill="#ffd34e" stroke="#8a5a00" stroke-width=".7"/>
+  <!-- 精灵球主体 -->
+  <circle cx="12" cy="14.6" r="8" fill="url(#g)" stroke="#3a0d14" stroke-width="1.4"/>
+  <path d="M4 14.6h16" stroke="#3a0d14" stroke-width="1.5"/>
+  <circle cx="12" cy="14.6" r="2.5" fill="#fff" stroke="#3a0d14" stroke-width="1.3"/>
+  <circle cx="12" cy="14.6" r="1" fill="#3a0d14"/>
+</svg>

@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <!-- 第八十九批：手机浏览器（Kiwi / Edge Canary）适配。
+       弹窗只有 380px 宽，触屏上一个手指就点满半屏；写成设备宽度后，
+       弹窗里按 100vw 排，全屏模式（?tab=1）按手机屏幕宽度排。 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>伊布助手</title>
+  <link rel="stylesheet" href="popup.css?v=1.179">
+  <!-- 同步加载：在首帧之前就把外观定好，浅色浏览器不会先闪一下深色 -->
+  <script src="theme.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img class="mark" src="icons/logo.png" alt="" aria-hidden="true">
+      <div>
+        <b>伊布助手</b>
+        <small>Poke'Catch <span id="ver"></span></small>
+        <small class="by" title="作者">作者：正是吾王</small>
+      </div>
+    </div>
+    <!-- v1.105：原来三颗圆键和两个状态胶囊挤在同一行（.pills），380px 弹窗里
+         总宽超出名卡内宽，右上角的外观键被裁掉一半（玩家反馈「部分 UI 被遮挡」）。
+         现在分成两块：.tools = 三颗圆键贴右上角，.pills = 状态胶囊单独一块，
+         名卡自己 flex-wrap —— 一行放不下时胶囊整体换到第二行右对齐，谁都不会被裁。 -->
+    <div class="tools">
+      <!-- 第五十二批：刷新游戏页从底部那一排挪到标题栏，去掉文字、换成传统刷新图标 -->
+      <button id="reload" class="icon-btn" type="button" title="刷新游戏页" aria-label="刷新游戏页">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3.2v5.2h-5.2"/>
+        </svg>
+      </button>
+      <!-- 第八十九批：手机的扩展弹窗又窄、切换标签页还会自动关掉，
+           所以多一颗「全屏」键：同一个界面在标签页里打开，边玩边调。 -->
+      <button id="expand" class="icon-btn" type="button"
+              title="在新标签页打开（手机上更好用）" aria-label="在新标签页打开">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-6.5 6.5"/><path d="M3 21l6.5-6.5"/>
+        </svg>
+      </button>
+      <button id="theme-btn" class="theme-btn" type="button"
+              title="外观：跟随浏览器（点击切换）" aria-label="外观：跟随浏览器（点击切换）">◐</button>
+    </div>
+    <div class="pills">
+      <span class="pill" id="pill">检测中</span>
+      <span class="pill compat" id="compat-pill" hidden>兼容性 —</span>
+    </div>
+  </header>
+
+  <p class="hint" id="hint" hidden></p>
+
+  <!-- v1.146：检测到新版本时，这里显示绿色横幅（连接提示照旧走上面的 #hint，互不打架） -->
+  <p class="hint upd-banner" id="upd-banner" hidden></p>
+
+  <!-- v1.181：游戏页脚本没响应（更新扩展后旧脚本失联 / 页面卡死）时的一键修复条。
+       以前只有标题栏一颗金色刷新图标 + 底部一行小字提示，玩家经常看不见，
+       表现就是「整片卡片读不到存档 / 全部未连接」，怎么重开面板都没用。 -->
+  <p class="hint fix-banner" id="fix-banner" hidden>
+    <span id="fix-banner-text">游戏页脚本没响应</span>
+    <button id="fix-reload" type="button">一键刷新游戏页</button>
+  </p>
+
+  <section class="status-card" id="status-card">
+    <div class="stat" id="stat-conn" data-state="off"><small>连接状态</small><b id="conn">—</b></div>
+    <div class="stat" id="stat-spoof" data-state="off"><small>最小化保活</small><b id="spoof">—</b></div>
+    <div class="stat"><small>最小化累计</small><b id="hid">—</b></div>
+    <div class="stat"><small>WebSocket</small><b id="ws">—</b></div>
+    <div class="stat"><small>重连 / 刷新</small><b id="cnt">—</b></div>
+    <div class="stat"><small>已守护</small><b id="up">—</b></div>
+  </section>
+
+  <div class="compat-detail" id="compat-detail" hidden></div>
+
+  <details class="group" id="grp-core" open>
+    <summary><b>保活与自愈</b><span class="brief" id="brief-core"></span></summary>
+    <div class="toggles">
+      <label class="sw risk">
+        <input type="checkbox" data-key="keepVisible">
+        <span class="track"></span>
+        <span class="txt"><em>最小化也保持在线（风险项 · 默认关闭）</em><small>最小化后让游戏以为你还在前台，继续按「在线」结算。<b>风险</b>：浏览器会把后台页面的定时器压到 1 分钟 1 次，越跑越慢，也更吃流量和内存；游戏又以为你在前台、不走离线结算，容易两头落空。<b>建议</b>：别拿它挂整夜，长时间挂机就让页面保持可见。真在后台连续约 4 分钟没进度会自动停掉保活，回到前台再恢复。</small></span>
+      </label>
+      <label class="sw">
+        <input type="checkbox" data-key="keepAlive">
+        <span class="track"></span>
+        <span class="txt"><em>静音保活</em><small><b>功能</b>：用极低音量（25Hz，几乎听不见）的音频让浏览器认为这个标签页「正在放声音」，从而不把它当成纯后台页去节流 / 冻结。第一次要在游戏画面上点一下才出声——浏览器不允许没点过就播放。<b>风险</b>：音量不是 0，功放开很大时可能听到极轻的低频嗡声；有的浏览器不认这种「假播放」，开了照样节流。<b>建议</b>：保持打开，它是后台能跑顺的前提；只有配合「最小化也保持在线」才有意义。</small></span>
+      </label>
+      <label class="sw">
+        <input type="checkbox" data-key="antiIdle">
+        <span class="track"></span>
+        <span class="txt"><em>反挂机活跃</em><small>1 分钟没操作时，每 20~40 秒模拟一次轻微鼠标移动</small></span>
+      </label>
+      <label class="sw">
+        <input type="checkbox" data-key="autoReconnect">
+        <span class="track"></span>
+        <span class="txt"><em>断线自动重连</em><small>检测到 socket 断开后，催促客户端立即重建连接</small></span>
+      </label>
+      <label class="sw">
+        <input type="checkbox" data-key="autoReload">
+        <span class="track"></span>
+        <span class="txt"><em>长时间断线自动刷新</em><small>断开超过 60 秒才刷新；断线刷新、启动失败重试、版本更新重启共用额度，30 分钟内合计最多 6 次</small></span>
+      </label>
+      <label class="sw">
+        <input type="checkbox" data-key="autoRetryBoot">
+        <span class="track"></span>
+        <span class="txt"><em>加载失败自动重试</em><small>游戏白屏 / 加载失败时帮你点「重试」</small></span>
+      </label>
+      <label class="sw">
+        <input type="checkbox" data-key="keepSystemAwake">
+        <span class="track"></span>
+        <span class="txt"><em>防止电脑休眠</em><small>游戏页开着时阻止系统睡眠（挂机过夜用）</small></span>
+      </label>
+    </div>
+  </details>
+  <details class="group" id="grp-auto" open>
+    <summary><b>页面自动化</b><span class="brief" id="brief-auto"></span></summary>
+    <div class="toggles">
+      <label class="sw">
+        <input type="checkbox" data-key="autoContinue">
+        <span class="track"></span>
+        <span class="txt"><em>进游戏自动点「继续」</em><small>刷新 / 自动刷新后停在首页时,帮你点掉(不会碰「新游戏」)</small></span>
+      </label>
+      <!-- v1.183:游戏改版后不再自动保存(原来 15 分钟一次),条上那颗存档按钮成了唯一入口。
+           这里按玩家要求补一个定时点它的开关,排在「继续」下面。 -->
+      <label class="sw">
+        <input type="checkbox" data-key="autoSaveOn" checked>
+        <span class="track"></span>
+        <span class="txt"><em>定时点「保存」</em><small>游戏已不再自己存盘,这里替你按时点顶部工具栏那颗存档按钮(就是「在线保存」):默认每 5 分钟一次,只在游戏页处于前台、没有弹窗挡着的时候点。存盘失败游戏会自己提示,不会重试打转</small></span>
+      </label>
+      <label class="sw risk">
+        <input type="checkbox" data-key="autoModal">
+        <span class="track"></span>
+        <span class="txt"><em>沉浸通关模式（风险项 · 默认关闭）</em><small>打开后，游戏里<b>挡住画面的框</b>都替你点掉：确认框点「继续 / 确定」，赠送的二选一 · 三选一自动选（化石选第二块，前四个地区选第一个；<b>合众的新宝可梦留给你自己选</b>），新宝可梦点「太棒了！」，演出点「跳过」。<b>放生 / 删档 / 覆盖存档一律不点</b>，只按 Esc 取消。<b>风险</b>：每次重启浏览器或插件都会回到关闭状态，游戏版本更新时也会自动重启。</small></span>
+      </label>
+      <label class="sw">
+        <input type="checkbox" data-key="dmgOn">
+        <span class="track"></span>
+        <span class="txt"><em>伤害统计面板</em><small>「此处出没」方框下面那块：招式伤害 / 总伤害 / 承伤（逐只排名 + 实时 HP 血条）、MVP、占比</small></span>
+      </label>
+      <label class="sw">
+        <input type="checkbox" data-key="battleInfo">
+        <span class="track"></span>
+        <span class="txt"><em>战斗属性提示</em><small>血条后面标出双方属性；队伍头像右上角用绿▲ / 红▼告诉你谁克谁</small></span>
+      </label>
+      <label class="sw">
+        <input type="checkbox" data-key="resumeOn" checked>
+        <span class="track"></span>
+        <span class="txt"><em>刷新页面后功能继续</em><small>游戏页刷新 / 自动刷新后，原本在跑的图鉴捕捉、刷取、刷钱自动接着跑；关掉后刷新即全部停下（各卡片里原来的同名开关已合并到这里）</small></span>
+      </label>
+      <!-- v1.70：按玩家要求，闪光战斗守卫开关并入「页面自动化」栏，精简为开关 + 描述 -->
+      <label class="sw star">
+        <input type="checkbox" data-key="shinyGuardOn" checked>
+        <span class="track"></span>
+        <span class="txt"><em>闪光战斗守卫</em><small>遇到野生闪光就把本章详情里的「重新挑战」按住不动（自动化自己也点不了），等这场战斗连同捕捉结算走完再放开；关掉后自动化会照常重新挑战</small></span>
+      </label>
+      <!-- v1.183:按玩家要求删除「图鉴页『未捕捉』筛选」(dexFilterOn)整条功能,
+           面板里这一项一并去掉,dex-filter.js 不再加载。 -->
+      <label class="sw">
+        <input type="checkbox" data-key="dexJumpOn" checked>
+        <span class="track"></span>
+        <span class="txt"><em>图鉴 / 拥有宝可梦「同家族跳转」</em><small>图鉴卡的「进化」那一排、仓库 / 队伍里点开的那张卡的「家族」那一排：点同家族的其它形态，直接关掉现在这张、打开点的那一只（有多只时开等级最高的那只；当前这只点了没反应；指针变手、金色描边）</small></span>
+      </label>
+      <!-- v1.139：游戏页侧边面板按钮总开关（悬浮钮用插件 logo、可拖动） -->
+      <label class="sw">
+        <input type="checkbox" data-key="dockOn" checked>
+        <span class="track"></span>
+        <span class="txt"><em>游戏页侧边面板按钮</em><small>三个游戏页右侧常驻一枚插件 logo 圆钮，点开从右侧滑出完整功能面板；圆钮可以拖到顺手的位置，位置会记住。关掉后游戏页不再显示这颗钮</small></span>
+      </label>
+    </div>
+  </details>
+  <p class="sec-label">日常监测<em>互不冲突，可以一起开</em></p>
+
+  <!-- 第一百一十一批：路闪监测按用户要求排到「培育屋监测」之后，见下方。 -->
+
+  <details class="pane" id="pane-feed">
+    <summary><b>自动喂食</b><span class="brief" id="brief-feed"></span></summary>
+    <div class="pane-body">
+      <!-- 第一百一十九批：按玩家要求删掉「自动喂食总开关」，没有任何总闸。
+           勾了哪个果实就只自动喂哪个，一个都不勾就完全不喂；所有果实默认不勾。
+           v1.103：这条说明文字按玩家要求删除（只说功能，不留解释性长句）。 -->
+      <!-- 第二十四批：这里原来还有一条「运行状态行」，跟卡片右上角的「运行中 · N 种」重复，已删除 -->
+      <ul id="feed-list" class="feed-list"></ul>
+        <details class="fx-fold fx-note">
+          <summary><b>说明</b></summary>
+          <div class="fx-fold-body">
+          <p class="pane-hint">效果到期（1 小时）自动补一个，同类效果还在时不会重复喂</p>
+          </div>
+        </details>
+    </div>
+  </details>
+  <!-- v1.133：培育屋（监测 + 托管）整体重排。
+       玩家的原话是「为培育屋监测功能融合托管功能重新设计一套人性化的 ui」。
+       以前这一张卡从上往下堆了 15 个等重的「节」：状态行 → 4 格数字 → 蛋列表 →
+       亲代列表 → 三个预测折叠 → 统计 → 事件 → 20 多个复选框 → 托管块（两份名单 +
+       添加 + 三个按钮 + 动作日志）。主线被埋掉了，而且「谁在屋里」要在亲代列表和
+       蛋亲代名单里各看一遍。
+       现在只留四层，其余全部折起来：
+         ① 总览条：状态点 + 短标签 + 一句人话 + 4 格关键数 + 状态小标
+         ② 屋里现在这样：4 张亲代号位卡（0 号位是百变怪，空位也画出来）+ 4 个蛋位格
+         ③ 折叠：预测 / 托管 / 自动化开关 / 实测与事件 —— 要改再展开
+            （v1.137：托管也从一整块卡片改成折叠，并挪到「预测」下面一栏）
+       配色全走 --pk-* 暖橘变量：浅色是奶油底 + 白卡，深色是暖墨底，两套自动跟随。 -->
+  <details class="pane" id="pane-nursery">
+    <summary><b>培育屋监测</b><span class="brief" id="brief-nursery"></span></summary>
+    <div class="pane-body">
+
+      <!-- ① 总览条 -->
+      <section class="nry-hero" id="nry-hero" data-tone="off">
+        <div class="nry-hero-h" id="ns-phase" data-tone="off">
+          <i class="nry-dot" aria-hidden="true"></i><b class="rst">未启动</b>
+          <span class="rt">正在检测连接…</span>
+        </div>
+        <div class="nry-kpis">
+          <div class="nry-kpi"><small>蛋位</small><b id="ns-eggs-n">—</b></div>
+          <div class="nry-kpi"><small>可孵 / 闪光</small><b id="ns-ready">—</b></div>
+          <div class="nry-kpi"><small>下一颗闪光</small><b id="ns-soon">—</b></div>
+          <div class="nry-kpi"><small>孵蛋 K</small><b id="ns-laid">—</b></div>
+        </div>
+        <div class="nry-pills" id="nry-pills"></div>
+      </section>
+
+      <!-- ② 屋里现在这样：号位卡 + 蛋位格 -->
+      <section class="nry-card" id="nry-room">
+        <div class="nry-card-h"><b>屋里现在这样</b><em id="ns-egg-meta"></em></div>
+        <div class="nry-sub-h"><b>亲代号位</b><span>0 号位是百变怪那一行</span></div>
+        <ul class="nry-slots" id="ns-parents"><li class="nry-slot empty"><span class="nry-slot-b"><span class="nry-slot-nm">培育屋里没有宝可梦</span></span></li></ul>
+        <div class="nry-sub-h"><b>蛋位</b><span>正在孵的蛋</span></div>
+        <ul class="nry-eggs" id="ns-eggs"><li class="nry-egg empty">还没读到蛋</li></ul>
+      </section>
+
+      <!-- ③ 折叠：预测 -->
+      <details class="nry-fold" id="nry-pred">
+        <summary><b>预测</b><span>蛋序列 · 下一颗闪光</span></summary>
+        <div class="nry-fold-body">
+          <div class="nry-sub-h"><b>蛋序列预测</b><span id="ns-seq-meta">接下来 10 颗分别抽中谁</span></div>
+          <div class="ns-odds ns-pred" id="ns-seq-rows"></div>
+          <div class="nry-sub-h"><b>闪光蛋预测</b></div>
+          <div class="ns-odds ns-pred" id="ns-next-shiny">—</div>
+        </div>
+      </details>
+
+      <!-- ④ 托管名单（v1.137：从「一整块卡片」改成和上面三个分区同款的折叠，位置挪到「预测」下面）。
+           标题右侧那一行写运行状态（正在训练 / 正在蛋亲代孵蛋 / 未开启），收起也看得见；
+           里面仍是原来的分段页签 + 两份名单 + 添加 + 起停，一个 id 都没改。 -->
+      <details class="nry-fold nry-lists" id="pency-block" data-kind="train">
+        <summary><b>托管</b><span id="pency-brief">未开启</span></summary>
+        <div class="nry-fold-body">
+          <div class="run" id="pency-phase" data-state="off">
+            <b class="rst">未开启</b><span class="rt">按名单自动换人</span>
+          </div>
+          <div class="pency-seg nry-seg" id="pency-kind" role="tablist">
+            <button type="button" data-pency-kind="train" class="on">要训练 <i id="pency-train-n">0</i></button>
+            <button type="button" data-pency-kind="parents">蛋亲代 <i id="pency-par-n">0</i></button>
+          </div>
+          <div class="nry-grp" data-kind="train">
+            <ul class="ns-list pency-list" id="pency-train"><li class="empty">列表为空：在下面添加宝可梦</li></ul>
+          </div>
+          <div class="nry-grp" data-kind="parents">
+            <ul class="ns-list pency-list" id="pency-par"><li class="empty">没有亲代：不产蛋</li></ul>
+          </div>
+
+          <details class="nry-fold nry-add" id="pency-add">
+            <summary><b>添加宝可梦</b></summary>
+            <div class="pency-add">
+              <p class="pency-hint" id="pency-add-hint">异色优先，然后是已有等阶的（等阶高的在前），然后是最强的。满级异色也会列出来;名单里没有未满级替补时,屋里的满级不会自动换下。</p>
+              <div class="pency-find">
+                <input id="pency-q" type="search" placeholder="搜索宝可梦…" autocomplete="off">
+                <button type="button" id="pency-q-go" class="ug-btn ghost">搜索</button>
+              </div>
+              <div class="pency-pick" id="pency-pick"></div>
+            </div>
+          </details>
+
+          <div class="ug-btns">
+            <button type="button" id="pency-start" class="ug-btn">开启后台培育屋</button>
+            <button type="button" id="pency-stop" class="ug-btn ghost">停止</button>
+            <button type="button" id="pency-refresh" class="ug-btn ghost">重新读取</button>
+          </div>
+          <p class="ug-note nry-note" id="pency-note"></p>
+        </div>
+      </details>
+
+      <!-- ④b 折叠：闪光概率说明（v1.149 按玩家要求从面板最下面搬回培育屋，
+           就放在「自动化开关」上面——先看这颗蛋多大概率是闪光，再看要开哪些开关）。
+           外壳换成培育屋同款 .nry-fold，和上下的预测 / 托管 / 自动化开关对齐；
+           #ns-odds 的 id 不变，popup.js 照旧按 id 回填。 -->
+      <details class="nry-fold" id="nry-prob-note">
+        <summary><b>闪光概率说明</b><span>普通亲代 1/512 · 亲代为闪光 1/16</span></summary>
+        <div class="nry-fold-body">
+          <div class="nry-sub-h"><b>当前亲代能孵出闪光的概率</b></div>
+          <div class="ns-odds" id="ns-odds"><span class="od-lead">连上游戏页后，这里显示当前亲代孵出闪光的概率。</span></div>
+        </div>
+      </details>
+
+      <!-- ⑤ 折叠：自动化开关 / 实测与事件 -->
+      <details class="nry-fold" id="nry-cfg">
+        <summary><b>自动化开关</b><span id="nry-cfg-meta">全部关闭</span></summary>
+        <div class="nry-fold-body">
+          <div class="ns-checks">
+            <label><input id="ns-hud" type="checkbox" checked> 游戏页内悬浮看板</label>
+            <label><input id="ns-hud-always" type="checkbox"> 看板在任何页面都显示</label>
+            <!-- v1.109：玩家要求删掉所有括号里的额外说明，只留功能名；两个收蛋选项做成
+                 明显互斥的单选外观（同款圆点 + 同一块框），并改名为「自动收蛋（非闪光）」
+                 「自动收蛋（所有）」。id / 存储字段不变，兼容旧档。 -->
+            <div class="ns-excl ns-sep" id="ns-collect" role="radiogroup" aria-label="自动收蛋">
+              <label data-ns-row="main"><input id="ns-auto-hatch" type="checkbox"> 自动收蛋（非闪光）</label>
+              <label data-ns-row="all"><input id="ns-auto-hatch-shiny" type="checkbox"> 自动收蛋（所有）</label>
+              <!-- v1.160：v1.155 起自动收蛋遇到游戏弹窗挡页会先安全关一次弹窗再收蛋，加小字说明 -->
+              <p class="ns-tip">会自动关闭挡住页面的游戏弹窗</p>
+            </div>
+            <label class="ns-sep"><input id="ns-auto-feed-egg" type="checkbox"> 自动吃果催蛋</label>
+            <div class="ns-sub" id="ns-feed-opts">
+              <!-- v1.119：玩家要求「下一颗是吃果闪光亲代」这两项做互斥（单选外观），
+                   命中第二项时不再自己硬等，改为开启「培育屋托管」并暂停催蛋。
+                   下面「普通亲代 / 吃果普通亲代」那条与它们不是同一件事，仍是独立开关。 -->
+              <div class="ns-excl" id="ns-shiny-hold" role="radiogroup" aria-label="下一颗是吃果闪光亲代怎么办">
+                <label><input id="ns-auto-shiny-berry" type="checkbox"> 下一颗是吃果闪光亲代就先喂靛莓果</label>
+                <label><input id="ns-wait-flip-shiny" type="checkbox"> 下一颗是吃果闪光亲代就开启培育屋托管功能且暂停催蛋</label>
+              </div>
+              <label><input id="ns-skip-plain" type="checkbox" checked> 下一颗是普通亲代 / 吃果普通亲代时开启培育屋托管功能且暂停催蛋</label>
+              <label>催蛋留几个空蛋位 <select id="ns-keep-slots"><option value="0">0（填满 4 个）</option><option value="1">留 1 个</option><option value="2">留 2 个</option><option value="3">留 3 个</option><option value="4">留 4 个（不催）</option></select></label>
+              <!-- v1.160：「果子攒够一颗蛋再喂」不再单独给勾选框 —— 默认开启，
+                   直接并进自动吃果催蛋的逻辑（nursery-monitor sanitize 钉死 true）。 -->
+            </div>
+            <label><input id="ns-auto-jump" type="checkbox" checked> 有蛋可取就自动切到培育屋，办完切回冒险页</label>
+          </div>
+        </div>
+      </details>
+
+      <details class="nry-fold" id="nry-log">
+        <summary><b>实测与最近事件</b><span>本次页面会话</span></summary>
+        <div class="nry-fold-body">
+          <div class="ns-stats" id="ns-stats"></div>
+          <!-- v1.135：监测侧「最近事件」与托管侧「最近动作」按玩家要求合并成一份，
+               按时间倒序摊在一个列表里（谁先发生谁在上），不再分两块标题。 -->
+          <div class="nry-sub-h"><b>最近事件</b><span>监测 + 托管</span></div>
+          <ul class="ns-list ns-events" id="ns-events"><li class="empty">还没有新事件</li></ul>
+        </div>
+      </details>
+
+    </div>
+  </details>
+  <!-- v1.70：今日团体战 —— 只读监测，插件直接从游戏云端实时数据读取当天各地区异色 boss，
+       无需玩家切页；用游戏自带闪光立绘与地区代表色，今天抽中的地区和 boss 高亮。
+       v1.71：捕获计数分母固定 1，正在挑战显示 boss 名 + 保底；状态改为 捕获成功/挑战中(绿)/未挑战/未抽中。 -->
+  <details class="pane" id="pane-raid-daily" open>
+    <summary><img class="pane-ico pane-ico-svg" src="icons/game/raid-daily.svg" alt=""><b>今日团体战</b><span class="brief" id="brief-raid-daily">等待读取</span></summary>
+    <div class="pane-body">
+      <div class="rd-daily-meta" id="rd-daily-meta"></div>
+      <div class="rd-daily-grid" id="rd-daily-grid"><div class="rd-daily-empty">正在从游戏实时读取今日团体战数据…</div></div>
+        <details class="fx-fold fx-note">
+          <summary><b>说明</b></summary>
+          <div class="fx-fold-body">
+          <p class="pane-hint">实时显示今天每个地区的异色团体战 boss（30 秒自动更新，<b>不用切页</b>）：<b>今天抽中的地区</b>会高亮并标出保底；还能重抽时按抽签公式替你<b>预测下一次落在哪个地区</b>，用真实结果自动校准。</p>
+          </div>
+        </details>
+    </div>
+  </details>
+  <!-- v1.163：地下通道 + 本次探险结果预览合并成一栏。
+       原来上面是「槽位列表（主题 / 第几层 / 还剩多久 / 三只队伍）」，
+       下面是「本次探险结果预览（主题 / 进度 / 预计结束 / 掉落 / 化石 / 逐层）」，
+       两边把同一批槽位、同一个层数、同一个回来时间各写了一遍。
+       现在一个槽位只有一张卡：卡头（槽位 + 主题 + 状态）→ 进度与回来时间 →
+       三只队伍 → 待领取 / 跑完可得 → 化石结算层 → 逐层奖励；空闲 / 未解锁的槽位
+       是一张短卡。渲染在 underground-ui.js 的 runCard / slotCard。 -->
+  <details class="pane" id="pane-ug">
+    <summary><b>地下通道</b><span class="brief" id="brief-ug"></span></summary>
+    <div class="pane-body">
+      <!-- 第二十二批：删掉重复的「优先执行…」提示（功能描述里已经写了同样的顺序）。
+           第三十五批：今天次数 / 最近一批那句也并进下面这条状态栏，跟「正在做什么」同一句 -->
+      <div class="run" id="ug-phase" data-state="off"><b class="rst">未启动</b><span class="rt">打开游戏页面后可用</span></div>
+      <div class="ug-btns">
+        <button id="ug-now" class="ghost ug-btn">一键派遣</button>
+        <button id="ug-stop" class="ghost ug-btn ug-stop" disabled>停止自动派遣</button>
+        <button id="uf-refresh" class="ghost ug-btn" type="button">重新读取</button>
+      </div>
+      <details class="fx-fold" id="ug-setup">
+          <summary><b>设置</b></summary>
+          <div class="fx-fold-body">
+      <!-- v1.164：起点层数从主操作下方搬进「设置」——它是一个参数，不是每次都要点的动作 -->
+      <div class="ug-row">
+        <label for="ug-from">起点层数</label>
+        <select id="ug-from"><option value="0">跟随游戏</option></select>
+        <em id="ug-from-em">派队前会把起点改到你选的层；没解锁就按已解锁的最高层派</em>
+      </div>
+      <label class="sw sub">
+        <input type="checkbox" data-key="ugSkipParty">
+        <span class="track"></span>
+        <span class="txt"><em>不派队伍 / 托管名单里的宝可梦</em><small>优先用仓库里的，别把主力、训练队列与蛋亲代带走</small></span>
+      </label>
+      <label class="sw sub">
+        <input type="checkbox" data-key="ugAutoClose">
+        <span class="track"></span>
+        <span class="txt"><em>战利品弹窗自动关掉</em><small>探险结束弹出「从地下通道归来」时，自动点「太棒了！」</small></span>
+      </label>
+      <label class="sw sub">
+        <input id="ug-hud" type="checkbox" data-key="ugHud">
+        <span class="track"></span>
+        <span class="txt"><em>游戏页内悬浮看板</em><small>功能启动才出现，停止自动收起；可拖动、可折叠</small></span>
+      </label>
+          </div>
+        </details>
+      <!-- 槽位卡上方的工具条：只看某个槽位 + 闪光暂停领取（对所有槽位生效） -->
+      <div class="ug-bars">
+        <label class="uf-pick"><span class="uf-pick-lb">槽位</span><select id="uf-bay"><option value="all">全部槽位</option></select></label>
+        <label class="uf-tog" title="独立常驻开关，对所有槽位生效；勾选后，待领取探险接下来要结算的化石里只要有会闪光的（按账号序号 k 判定，不限哪个地区），自动派遣就暂停领取并提醒你手动处理">
+          <input id="uf-recall" type="checkbox">
+          <span class="uf-tog-track"><i></i></span>
+          <span class="uf-tog-txt">闪光暂停领取</span>
+        </label>
+      </div>
+      <p class="uf-note" id="uf-recall-note">关闭中：待领取的化石里只要有会闪光的（按账号序号 k 判定，不限哪个地区），就暂停自动领取并提醒你手动处理</p>
+      <ul class="uf-recall-list" id="uf-recall-list"></ul>
+      <ul class="uf-runs" id="uf-runs"><li class="empty">打开一次地下通道页就能读到槽位</li></ul>
+        <details class="fx-fold fx-note">
+          <summary><b>说明</b></summary>
+          <div class="fx-fold-body">
+          <p class="pane-hint">自动检查地下通道的探险、领取奖励、把宝可梦派出去。派遣前会按该槽位<b>当前</b>的探险主题重新组队，槽位里之前选好的宝可梦不会直接派出。<br>选人顺序：先挑<b>不被主题三种属性任意一种克制、同时克制其中任意一种</b>的；凑不满再退一步，收<b>会克制主题但自己也会被某个主题属性克制</b>的；还凑不满才按中性补。<b>同一档里</b>再按<b>等阶</b>（晶洞等阶，<b>要求已满级 100</b>）→ <b>等级</b> → <b>能力值</b>（六项实战数值之和）排序。最后才用游戏自己的「优化」兜底。<br>勾了「不派队伍 / 托管名单里的宝可梦」时，除了出战队伍，<b>培育屋托管的训练队列与蛋亲代队列</b>也不会被派走。<br>出发键是灰的 / 点了没派出去时，状态行会照抄游戏给的原话（例如「今天的次数用完了」「请选择 3 只」）。<br>槽位卡里的<b>化石层</b>只是预览：哪块化石会闪光由<b>账号序号 k</b> 定死（跟层数、槽位无关）。勾了「<b>闪光暂停领取</b>」后，待领取的化石里只要有会闪光的，自动领取就暂停，提醒你自己决定先领哪一趟（先领的先占用 k）。<br>什么时候去看一眼：只在<b>有队伍到点回来</b>的那一刻（回来时间过后 1 分钟）去收一趟，不再按固定间隔轮询。</p>
+          </div>
+        </details>
+    </div>
+  </details>
+  <details class="pane" id="pane-geodes">
+    <summary><b>晶洞序列预测</b><span class="brief" id="brief-geodes">等待读档</span></summary>
+    <div class="pane-body">
+      <p class="np-note" id="gf-status">打开游戏页后自动读取</p>
+      <div class="uf-controls">
+        <label>晶洞档位
+          <span class="gf-dd" id="gf-tier-dd">
+            <button type="button" class="gf-dd-btn" id="gf-tier-btn" aria-haspopup="listbox" aria-expanded="false"></button>
+            <span class="gf-dd-menu" id="gf-tier-menu" role="listbox" hidden></span>
+          </span>
+          <select id="gf-tier" class="gf-tier-native" aria-hidden="true" tabindex="-1"><option value="0">普通</option><option value="1">较少见</option><option value="2">稀有</option><option value="3">传说</option></select>
+        </label>
+        <label>预测范围<select id="gf-count"><option value="12">未来 12 次</option><option value="24" selected>未来 24 次</option><option value="48">未来 48 次</option></select></label>
+      </div>
+      <div class="ns-sec"><b id="gf-next">—</b></div>
+      <p class="ug-note" id="gf-meta">—</p>
+      <ul class="uf-geodes" id="gf-rows"><li class="empty">还没读到存档</li></ul>
+      <p class="ug-note" id="gf-pool"></p>
+      <div class="ug-btns"><button id="gf-refresh" class="ghost ug-btn" type="button">重新读取</button></div>
+        <details class="fx-fold fx-note">
+          <summary><b>说明</b></summary>
+          <div class="fx-fold-body">
+          <p class="pane-hint">按训练师标识与各档开启序号，算出接下来每一颗晶洞的<b>升档</b>和<b>宝石</b>。只读预测，不会自动开启晶洞。</p>
+          </div>
+        </details>
+    </div>
+  </details>
+  <!-- v1.176:路闪(野外闪光)预测三档合并清单。游戏 v0.5.184 起野外闪光也按账号序号 k 定死,
+       和化石闪光同一套内核:fixedRoll("wild", k) < shinyRate(地区) × 树果加成。
+       只读存档、纯预测,不自动操作。 -->
+  <details class="pane" id="pane-road">
+    <summary><b><svg class="sp-ball" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffffff" stroke="#2f2f2f" stroke-width="1.8"/><path d="M2 12a10 10 0 0 1 20 0Z" fill="#e8493a"/><circle cx="12" cy="12" r="3.2" fill="#ffffff" stroke="#2f2f2f" stroke-width="1.8"/></svg>路闪预测</b><span class="brief" id="brief-road">等待读档</span></summary>
+    <div class="pane-body">
+      <p class="np-note" id="rs-status">打开游戏页后自动读取</p>
+      <!-- 状态栏:照游戏样式——「下一颗闪光」「当前 K」两格 -->
+      <div class="rs-stat">
+        <div class="rs-stat-box rs-stat-next">
+          <small>下一颗闪光</small>
+          <b id="rs-next-gap">—</b>
+          <span id="rs-next-type">加成类型：—</span>
+        </div>
+        <div class="rs-stat-box">
+          <small>当前 K</small>
+          <b id="rs-cur-k">—</b>
+          <span>下一次野外序号</span>
+        </div>
+      </div>
+
+      <!-- 三档命中合并成一条清单:再过 N 场 k= X → 需要的加成类型 -->
+      <ul class="rs-list" id="rs-list"><li class="rs-empty">还没读到存档</li></ul>
+      <p class="ug-note" id="rs-dex-note"></p>
+      <div class="ug-btns"><button id="rs-refresh" class="ghost ug-btn" type="button">重新读取</button></div>
+
+      <!-- v1.177:指定路闪捕捉 —— k 接近闪光点时提前切到目标草丛,抓到闪光即停
+           v1.179:提前量改自适应(按目标草丛在章内的位置算),新增悬浮窗与「路闪提前暂停」 -->
+      <div class="rhunt" id="rhunt">
+        <div class="rhunt-head"><b>指定路闪捕捉</b><span id="rhunt-badge" class="rhunt-badge">未开启</span></div>
+        <div class="rhunt-row">
+          <label>宝可梦 <input id="rhunt-target" type="text" placeholder="中文名 / 图鉴号" autocomplete="off"></label>
+          <label>提前 <select id="rhunt-lead">
+            <option value="0" selected>自适应</option>
+            <option value="3">3 场</option><option value="5">5 场</option>
+            <option value="10">10 场</option><option value="15">15 场</option>
+            <option value="30">30 场</option><option value="50">50 场</option>
+          </select></label>
+        </div>
+        <!-- v1.188:切图捕捉前按目标所需加成自动补异色果(星桃果) -->
+        <label class="rgear-chk"><input id="rhunt-feed" type="checkbox" checked> 切图捕捉前自动补异色果</label>
+        <!-- v1.187:填好宝可梦后,这里显示一张和图鉴捕捉同款的宝可梦卡
+             (头像 / 名字 / 图鉴号 / 地区 / 出没地点与概率 / 状态徽标) -->
+        <ul class="dex-plan dx-list rhunt-card-list" id="rhunt-card" hidden></ul>
+        <!-- v1.188:状态行只留一行结论,不再堆「目标 / 当前K / 瞄准K / 加成档」四条小字 -->
+        <p class="rhunt-status" id="rhunt-status">等待填写目标宝可梦</p>
+        <div class="rhunt-loot" id="rhunt-loot" hidden></div>
+        <div class="ug-btns">
+          <button id="rhunt-start" class="ug-btn" type="button">开始路闪捕捉</button>
+          <button id="rhunt-stop" class="ghost ug-btn" type="button">停止</button>
+        </div>
+
+        <!-- v1.179:路闪辅助 —— 悬浮窗 + 路闪提前暂停(与指定路闪捕捉互斥) -->
+        <div class="rgear" id="rgear">
+          <div class="rgear-head"><b>路闪提前暂停</b><span id="rgear-badge" class="rhunt-badge">未开启</span></div>
+          <div class="rgear-row">
+            <label>提前 <select id="rgear-lead">
+              <option value="10">10 场</option>
+              <option value="20">20 场</option>
+              <option value="30" selected>30 场</option>
+              <option value="50">50 场</option>
+              <option value="80">80 场</option>
+              <option value="150">150 场</option>
+            </select></label>
+          </div>
+          <p class="rhunt-status" id="rgear-status">到达提前场次时自动暂停,等你自己点闪光</p>
+          <div class="ug-btns">
+            <button id="rgear-start" class="ug-btn" type="button">开启路闪提前暂停</button>
+            <button id="rgear-stop" class="ghost ug-btn" type="button">关闭</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- v1.188:两个显示参数移到面板最下面(说明折叠块上方) -->
+      <div class="uf-controls">
+        <label>显示
+          <select id="rs-count">
+            <option value="10">10 个位置</option>
+            <option value="20" selected>20 个位置</option>
+            <option value="30">30 个位置</option>
+            <option value="50">50 个位置</option>
+          </select>
+        </label>
+      </div>
+      <label class="rgear-chk"><input id="rgear-hud" type="checkbox" checked> 在游戏页显示路闪预测卡</label>
+
+      <details class="fx-fold fx-note">
+        <summary><b>说明</b></summary>
+        <div class="fx-fold-body">
+          <p class="pane-hint">游戏从 <b>v0.5.184</b> 起,野外闪光也改成<b>按账号序号 k 定死</b>:每遇一场野怪,k 就 +1,闪不闪只看这个 k(跟地区、跟遇到哪只都无关)。这里直接算出未来哪些 k 会闪光,<b>「再过 N 场」= 还要再遇 N 只野怪</b>,k 就是那一场的账号野外序号。<br>三档加成<b>合并成一条清单</b>,每行标出至少要哪一种:<br>· <b>无加成</b> 1 / 2,048 —— 不吃加成也闪;<br>· <b>一种加成</b> 1 / 1,024 —— 异色果(Frista)或该地区图鉴集齐,任一生效;<br>· <b>两种加成</b> 1/512 —— 异色果与图鉴集齐<b>同时</b>生效(×2 ×2)。<br>同一个 k 只出现一次,按最低所需档位归类。<b>下一颗闪光</b>按最优(双重)加成算,状态栏同时标出它需要的加成类型。<br>预测只读存档,<b>不会操作游戏</b>;序号 k 会被每一场野外遭遇消耗,不看游戏时它不会自己走。</p>
+        </div>
+      </details>
+    </div>
+  </details>
+  <p class="sec-label has-act">自动化任务<em>功能互斥,开启一个功能会自动关闭其他功能</em><button id="auto-stop-all" class="sec-stop" type="button" title="把这一栏的功能一次全关掉">一键关闭</button></p>
+  <details class="pane" id="pane-dex">
+    <summary><b>图鉴捕捉</b><span class="brief" id="brief-dex"></span></summary>
+    <div class="pane-body">
+
+      <div class="run" id="dex-phase" data-state="off"><b class="rst">未启动</b><span class="rt">正在检测连接…</span></div>
+
+      <div class="dx-env" id="dx-env">
+        <span>当前关天气 <b id="dx-weather">—</b></span>
+        <span>当前时段 <b id="dx-time">—</b></span>
+        <span>当前季节 <b id="dx-season">—</b></span>
+        <span>已解锁到第 <b id="dx-unlock">—</b> 章</span>
+      </div>
+
+      <!-- v1.156：地区缺口改名「地区选择」——第一格「全部地区」＋五个地区，
+           点一格就选中该地区，下面的「未捕捉清单」立刻只列该地区；
+           已集齐的地区置灰不可选。进度条照旧显示还差几只。 -->
+      <div class="dx-sec"><b>地区选择</b><span id="dx-gap-meta">点一个地区只看该地区 · 按未捕捉口径</span></div>
+      <ul class="dx-gaps" id="dx-gaps"><li class="empty">还没读到存档</li></ul>
+
+      <div class="dx-sec"><b>未捕捉清单</b><span id="dx-list-meta">—</span></div>
+      <div class="dx-totals" id="dx-totals">—</div>
+      <p class="dx-cat-tip" id="dx-cat-tip">点任一分类只看这一类，再点一次取消；图标与配色取自游戏。</p>
+      <ul class="dex-plan dx-list" id="dex-plan"><li class="empty">点「刷新清单」读取存档</li></ul>
+      <p class="ug-note" id="dex-note">—</p>
+
+      <!-- 第三十八批：两个模式互斥——没选中的那块整块压灰（点一下就切过去），
+           跑起来之后两块一起锁住，必须先停才能换 -->
+      <div class="farm-mode" id="dex-mode">
+        <label class="farm-pick" data-mode="missing">
+          <input type="radio" name="dexMode" value="missing" checked>
+          <span><b>一键补全未捕捉</b><em>按状态卡挑最该先抓的目标 · 点一下就重新读存档</em></span>
+        </label>
+        <!-- v1.156：输入框直接嵌在「指定捕捉闪光宝可梦」这张卡里，
+             选中这个模式才露出来，不用再跑到卡片外面找输入框。 -->
+        <label class="farm-pick" data-mode="target">
+          <input type="radio" name="dexMode" value="target">
+          <span><b>指定捕捉闪光宝可梦</b><em>一直刷同一种，直到本轮抓到闪光才停 · 自动喂果 · 条件没生效就原地等</em>
+            <span class="dex-target-row" id="dex-target-row" hidden>
+              <input id="dex-target" type="text" placeholder="中文名 / 图鉴号，例：皮卡丘、25、#25" autocomplete="off" spellcheck="false">
+              <button id="dex-find" class="tiny" type="button">查找</button>
+            </span>
+            <span class="dex-resolve" id="dex-resolve" hidden>支持 649 个中文名（含合众）、图鉴号，以及游戏里显示的法 / 英文名</span>
+          </span>
+        </label>
+      </div>
+
+      <details class="fx-fold" id="dex-setup">
+          <summary><b>设置</b></summary>
+          <div class="fx-fold-body">
+      <div class="dex-checks">
+        <label><input id="dex-cond-first" type="checkbox" checked> 天气 / 时段限定且已生效的优先捕捉</label>
+        <!-- v1.173:等待条件解除回到界面,并且图鉴捕捉与特殊捕捉各管各的。 -->
+        <label><input id="dex-wait-cond" type="checkbox"> 等待天气 / 时段 / 季节限制解除(没有可抓的不关功能,窗口开了自动接着追)</label>
+        <!-- v1.140:原来的「自动喂两种果子」「刷到闪光才停」两个开关按玩家要求删掉,
+             这两条现在是「指定捕捉闪光宝可梦」模式自带的默认逻辑,不再单独配置。 -->
+        <!-- 第五十五批:等轮换 / 进化路径 / 自动关单一确认弹窗三项默认开启且隐藏,
+             值由 dexCfgFromUI() 与 dex-hunter.js 的 sanitize() 同时钉死。 -->
+        <label><input id="dex-hud" type="checkbox" data-key="dexHud" checked> 游戏页内悬浮看板(功能启动才出现,停止自动收起,可拖动 / 可折叠)</label>
+      </div>
+          </div>
+        </details>
+
+      <div class="ug-btns">
+        <button id="dex-scan" class="ghost ug-btn">刷新清单</button>
+        <button id="dex-now" class="ghost ug-btn">开始捕捉</button>
+        <button id="dex-stop" class="ghost ug-btn ug-stop" disabled>停止</button>
+      </div>
+        <details class="fx-fold fx-note">
+          <summary><b>说明</b></summary>
+          <div class="fx-fold-body">
+          <p class="pane-hint">从存档里挑出<b>还没抓到过</b>的宝可梦，直接告诉你去哪抓、缺什么条件；刷不到就自动换图重进。选了具体地区后，清单和捕捉都<b>只认该地区</b>；传说 / 幻兽获取方式特殊，不纳入自动捕捉。</p>
+          </div>
+        </details>
+    </div>
+  </details>
+
+  <!-- v1.156：刷洛托姆从「图鉴捕捉」拆出来，单独成为「特殊捕捉」。
+       底层仍复用图鉴捕捉的引擎（rotom 模式），但有自己的状态行、清单、开关与按钮。 -->
+  <details class="pane" id="pane-special">
+    <summary><b><svg class="sp-ball" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffffff" stroke="#2f2f2f" stroke-width="1.8"/><path d="M2 12a10 10 0 0 1 20 0Z" fill="#e8493a"/><circle cx="12" cy="12" r="3.2" fill="#ffffff" stroke="#2f2f2f" stroke-width="1.8"/></svg>特殊捕捉</b><span class="brief" id="brief-special"></span></summary>
+    <div class="pane-body">
+      <div class="run" id="sp-phase" data-state="off"><b class="rst">未启动</b><span class="rt">正在检测连接…</span></div>
+
+      <!-- v1.157：洛托姆形态改为可折叠（默认收起）；新增「特殊相遇」栏放花岩怪 / 牙牙 -->
+      <details class="fx-fold sp-fold" id="sp-rotom-fold">
+        <summary><b>洛托姆形态</b><span id="sp-rotom-meta">勾要刷的形态</span></summary>
+        <div class="fx-fold-body">
+          <ul class="dex-plan dx-list dx-rotom-list" id="sp-rotom-list"><li class="empty">还没读到存档</li></ul>
+        </div>
+      </details>
+      <div class="dx-sec"><b>特殊相遇</b><span id="sp-once-meta">勾要捕捉的目标</span></div>
+      <ul class="dex-plan dx-list dx-rotom-list" id="sp-once-list"><li class="empty">还没读到存档</li></ul>
+      <p class="ug-note" id="sp-note">—</p>
+
+      <!-- v1.173:特殊捕捉自己的参数(以前跟图鉴共用一套,现在完全分开)。 -->
+      <details class="fx-fold" id="sp-setup">
+        <summary><b>设置</b></summary>
+        <div class="fx-fold-body">
+          <div class="dex-checks">
+            <label><input id="sp-wait-cond" type="checkbox"> 等待天气 / 时段 / 季节限制解除(没有可抓的不关功能,窗口开了自动接着刷)</label>
+            <label><input id="sp-hud" type="checkbox" data-key="spHud" checked> 游戏页内悬浮看板(功能启动才出现,停止自动收起,可拖动 / 可折叠)</label>
+          </div>
+        </div>
+      </details>
+
+      <div class="ug-btns">
+        <button id="sp-scan" class="ghost ug-btn">刷新清单</button>
+        <button id="sp-now" class="ghost ug-btn">开始捕捉</button>
+        <button id="sp-stop" class="ghost ug-btn ug-stop" disabled>停止</button>
+      </div>
+      <details class="fx-fold fx-note">
+        <summary><b>说明</b></summary>
+        <div class="fx-fold-body">
+          <p class="pane-hint">按你勾选的<b>点击顺序</b>逐只去对应章节的相遇格，到手自动换下一只，顺序显示在勾选框里。<b>洛托姆形态</b>要先抓普通洛托姆（#479）。<b>特殊相遇</b>里的花岩怪（夜晚 · 先攒 108 灵魂）和牙牙（先攒 10 断牙）都是<b>仅限一次</b>的任务相遇，材料没攒够、时段不对就先跳过，不会空转切图。传说 / 幻兽不在这里。</p>
+        </div>
+      </details>
+    </div>
+  </details>
+  <details class="pane" id="pane-leg">
+    <summary><b>传说追踪</b><span class="brief" id="brief-leg"></span></summary>
+    <div class="pane-body">
+      <!-- 第二十二批：原来「运行状态行」和「正在追的那只」两块并成一块，状态标签贴在名字前面 -->
+      <!-- 第二十四批：没在追的时候不再写「没在追」三个字（左边标签已经说明），名字行空着就整行收起 -->
+      <div class="leg-cur" id="leg-cur" data-state="off">
+        <b class="rst">未启动</b>
+        <div class="leg-cur-t">
+          <span class="leg-cur-nm"><b id="leg-cur-name"></b></span>
+          <small id="leg-cur-sub">在下面勾选后点「立即前往」</small>
+        </div>
+      </div>
+      <div class="leg-pickbar">
+        <div class="leg-order" id="leg-order" hidden></div>
+        <button id="leg-sort" class="ghost leg-sort" type="button">排序：勾选顺序</button>
+      </div>
+      <ul class="leg-list" id="leg-list"></ul>
+      <details class="fx-fold" id="leg-setup">
+        <summary><b>设置</b></summary>
+        <div class="fx-fold-body">
+        <div class="dex-checks">
+          <label><input id="leg-hud" type="checkbox" data-key="legHud" checked> 游戏页内悬浮看板（功能启动才出现，停止自动收起，可拖动 / 可折叠）</label>
+        </div>
+        </div>
+      </details>
+      <div class="ug-btns">
+        <button id="leg-now" class="ghost ug-btn">立即前往（开始追踪）</button>
+        <button id="leg-stop" class="ghost ug-btn ug-stop" disabled>停止追踪</button>
+      </div>
+        <details class="fx-fold fx-note">
+          <summary><b>说明</b></summary>
+          <div class="fx-fold-body">
+          <p class="pane-hint">可勾选多只 → 点「立即前往」开始；按列表里的序号<b>逐只捕捉</b>，抓到一只自动切下一只，全部完成后自动停。</p>
+          <p class="pane-hint">「排序」按钮在<b>勾选顺序 / 图鉴号升序 / 图鉴号降序</b>之间切换；已获得和未解锁的不会勾选。追踪中列表锁定，先停止才能改选。</p>
+          </div>
+        </details>
+    </div>
+  </details>
+  <details class="pane" id="pane-item">
+    <summary><b>稀有道具刷取</b><span class="brief" id="brief-item"></span></summary>
+    <div class="pane-body">
+      <div class="run" id="it-phase" data-state="off"><b class="rst">未启动</b><span class="rt">正在检测连接…</span></div>
+      <div class="fm-sec"><b>意向道具</b><span id="it-target-meta"></span></div>
+      <div class="fm-order" id="it-order" hidden></div>
+      <div class="fm-targets" id="it-targets"></div>
+      <details class="fx-fold" id="item-setup">
+        <summary><b>设置</b></summary>
+        <div class="fx-fold-body">
+        <div class="fm-checks">
+          <label><input id="it-hud" type="checkbox" checked> 游戏页内悬浮看板（功能启动才出现，停止自动收起，可拖动 / 可折叠）</label>
+        </div>
+        </div>
+      </details>
+      <div class="ug-btns">
+        <button id="it-now" class="ghost ug-btn">开始刷取</button>
+        <button id="it-stop" class="ghost ug-btn ug-stop" disabled>停止</button>
+      </div>
+      <div class="fm-tally" id="it-tally"></div>
+      <ul class="fm-logs" id="it-logs"><li class="empty">还没有事件</li></ul>
+      <div class="ug-btns"><button id="it-clear" class="ghost ug-btn">清零统计</button></div>
+      <p class="ug-note" id="it-note"></p>
+        <details class="fx-fold fx-note">
+          <summary><b>说明</b></summary>
+          <div class="fx-fold-body">
+          <p class="pane-hint">勾选想要的稀有道具，按勾选顺序<b>一种一种刷，每种只拿一次</b>（到手变「已获得」）。地图没解锁、或这会儿天气 / 时段不对的自动排到队尾，先刷别的；全部到手后自动停。</p>
+          </div>
+        </details>
+    </div>
+  </details>
+  <!-- v1.129：按玩家要求整张「树果刷取」卡片删除（含面板、消息、引擎与数据），
+       自动化任务这一栏只剩：图鉴捕捉 / 传说追踪 / 稀有道具刷取 / 联盟刷钱 / 定点循环。 -->
+  <details class="pane" id="pane-farm">
+    <summary><b>联盟刷钱</b><span class="brief" id="brief-farm"></span></summary>
+    <div class="pane-body">
+      <div class="run" id="farm-phase" data-state="off"><b class="rst">未启动</b><span class="rt">点「开始联盟刷钱」就行</span></div>
+      <!-- 第二十二批：原来这里还有一条 #farm-note，跟上面的状态栏说的是同一件事，已删除 -->
+      <div class="ug-sum" id="farm-sum">收益：—</div>
+      <!-- 第五十九批：三档「打到第几位就切走重开」（对齐下载版）。
+           联盟没通关时训练家是 1.8 倍，通了就掉到半价，所以默认不打冠军。 -->
+      <div class="farm-mode">
+        <label class="farm-pick" data-mode="top3">
+          <input type="radio" name="farmMode" value="top3">
+          <span><b>只刷前 3 关</b><em>打完第 3 个天王就切走重开，第 4 关不打</em></span>
+        </label>
+        <label class="farm-pick" data-mode="uncleared">
+          <input type="radio" name="farmMode" value="uncleared" checked>
+          <span><b>不打冠军 · 默认</b><em>打完 4 天王就切走重开，永远不打冠军 —— 只要联盟没通关，训练家就一直是 1.8 倍赏金</em></span>
+        </label>
+        <label class="farm-pick" data-mode="cleared">
+          <input type="radio" name="farmMode" value="cleared">
+          <span><b>连冠军一起打完</b><em>打完整条联盟再重开；通关后赏金是半价，但训练家最多</em></span>
+        </label>
+        <label class="farm-pick" data-mode="giant">
+          <input type="radio" name="farmMode" value="giant">
+          <span><b>巨人洞窟(合众)· 不打关底</b><em>第 84 章 · 只刷 24 场训练家,最后一场打完就点「重新挑战」重开,<b>不去碰关底 BOSS(Goyah)</b>;理论期望约 6.1 万/轮</em></span>
+        </label>
+      </div>
+      <ul class="farm-stat" id="farm-stat"><li class="empty">还没开始</li></ul>
+      <details class="fx-fold" id="farm-setup">
+        <summary><b>设置</b></summary>
+        <div class="fx-fold-body">
+        <div class="dex-checks">
+          <label><input id="farm-hud" type="checkbox" data-key="farmHud" checked> 游戏页内悬浮看板（功能启动才出现，停止自动收起，可拖动 / 可折叠）</label>
+        </div>
+        </div>
+      </details>
+      <div class="ug-btns">
+        <button id="farm-now" class="ghost ug-btn">开始联盟刷钱</button>
+        <button id="farm-stop" class="ghost ug-btn ug-stop" disabled>停止联盟刷钱</button>
+      </div>
+        <details class="fx-fold fx-note">
+          <summary><b>说明</b></summary>
+          <div class="fx-fold-body">
+          <p class="pane-hint">反复刷<b>联盟</b>：打完一轮自动重开，馆主那场跳过。联盟没通关时训练家有 <b>1.8 倍</b>赏金，所以默认<b>打完 4 天王就切走、永远不打冠军</b>，倍率一直留着；当前地区联盟没开时会自动回已解锁的那个地区。</p>
+          </div>
+        </details>
+    </div>
+  </details>
+  <details class="pane" id="pane-orb">
+    <summary><b>定点循环</b><span class="brief" id="brief-orb" data-state="off">未启动</span></summary>
+    <div class="pane-body">
+      <div class="run" id="orb-phase" data-state="off"><b class="rst">未启动</b><span class="rt">正在检测连接…</span></div>
+      <!-- 第六十九批：目标只剩「定点循环」一种，下拉没有意义了，整行去掉；
+           v1.156：刷洛托姆已搬到「特殊捕捉」 -->
+      <div class="orb-row" id="point-row">
+        <label for="point-region">定点</label>
+        <select id="point-region" title="地区 / 模式">
+          <option value="dust2">尘土双章</option>
+          <option value="kanto">关都</option>
+          <option value="johto">城都</option>
+          <option value="hoenn">丰缘</option>
+          <option value="sinnoh">神奥</option>
+          <option value="unova">合众</option>
+        </select>
+        <select id="point-ch" title="章节"></select>
+        <select id="point-ch2" title="第二章节（尘土双章）" style="display:none"></select>
+        <select id="point-step" title="时间线第几个点"></select>
+        <button id="point-take" class="ghost ug-btn" type="button">取当前</button>
+      </div>
+      <p class="ug-note" id="orb-note">—</p>
+      <!-- 第六十七批：目标只剩「定点循环 / 刷洛托姆」，宝珠计数行没有对应预设了，先收起 -->
+      <div class="ug-sum" id="orb-sum" hidden>金刚宝珠 — · 白玉宝珠 —</div>
+      <div class="ug-sum" id="orb-tally">累计获得 0 次道具</div>
+      <ul class="ug-slots" id="orb-items"><li class="empty">还没有统计</li></ul>
+      <div class="ug-sum" id="orb-cycles">循环 0 次</div>
+      <ul class="ug-slots" id="orb-log"><li class="empty">还没开始</li></ul>
+      <details class="fx-fold" id="orb-setup">
+        <summary><b>设置</b></summary>
+        <div class="fx-fold-body">
+        <div class="dex-checks">
+          <label><input id="orb-hud" type="checkbox" data-key="orbHud" checked> 游戏页内悬浮看板（功能启动才出现，停止自动收起，可拖动 / 可折叠）</label>
+        </div>
+        </div>
+      </details>
+      <div class="ug-btns">
+        <button id="orb-now" class="ghost ug-btn" type="button">开始</button>
+        <button id="orb-stop" class="ghost ug-btn ug-stop" type="button" disabled>停止</button>
+      </div>
+      <div class="ug-btns">
+        <button id="orb-clear" class="ghost ug-btn" type="button">统计清零</button>
+      </div>
+      <!-- v1.129：删掉「刷新页面后自动继续」这个独立开关 —— 它本来就是这一张卡的事，
+           合并进功能本身：点「开始」就一直跑（游戏页刷新 / 自动刷新后也自己接着跑），
+           只有点「停止」才真的停。全局那一条「刷新页面后功能继续」仍然管总。 -->
+        <details class="fx-fold fx-note">
+          <summary><b>说明</b></summary>
+          <div class="fx-fold-body">
+          <p class="pane-hint">在一个章节里从头走到<b>你指定的那个点</b>，然后切走再回来，一直循环。地区 / 章节 / 点位自己选，也可以先在游戏里走到想停的位置再点<b>「取当前」</b>。点「开始」后就一直跑（<b>刷新游戏页也会自己接着跑</b>），只有点「停止」才真的停。它和其它卡片<b>一次只跑一个</b>：开它会把别的停掉，别处开起来它也会自己停。刷洛托姆在「特殊捕捉」里。</p>
+          </div>
+        </details>
+    </div>
+  </details>
+  <!-- 1.9.57：整块藏起来了（回到 1.9.55 之前）。想放出来：去掉 hidden，
+       再把 content.js 里的 RAID_PANEL 改成 true。 -->
+  <details class="pane" id="pane-raid" hidden>
+    <summary><b>异色团体战</b><span class="brief" id="brief-raid"></span></summary>
+    <div class="pane-body">
+      <div class="run" id="raid-phase" data-state="off"><b class="rst">未启动</b><span class="rt">打开团体战页后可用</span></div>
+      <p class="ug-note" id="raid-note">—</p>
+      <div class="ug-sum" id="raid-sum">新团体战：—</div>
+      <ul class="ug-slots" id="raid-list"><li class="empty">打开一次异色团体战页就能读到 4 个地区</li></ul>
+      <div class="ug-btns">
+        <button id="raid-now" class="ghost ug-btn">开始连战</button>
+        <button id="raid-stop" class="ghost ug-btn ug-stop" disabled>停止连战</button>
+      </div>
+        <details class="fx-fold fx-note">
+          <summary><b>说明</b></summary>
+          <div class="fx-fold-body">
+          <p class="pane-hint">异色团体战：抽到哪个地区就打哪个，一轮打完自动接着打，直到今天的次数用完。</p>
+          </div>
+        </details>
+    </div>
+  </details>
+  <p class="sec-label">一次性操作<em>点一次就完事，不占页面</em></p>
+  <!-- v1.183:按玩家要求这颗榜单**默认收起**。
+       这里不写 open;展开/收起状态由 popup.js 的 paneFold() 记住,
+       记忆范围 = 这一次浏览器启动(sessionStorage,关浏览器即忘)。
+       所以「本次启动内跟随操作、下次刷新后回到默认收起」正好成立。 -->
+  <details class="pane" id="pane-stab">
+    <!-- v1.110:标题行右边直接放「威力 / 综合」两段开关(玩家要求从卡片正文挪上来),
+         正文顶部那段「只读数据表算出来的参考榜…」说明按玩家要求删掉；
+         玩法规则挪进标题的 title，鼠标悬停就能看，正文只留榜单本身。 -->
+    <summary title="只读数据表算出来的参考榜：按本系招的期望伤害或综合强度给宝可梦排序，跟游戏运行状态无关。
+只算本系招，每只取期望最高的一招（双属性两个属性各排一次）；命中率按游戏自己的规则：威力 ≤40 必中，≥150 恒定 80%，中间线性折算；进化链前面形态能学的招也算进来；自爆、大爆炸、一击必杀、同归于尽不参与排名。
+多形态宝可梦（灵兽形态、洛托姆五种形态、阿尔宙斯 16 个石板形态、暗黑 / 焰白酋雷姆、代欧奇希斯等）在榜上各占一行、各算各的名次，详情页芯片与排行榜高亮按真实形态取数。
+综合 = 输出 × 耐久：输出分按本属性的最高期望伤害折算，耐久分按 HP ×（防御 + 特防）折算，两项相乘再按属性内第一名记 100 分 —— 光能打或光能扛都上不了榜首。">
+      <b>本系威力/综合 排名</b>
+      <div class="stab-mode" id="stab-mode">
+        <button type="button" class="sm-b on" data-m="dmg">威力</button>
+        <button type="button" class="sm-b" data-m="comp">综合</button>
+      </div>
+    </summary>
+    <div class="pane-body">
+      <!-- v1.109：原来只有一张「本系威力榜」，现在同一份表能切两种口径：
+           威力榜 = 本系最强招的期望伤害；综合榜 = 输出 × 耐久（属性内第一名 100）。
+           榜单计算在 ranks.js，游戏详情页那颗徽章也是读同一份。 -->
+      <div class="stab-head">
+        <div class="stab-tabs" id="stab-tabs"></div>
+        <!-- v1.138：威力 / 综合切换按钮后那一行算式，跟游戏页弹窗用同一份口径 -->
+        <p class="stab-formula" id="stab-formula"></p>
+      </div>
+      <table class="stab" id="stab-tbl"></table>
+      <!-- v1.139：按玩家要求删掉表下两段说明（第一名算式拆解、多形态各算各的），
+           榜单上方那行公式已经把口径写清楚了。 -->
+    </div>
+  </details>
+  <!-- v1.110：按玩家要求删掉「按钮自定义」卡片（仓库「整理」「可等阶」两个按钮功能
+       有 bug 不生效，整套停用并移除入口）。 -->
+  <!-- v1.96：游戏新增「技能禁用」系统 —— 一键按规则把多余的招式点掉 -->
+  <details class="pane" id="pane-moveban">
+    <summary><b>招式禁用</b><span class="brief" id="brief-moveban" data-state="idle">手动操作</span></summary>
+    <div class="pane-body">
+      <div class="ug-btns">
+        <button id="mb-apply" class="ghost ug-btn" type="button">一键禁用多余招式</button>
+        <button id="mb-clear" class="ghost ug-btn ug-stop" type="button">全部恢复</button>
+        <button id="mb-status" class="ghost ug-btn" type="button">读取状态</button>
+      </div>
+      <div class="kd-note" id="mb-note"></div>
+        <details class="fx-fold fx-note">
+          <summary><b>说明</b></summary>
+          <div class="fx-fold-body">
+          <p class="pane-hint">游戏里点一下招式，它就不再被使用。这里<b>一键替每只宝可梦算好该留哪几招</b>，其余全部禁用（保存由游戏自己完成，插件不碰存档文件）。</p>
+          <p class="pane-hint">只留三类：<b>①</b> 每个属性里<b>伤害期望最高</b>的那一招；<b>②</b> <b>没威力的变化类招式</b>；<b>③</b> 攻击招里<b>附加状态命中率 ≥ 50%</b> 的那几招（取面板上显示的那个命中率）。<b>②③ 是额外保留</b>，不会被同属性更高威力的招挤掉（例：炼狱 75% 会和过热一起留下）。</p>
+          </div>
+        </details>
+    </div>
+  </details>
+  <!-- 第二十二批：跟「宝可梦收藏」同类的一次性操作卡片，统一收到列表最下面、默认收起，
+       不放运行状态行；右上角只在读到状态后显示「开启 X/Y」 -->
+  <details class="pane" id="pane-keepdup">
+    <summary><b>保留重复</b><span class="brief" id="brief-keepdup" data-state="idle">手动操作</span></summary>
+    <div class="pane-body">
+      <div class="ug-btns">
+        <button id="kd-on" class="ghost ug-btn" type="button">一键全部开启</button>
+        <button id="kd-off" class="ghost ug-btn" type="button">一键全部关闭</button>
+        <button id="kd-refresh" class="ghost ug-btn" type="button">读取状态</button>
+      </div>
+      <div class="kd-note" id="kd-note"></div>
+        <details class="fx-fold fx-note">
+          <summary><b>说明</b></summary>
+          <div class="fx-fold-body">
+          <p class="pane-hint">一键把<b>所有宝可梦家族</b>的「保留重复」打开或关闭。插件不读写存档、不改任何存档字段，只调用游戏自己的开关（等同在每张详情卡上逐个点「保留重复」），保存也由游戏自己完成。</p>
+          </div>
+        </details>
+    </div>
+  </details>
+
+  <section class="actions">
+    <button id="reconnect" class="primary">立即重连</button>
+  </section>
+
+  <section class="logs" id="logs">
+    <div class="logs-head">
+      <b>事件日志</b>
+      <span class="log-count" id="log-count">0 条</span>
+      <span class="log-tools">
+        <button id="log-clear" class="tiny" type="button">清空</button>
+        <button id="log-copy" class="tiny" type="button">复制</button>
+      </span>
+    </div>
+    <div class="log-filters" id="log-filters">
+      <button type="button" data-level="all" class="on">全部</button>
+      <button type="button" data-level="info">提示</button>
+      <button type="button" data-level="ok">成功</button>
+      <button type="button" data-level="warn">警告</button>
+      <button type="button" data-level="error">错误</button>
+    </div>
+    <ul id="log"><li class="empty">还没有事件</li></ul>
+  </section>
+
+  <!-- v1.144：检测更新 —— 更新源已内置（v1.146 起，Gitee 上的 update.json 清单直链）。
+       v1.148：发现新版本后可以直接「一键覆盖安装」—— 打开更新页，选一次插件文件夹，
+       之后每次升级都是点一下：下载 → 校验 → 写进文件夹 → 重载扩展 → 刷新游戏页。 -->
+  <!-- 检测更新 —— 更新源已内置（Gitee 上的 update.json 清单直链）。
+       v1.150：「检测到新版本」只提示，不再自动往「下载」文件夹塞包。
+       v1.151：「一键覆盖安装」和「下载新版本压缩包」两颗键**都常显**，不再按
+       手机 / 电脑藏键 —— 能不能写文件夹由浏览器能力决定（File System Access API），
+       不支持的机器点「一键覆盖安装」照样有路走（更新页改成下载 zip + 打开扩展管理）。
+       v1.152：地下通道派遣修「每次只派出一队」（等入列把「准备中」当终点，队伍其实派出去了
+       却判失败；加上一轮预算只够一队、派完还要等下一批回来才动，剩下槽位一挂就是一小时）。
+       v1.153：培育屋按蛋位干活 —— 蛋位满了（里面有孵好却收不了的蛋）不再为喂靛莓果 / 催蛋
+       一秒切一次页；白跑一趟会记「没进展」，连两趟冷却 90 秒。
+       v1.157：特殊捕捉新增「特殊相遇」（花岩怪 / 牙牙，一次性与按序号多选），洛托姆形态可折叠；探险预览删「经验预存」。 -->
+  <details class="pane" id="pane-update">
+    <summary><b>检测更新</b><span class="brief" id="brief-update">未检测</span></summary>
+    <div class="pane-body">
+      <div class="ug-btns">
+        <button id="upd-check" class="ug-btn" type="button">检测更新</button>
+        <button id="upd-zip" class="ug-btn ghost" type="button" disabled>下载新版本压缩包</button>
+        <button id="upd-apply" class="ug-btn" type="button" disabled>一键覆盖安装</button>
+      </div>
+      <label class="upd-auto"><input type="checkbox" id="upd-auto"> 自动检查（每 6 小时 + 启动时）</label>
+      <p class="pane-hint" id="upd-status" data-tone="idle">更新源已内置，点「检测更新」立即检查。</p>
+      <details class="fx-fold fx-note">
+        <summary><b>说明</b></summary>
+        <div class="fx-fold-body">
+          <p class="pane-hint">「检测更新」<b>只比对版本、只提示</b>，不会自动下载任何东西；要不要装、怎么装由你点。发现新版本后两颗键都能点：<br><b>「一键覆盖安装」</b>—— 打开更新页，把新版直接装进去。浏览器允许网页写文件夹时（电脑 Chrome / Edge，以及支持 File System Access API 的浏览器）：<b>第一次</b>选一次你现在加载的那个 <code>pokecatch-anti-disconnect</code> 文件夹（浏览器规定插件不能改写自己的安装目录，这一步只能你自己指一次，选过就记住），之后点「开始覆盖安装」就自动下载新版 → 核对 sha256 → 逐个文件写进那个文件夹 → 重载插件 → 刷新游戏页，不用去 chrome://extensions 点「重新加载」，也不用按 F5。<b>浏览器没有这个能力时</b>（手机上的 Kiwi / 狐猴等直接加载压缩包的浏览器）：更新页会自动换成「下载 zip → 打开扩展管理重新导入」这条路，一键这颗键不会变成死键。<br><b>「下载新版本压缩包」</b>—— 只把新版 zip 存一份到本机（电脑上想留个备份、手机上自己导入，都用这颗）。<br>更新源已内置（Gitee 仓库的 update.json 清单直链，无需填写），清单格式：<br>{"name":"pokecatch-anti-disconnect","version":"1.157","changelog":"更新内容","min_host_version":"0.0.0","download_url":"压缩包直链","sha256":"校验值（可选，填了就会校验）"}</p>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <!-- 第一百一十九批：配置本地持久化（新增 UI 页面） -->
+  <details class="pane" id="pane-cfg">    <summary><b>配置备份</b><span class="brief" id="brief-cfg">更新不重设</span></summary>
+    <div class="pane-body">
+      <div class="ug-btns">
+        <button id="cfg-export" class="ug-btn" type="button">导出配置</button>
+        <button id="cfg-import" class="ug-btn" type="button">导入配置</button>
+        <button id="cfg-restore" class="ug-btn ghost" type="button">从本地备份恢复</button>
+      </div>
+      <input id="cfg-file" type="file" accept="application/json,.json" hidden>
+      <p class="pane-hint" id="cfg-note" data-tone="idle">正在读取本地备份状态…</p>
+        <details class="fx-fold fx-note">
+          <summary><b>说明</b></summary>
+          <div class="fx-fold-body">
+          <p class="pane-hint">插件已固定扩展 ID，并把<b>全部设置</b>（含各卡片开关与任务开启状态）自动备份到游戏页本地；更新 / 重装插件不用重新设置，上次在跑的任务会照原状接上。也可以手动导出 / 导入一份配置。</p>
+          </div>
+        </details>
+    </div>
+  </details>
+
+  <!-- 第六十九批：页脚先放权益声明（免费、付费都是被骗），再放原来的只读说明 -->
+  <footer>
+    <p class="rights">该软件为免费提供，任何付费渠道都属被骗。</p>
+    <p class="fine">只读存档与页面 DOM、模拟点击操作界面；不改存档、不拦截请求、不上传数据</p>
+  </footer>
+
+  <div id="feed-tip" class="feed-tip" hidden></div>
+
+  <script src="defaults.js"></script>
+  <script src="game-ui.js"></script>
+  <script src="items-data.js"></script>
+  <script src="dex-data.js"></script>
+  <script src="chapters-data.js"></script>
+  <script src="stab.js"></script>
+  <script src="ranks.js"></script>
+  <script src="underground-ui.js"></script>
+  <script src="popup.js?v=1.188"></script>
+</body>
+</html>

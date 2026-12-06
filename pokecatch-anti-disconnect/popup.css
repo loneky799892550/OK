@@ -1,0 +1,5095 @@
+/* ===== 外观主题 =====
+ * 颜色一律走语义变量；--bg 用系统色 Canvas，直接取浏览器窗口底色。
+ * theme.js 在 <head> 里同步写 data-scheme，下面的 media 块是脚本没跑起来时的兜底。
+ * 改配色只改这两张表，别再把颜色写进具体规则里。
+ */
+:root {
+  color-scheme: dark;
+  --bg: Canvas;
+  --card: #1b1f2b;
+  --card2: #222735;
+  --sunken: #12161f;
+  --tip-bg: #0e1118;
+  --line: #2c3242;
+  --line-strong: #2a3242;
+  --line-hover: #3b4256;
+  --text: #e8ecf4;
+  --text-soft: #cdd5e4;
+  --muted: #9aa4b8;
+  --faint: #6f7a90;
+  --gold: #ffcb05;
+  --dex-t: #cfc0f5; --dex-wash: rgba(148,109,235,.16); --dex-line: rgba(148,109,235,.42);
+  --gold-solid: #ffcb05;
+  --gold-soft: #e8c76a;
+  --gold-tint: rgba(255,203,5,.78);
+  --gold-wash: rgba(255,203,5,.10);
+  --gold-wash-soft: rgba(255,203,5,.08);
+  --gold-border: rgba(255,203,5,.55);
+  --on-gold: #201a00;
+  --green: #3ddc84;
+  --green-soft: #3f8f62;
+  --on-green: #0e1512;
+  --red: #e3353b;
+  --danger: #ff9a9a;
+  --danger-soft: #ff8a8a;
+  --danger-strong: #ff6b6b;
+  --danger-line: rgba(255,120,120,.35);
+  --danger-glow: rgba(255,107,107,.4);
+  /* 第一百一十三批：风险项（最小化也保持在线 / 沉浸通关模式）的红色高亮底色 */
+  --risk-wash: rgba(255,107,107,.13);
+  --blue: #4a8fd6;
+  --blue-soft: #8fc4f0;
+  --track: #333a4b;
+  --track-on: #2f7d4f;
+  --knob: #c9d1e0;
+  --warn: #ffd479;
+  --warn-text: #ffe07a;
+  --warn-bg: #2a2410;
+  --warn-line: #6b5a10;
+  --warn-wash: rgba(255,212,121,.08);
+  /* 第二十批：功能卡片「运行状态」配色 */
+  --run-on-line: rgba(61,220,132,.45);
+  --run-on-wash: rgba(61,220,132,.10);
+  --run-wait-line: rgba(255,203,5,.45);
+  --run-wait-wash: rgba(255,203,5,.09);
+  --row-line: rgba(255,255,255,.045);
+  --log-line: rgba(255,255,255,.04);
+  --shadow: rgba(0,0,0,.5);
+  --filter-on-bg: #2c3446;
+  --filter-on-line: #3b4458;
+  --mod-bg: #252b3a;
+  --mod-fg: #7e8aa2;
+  --lv-info-bg: #2a3446;
+  --lv-info-fg: #9fb4d8;
+  --lv-ok-bg: #173b2a;
+  --lv-ok-fg: #7ce0a5;
+  --lv-warn-bg: #3d3212;
+  --lv-error-bg: #3f1d20;
+  --lv-debug-bg: #282c38;
+  --lv-debug-fg: #8a93a6;
+  --blue-accent: #4d8ef7;
+  --hairline-bg: rgba(255,255,255,.03);
+  --hairline: rgba(255,255,255,.07);
+  --blue-line: rgba(120,170,255,.45);
+  /* 第七批：分类卡 / 状态卡的强调色，默认中性；popup.js 会按游戏配色内联覆盖 */
+  --dxc: var(--line-strong);
+}
+
+:root[data-scheme="light"] {
+  color-scheme: light;
+  --bg: Canvas;
+  --card: #f7f9fc;
+  --card2: #eef2f8;
+  --sunken: #f0f3f8;
+  --tip-bg: #ffffff;
+  --line: #dce2ec;
+  --line-strong: #cbd3e0;
+  --line-hover: #b9c3d4;
+  --text: #1b2231;
+  --text-soft: #2b3446;
+  --muted: #5c677d;
+  --faint: #78849a;
+  --gold: #8a6500;
+  --dex-t: #5f3aa8; --dex-wash: #efe7fc; --dex-line: #cdb6ee;
+  --gold-solid: #ffcb05;
+  --gold-soft: #a87900;
+  --gold-tint: rgba(120,88,0,.92);
+  --gold-wash: rgba(170,125,0,.12);
+  --gold-wash-soft: rgba(170,125,0,.09);
+  --gold-border: rgba(160,115,0,.55);
+  --on-gold: #201a00;
+  --green: #0a7a45;
+  --green-soft: #0a7a45;
+  --on-green: #ffffff;
+  --red: #c62830;
+  --danger: #b3261e;
+  --danger-soft: #b3261e;
+  --danger-strong: #a51c15;
+  --danger-line: rgba(179,38,30,.35);
+  --danger-glow: rgba(179,38,30,.18);
+  /* 第一百一十三批：风险项的红色高亮底色（浅色主题） */
+  --risk-wash: rgba(179,38,30,.09);
+  --blue: #1c5f9e;
+  --blue-soft: #1c5f9e;
+  --track: #c6cfdd;
+  --track-on: #2f7d4f;
+  --knob: #ffffff;
+  --warn: #8a5f00;
+  --warn-text: #6d4a00;
+  --warn-bg: #fff4d0;
+  --warn-line: #e0c264;
+  --warn-wash: rgba(190,145,0,.10);
+  /* 第二十批：功能卡片「运行状态」配色 */
+  --run-on-line: rgba(10,122,69,.45);
+  --run-on-wash: rgba(10,122,69,.08);
+  --run-wait-line: rgba(160,115,0,.45);
+  --run-wait-wash: rgba(170,125,0,.09);
+  --row-line: rgba(20,30,60,.08);
+  --log-line: rgba(20,30,60,.07);
+  --shadow: rgba(28,40,70,.18);
+  --filter-on-bg: #e2e8f2;
+  --filter-on-line: #c4cede;
+  --mod-bg: #e8edf5;
+  --mod-fg: #5c677d;
+  --lv-info-bg: #e3ebf8;
+  --lv-info-fg: #24508f;
+  --lv-ok-bg: #dff2e6;
+  --lv-ok-fg: #0a6b3d;
+  --lv-warn-bg: #fff1cf;
+  --lv-error-bg: #fde4e2;
+  --lv-debug-bg: #eceff4;
+  --lv-debug-fg: #5c677d;
+  --blue-accent: #1c5f9e;
+  --hairline-bg: rgba(30,50,100,.035);
+  --hairline: rgba(20,40,80,.12);
+  --blue-line: rgba(28,95,158,.5);
+  --dxc: var(--line-strong);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-scheme="dark"]) {
+    color-scheme: light;
+    --bg: Canvas;
+    --card: #f7f9fc;
+    --card2: #eef2f8;
+    --sunken: #f0f3f8;
+    --tip-bg: #ffffff;
+    --line: #dce2ec;
+    --line-strong: #cbd3e0;
+    --line-hover: #b9c3d4;
+    --text: #1b2231;
+    --text-soft: #2b3446;
+    --muted: #5c677d;
+    --faint: #78849a;
+    --gold: #8a6500;
+  --dex-t: #5f3aa8; --dex-wash: #efe7fc; --dex-line: #cdb6ee;
+    --gold-solid: #ffcb05;
+    --gold-soft: #a87900;
+    --gold-tint: rgba(120,88,0,.92);
+    --gold-wash: rgba(170,125,0,.12);
+    --gold-wash-soft: rgba(170,125,0,.09);
+    --gold-border: rgba(160,115,0,.55);
+    --on-gold: #201a00;
+    --green: #0a7a45;
+    --green-soft: #0a7a45;
+    --on-green: #ffffff;
+    --red: #c62830;
+    --danger: #b3261e;
+    --danger-soft: #b3261e;
+    --danger-strong: #a51c15;
+    --danger-line: rgba(179,38,30,.35);
+    --danger-glow: rgba(179,38,30,.18);
+  /* 第一百一十三批：风险项的红色高亮底色（浅色主题） */
+  --risk-wash: rgba(179,38,30,.09);
+    --blue: #1c5f9e;
+    --blue-soft: #1c5f9e;
+    --track: #c6cfdd;
+    --track-on: #2f7d4f;
+    --knob: #ffffff;
+    --warn: #8a5f00;
+    --warn-text: #6d4a00;
+    --warn-bg: #fff4d0;
+    --warn-line: #e0c264;
+    --warn-wash: rgba(190,145,0,.10);
+    --row-line: rgba(20,30,60,.08);
+    --log-line: rgba(20,30,60,.07);
+    --shadow: rgba(28,40,70,.18);
+    --filter-on-bg: #e2e8f2;
+    --filter-on-line: #c4cede;
+    --mod-bg: #e8edf5;
+    --mod-fg: #5c677d;
+    --lv-info-bg: #e3ebf8;
+    --lv-info-fg: #24508f;
+    --lv-ok-bg: #dff2e6;
+    --lv-ok-fg: #0a6b3d;
+    --lv-warn-bg: #fff1cf;
+    --lv-error-bg: #fde4e2;
+    --lv-debug-bg: #eceff4;
+    --lv-debug-fg: #5c677d;
+    --blue-accent: #1c5f9e;
+    --hairline-bg: rgba(30,50,100,.035);
+    --hairline: rgba(20,40,80,.12);
+    --blue-line: rgba(28,95,158,.5);
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: 360px;
+  max-height: 600px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 12px 12px 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.45 system-ui, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand .mono { font-size: 20px; line-height: 1; }
+.brand b { display: block; font-size: 14px; }
+.brand small { color: var(--muted); font-size: 11px; }
+
+.pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.pill.on { color: var(--on-green); background: var(--green); border-color: var(--green); font-weight: 700; }
+.pill.off { color: #fff; background: var(--red); border-color: var(--red); font-weight: 700; }
+.pill.warn { color: var(--gold); border-color: var(--warn-line); background: var(--warn-bg); }
+
+.hint {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  color: var(--warn-text);
+  font-size: 12px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 0;
+  font-size: 12px;
+}
+.row span { color: var(--muted); }
+.row b { font-variant-numeric: tabular-nums; }
+
+.toggles {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 4px 10px;
+  margin-bottom: 10px;
+}
+
+.sw {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.sw:last-child { border-bottom: 0; }
+.sw input { position: absolute; opacity: 0; pointer-events: none; }
+
+.sw .track {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 19px;
+  margin-top: 1px;
+  border-radius: 999px;
+  background: var(--track);
+  position: relative;
+  transition: background .15s;
+}
+.sw .track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--knob);
+  transition: transform .15s;
+}
+.sw input:checked + .track { background: var(--track-on); }
+.sw input:checked + .track::after { transform: translateX(15px); background: #fff; }
+.sw input:focus-visible + .track { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.sw .txt { display: block; }
+.sw .txt em { display: block; font-style: normal; font-size: 12.5px; }
+.sw .txt small { display: block; color: var(--muted); font-size: 11px; line-height: 1.35; }
+.sw.danger .txt em { color: var(--danger-soft); }
+
+.sw.star {
+  margin: -2px -6px 2px;
+  padding: 9px 6px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--gold-wash), transparent 70%);
+}
+.sw.star .txt em { color: var(--gold); font-weight: 700; }
+
+/* 第一百一十三批：风险项 —— 版式跟 .star 一样是整块高亮，但配色改成红色：
+ * 「最小化也保持在线」「沉浸通关模式」这两项打开有被判异常 / 误操作的风险，
+ * 玩家要求标红提醒，并把默认状态改回关闭。 */
+.sw.risk {
+  margin: -2px -6px 2px;
+  padding: 9px 6px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--risk-wash), transparent 70%);
+  box-shadow: inset 0 0 0 1px var(--danger-line);
+}
+.sw.risk .txt em { color: var(--danger-strong); font-weight: 700; }
+.sw.risk .txt small { color: var(--text-soft); }
+/* 只把描述开头那个「风险」标签染红，正文里其它加粗（玩法说明）保持正常色，免得满屏红 */
+.sw.risk .txt small > b:first-child { color: var(--danger-strong); }
+
+/* ---- 自动喂食 ---- */
+.feed {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 10px;
+  margin-bottom: 10px;
+}
+
+.feed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.feed-title b { font-size: 12.5px; }
+.feed-title small { display: block; color: var(--muted); font-size: 11px; line-height: 1.35; }
+
+.feed-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  max-height: 210px;
+  overflow: auto;
+}
+.feed-list li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+.feed-list li:first-child { border-top: 0; }
+.feed-list li.empty {
+  display: block;
+  padding: 7px 0 3px;
+  color: var(--faint);
+  font-size: 11.5px;
+  border-top: 0;
+}
+
+.fi-ico {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  image-rendering: pixelated;
+  border-radius: 4px;
+  background: var(--sunken);
+}
+
+/* 果实效果浮层（插件自己的，不走浏览器原生 tooltip） */
+.feed-tip {
+  position: fixed;
+  z-index: 50;
+  max-width: 260px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: var(--tip-bg);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 11.5px;
+  line-height: 1.55;
+  white-space: pre-line;
+  box-shadow: 0 10px 24px var(--shadow);
+  pointer-events: none;
+}
+.fi-txt { flex: 1 1 auto; min-width: 0; }
+.fi-txt b {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fi-txt small { color: var(--muted); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+
+.mini { position: relative; display: inline-flex; flex: 0 0 auto; cursor: pointer; }
+.mini input { position: absolute; opacity: 0; pointer-events: none; }
+.mini .track {
+  width: 32px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--track);
+  position: relative;
+  transition: background .15s;
+}
+.mini .track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--knob);
+  transition: transform .15s;
+}
+.mini input:checked + .track { background: var(--track-on); }
+.mini input:checked + .track::after { transform: translateX(14px); background: #fff; }
+.mini input:focus-visible + .track { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.ug-note {
+  margin: 6px 0 2px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: var(--sunken);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+  min-height: 15px;
+  word-break: break-word;
+}
+
+.ug-btn {
+  width: 100%;
+  margin: 4px 0 6px;
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
+/* 一键派遣 + 停止自动派遣，并排一行 */
+.ug-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.ug-btns .ug-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 4px 0 6px;
+  white-space: nowrap;
+}
+
+/* 第十二批：一键保留重复的结果提示
+ * 第二十二批：这块卡片改成一次性操作（不收运行状态），原来那条 .kd-state 结果框已删，
+ * 家族数改成右上角角标「开启 X/Y」 */
+.kd-note { min-height: 15px; margin-top: 4px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.kd-note.ok { color: var(--gold); }
+.kd-note.bad { color: var(--danger); }
+
+.ug-stop {
+  color: var(--danger);
+  border-color: var(--danger-line);
+}
+
+.ug-stop:disabled {
+  opacity: 0.45;
+  color: var(--muted);
+  border-color: var(--line);
+}
+
+/* 地下通道：4 个槽位的状态 */
+.ug-sum {
+  margin: 4px 0 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ug-slots {
+  list-style: none;
+  margin: 0 0 6px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ug-slots li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--sunken);
+  border-left: 2px solid var(--line-strong);
+  font-size: 11px;
+}
+
+.ug-slots li b {
+  flex: none;
+  width: 46px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.ug-slots li em {
+  font-style: normal;
+  color: var(--muted);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.ug-slots li { flex-wrap: wrap; }
+
+/* 槽位上的探险主题 + 属性徽标 */
+.ug-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.ug-meta i {
+  font-style: normal;
+  font-size: 10px;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--sunken);
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.ug-ty {
+  background: transparent;
+  color: var(--muted);
+}
+
+/* v1.154：槽位里那三只 —— 每只一行：立绘 · 名字 · 等级 · 等阶 · 属性 */
+.ug-team {
+  flex: 1 0 100%;
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 4px 0 0;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ug-team li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  font-size: 10px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.ug-team li em {
+  font-style: normal;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 92px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text-soft);
+}
+
+.ug-team li .lv {
+  flex: none;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 等阶：I–V 的罗马数字，金色小方片，跟游戏里那个角标一个意思 */
+.ug-team li .rk {
+  flex: none;
+  min-width: 14px;
+  padding: 0 3px;
+  text-align: center;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 14px;
+  border-radius: 3px;
+  color: var(--gold-soft);
+  border: 1px solid var(--gold-line, var(--line));
+  background: var(--gold-bg, var(--sunken));
+}
+
+.ug-team li .ty {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  gap: 3px;
+  font-weight: 400;
+  overflow: hidden;
+}
+
+.ug-team li .ty .ug-ty { font-size: 9px; padding: 1px 4px; }
+
+/* 异色：名字带一点金色，别整行发光 */
+.ug-team li.sh em { color: var(--gold-soft); }
+
+img.mon-art.ug-mon-art {
+  width: 20px;
+  height: 20px;
+  margin-right: 0;
+  vertical-align: 0;
+}
+
+.ug-slots li.run { border-left-color: var(--blue); }
+.ug-slots li.run em { color: var(--blue-soft); }
+.ug-slots li.done { border-left-color: var(--gold); }
+.ug-slots li.done b { color: var(--gold); }
+.ug-slots li.done em { color: var(--gold-soft); }
+.ug-slots li.free { border-left-color: var(--green-soft); }
+.ug-slots li.locked { border-left-color: var(--line-strong); }
+.ug-slots li.locked b,
+.ug-slots li.locked em { color: var(--faint); }
+.ug-slots li.empty {
+  display: block;
+  border-left-color: var(--line-strong);
+  color: var(--faint);
+}
+
+.ug-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 8px;
+  font-size: 12px;
+}
+
+/* 传说追踪：多选列表（v1.143） */
+/* 第二十二批：这块本身就是「运行状态条」——左边一枚状态标签，右边是正在追的那只，
+   原来上面那条独立的 .run 已经并进来 */
+.leg-cur {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  margin: 2px 0 8px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--card2);
+}
+
+.leg-cur > .rst {
+  flex: none;
+  margin-top: 1px;
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .3px;
+  white-space: nowrap;
+}
+
+.leg-cur[data-state="on"] > .rst {
+  border-color: transparent;
+  background: var(--green);
+  color: var(--on-green);
+}
+
+.leg-cur[data-state="wait"] > .rst {
+  border-color: transparent;
+  background: var(--gold);
+  color: var(--on-gold);
+}
+
+.leg-cur[data-state="err"] > .rst { border-color: var(--danger-line); color: var(--danger); }
+
+.leg-cur.on {
+  border-color: var(--gold-border);
+  background: var(--gold-wash);
+}
+
+/* 第二十二批：原来名字前面那个 ◆ 装饰已去掉——左边的状态标签已经说明了一切 */
+
+.leg-cur-t {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.leg-cur-nm {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+/* 第二十四批：没在追的时候名字位是空的，整行收起；剩下的那句提示跟左边标签上下居中对齐 */
+.leg-cur-nm:has(> b:empty) { display: none; }
+.leg-cur:not(.on) { align-items: center; }
+.leg-cur:not(.on) > .rst { margin-top: 0; }
+
+.leg-cur-t b {
+  font-size: 13.5px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.leg-cur.on .leg-cur-t b {
+  color: var(--gold);
+}
+
+/* 名字后面那串「挑战 N 次 · 击败它 N 次 · 被击败 N 次」 */
+.leg-cur-stat {
+  display: block;
+  font-size: 10.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin-top: 1px;
+}
+
+.leg-cur.on .leg-cur-stat {
+  color: var(--gold-tint);
+}
+
+.leg-cur-t small {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.leg-stat {
+  margin: 0 0 6px;
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 选中那只的挑战记录，挂在它自己那一行下面 */
+.leg-list li .leg-run {
+  display: block;
+  margin: 3px 0 2px 27px;
+  font-size: 10.5px;
+  font-style: normal;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.leg-list li.on .leg-run {
+  color: var(--gold-tint);
+}
+
+.leg-list {
+  list-style: none;
+  margin: 2px 0 6px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.leg-list li {
+  margin: 0;
+}
+
+.leg-list label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card2);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.leg-list label:hover {
+  border-color: var(--line-hover);
+}
+
+/* v1.143：多选 + 序号徽标（同道具刷取那套：方框里直接写 1/2/3） */
+.leg-pickbar { display: flex; flex-direction: column; gap: 4px; margin: 0 0 6px; }
+.leg-order {
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: var(--gold-wash-soft);
+  color: var(--text);
+  font-size: 11px;
+  line-height: 1.5;
+  word-break: break-all;
+}
+.leg-order[hidden] { display: none; }
+.leg-sort { align-self: flex-end; padding: 2px 8px; font-size: 10.5px; }
+.leg-list .cbx {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+}
+.leg-list input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: none;
+  margin: 0;
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--sunken);
+  cursor: pointer;
+}
+.leg-list input[type="checkbox"]:checked {
+  border-color: var(--gold-border);
+  background: var(--gold-wash);
+}
+.leg-list .cbx b.ord {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+  background: var(--gold);
+  border-radius: 3px;
+  z-index: 2;
+  pointer-events: none;
+}
+.leg-list .cbx b.ord:not(:empty) { display: flex; }
+.leg-list li.cur label { border-color: var(--gold-border); }
+
+.leg-list b {
+  flex: none;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* 名字 + 属性牌子放一行，后面的「第 7 章 · 剩 12:30」还能留出位置 */
+.leg-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow: hidden;
+}
+
+.leg-types {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+}
+
+/* 和游戏里一样的小牌子：圆角、白字、底下压一道暗边 */
+.leg-types .ty {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #fff;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 -2px rgba(0, 0, 0, 0.2);
+  letter-spacing: 0.02em;
+}
+
+.leg-list small {
+  flex: none;
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
+.leg-list li.on label {
+  border-color: var(--gold-border);
+  background: var(--gold-wash-soft);
+}
+
+.leg-list li.locked label,
+.leg-list li.got label {
+  cursor: not-allowed;   /* 已捕获 / 未解锁：点了没反应 */
+}
+
+/* 未解锁地区的：和「已获得」一样整行压灰，别让人以为是能点的 */
+.leg-list li.locked label {
+  opacity: 0.55;
+}
+
+.leg-list li.locked b {
+  color: var(--muted);
+}
+
+.leg-list li.got b {
+  color: var(--green);
+}
+
+/* 地区小标题 */
+.leg-list li.leg-grp {
+  margin: 8px 0 2px;
+  padding: 0 2px;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.leg-list li.leg-grp::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-right: 5px;
+  border-radius: 1px;
+  background: var(--muted);
+  vertical-align: 1px;
+}
+
+.leg-list li.got label {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.leg-list input[type="checkbox"]:disabled,
+.leg-list[data-locked="1"] label input[type="checkbox"] {
+  cursor: not-allowed;
+}
+.leg-list[data-locked="1"] label { opacity: .9; }
+
+.ug-row label {
+  flex: none;
+  color: var(--text);
+}
+
+.ug-row input[type="number"] {
+  width: 62px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+}
+
+.ug-row select {
+  max-width: 132px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+}
+
+.ug-row .unit {
+  color: var(--muted);
+}
+
+.ug-row em {
+  margin-left: auto;
+  color: var(--muted);
+  font-style: normal;
+  font-size: 11px;
+  text-align: right;
+}
+
+.sw.sub {
+  margin-top: 6px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: var(--sunken);
+}
+.sw.sub .txt em { font-size: 11.5px; }
+.sw.sub .txt small { font-size: 10.5px; }
+
+.actions { display: flex; gap: 8px; margin-bottom: 10px; }
+button {
+  flex: 1;
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--card2);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { filter: brightness(1.12); }
+button:active { transform: translateY(1px); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.primary { background: var(--gold-solid); border-color: var(--gold-solid); color: var(--on-gold); }
+button.ghost { background: transparent; }
+
+.logs {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.logs b { font-size: 12px; color: var(--muted); font-weight: 600; }
+.logs ul {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  max-height: 132px;
+  overflow: auto;
+}
+.logs li {
+  display: flex;
+  gap: 8px;
+  padding: 2px 0;
+  font-size: 11.5px;
+  color: var(--text-soft);
+}
+.logs li time { color: var(--faint); font-variant-numeric: tabular-nums; flex: 0 0 auto; }
+.logs li.empty { color: var(--faint); }
+
+footer {
+  margin-top: 9px;
+  text-align: center;
+  color: var(--faint);
+  font-size: 10.5px;
+}
+/* 第六十九批：权益声明 —— 免费提供、付费都是被骗，附下载群号 */
+footer p { margin: 0; }
+footer p + p { margin-top: 3px; }
+footer .rights {
+  font-size: 11px;
+  color: var(--gold);
+  line-height: 1.5;
+}
+footer .rights b {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .5px;
+  user-select: all;
+}
+footer .fine { opacity: .82; }
+
+/* ---------------- 本系威力 / 综合 排名 ---------------- */
+/* v1.110：「威力 / 综合」两段开关挪到卡片标题行（<summary>）右侧，正文只留属性页签。
+   标题行是 flex，margin-left:auto 把它顶到最右边；点它只切换榜单、不折叠卡片
+   （popup.js 里 preventDefault + stopPropagation）。 */
+.stab-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 2px 0 8px;
+}
+
+/* v1.138：当前榜的计算公式，跟着「威力 / 综合」开关切，整行排在属性页签下面 */
+.stab-formula {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.stab-formula b { color: var(--pk-orange, var(--gold)); font-weight: 800; }
+
+.stab-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+/* 威力 / 综合 两段开关：选中项橘底白字，未选是浅槽 */
+.stab-mode {
+  flex: none;
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--sunken);
+  border: 1px solid var(--line);
+}
+
+/* 标题行里的那一份：贴着右边，且不要吃掉标题的空白 */
+details > summary .stab-mode {
+  margin-left: auto;
+  align-self: center;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stab-mode .sm-b {
+  flex: none;
+  padding: 3px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.stab-mode .sm-b:hover { color: var(--text); }
+
+.stab-mode .sm-b.on {
+  background: var(--pk-orange);
+  color: #fff;
+  box-shadow: inset 0 -1px rgba(0, 0, 0, 0.22);
+}
+
+.stab-tab {
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card2);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  opacity: 0.78;
+  transition: opacity 0.12s, background 0.12s;
+}
+
+.stab-tab:hover { opacity: 1; }
+
+.stab-tab.on {
+  color: #fff;
+  border-color: transparent;
+  opacity: 1;
+  box-shadow: inset 0 -2px rgba(0, 0, 0, 0.25);
+}
+
+table.stab {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  table-layout: auto;
+}
+
+table.stab th {
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 600;
+  text-align: left;
+  padding: 2px 3px;
+  border-bottom: 1px solid var(--line);
+}
+
+table.stab th.r, table.stab th.v { text-align: center; }
+table.stab th.v { text-align: right; }
+table.stab th.rare { text-align: center; }
+
+table.stab td {
+  padding: 3px;
+  border-bottom: 1px solid var(--row-line);
+  vertical-align: middle;
+  color: var(--text);
+}
+
+table.stab td.r {
+  width: 16px;
+  text-align: center;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+table.stab tr.first td.r { color: var(--gold); font-weight: 700; }
+table.stab tr.first td.n { color: var(--gold); }
+
+/* v1.110：名字列不再截断。以前 max-width:70px + ellipsis，多形态宝可梦
+   （「雷电云（灵兽形态）」「阿尔宙斯（格斗）」）在榜单里一律显示成「雷电云（灵…」。
+   现在这个名字列吃满剩余宽度，实在放不下才换行 —— 玩家要求名字必须完整。 */
+table.stab td.n {
+  max-width: none;
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.3;
+  padding-right: 2px;
+}
+
+/* 招式列反过来让一让：给它一个上限，别把名字列挤成省略号 */
+table.stab td.m {
+  max-width: 96px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+table.stab td.m b { color: var(--text); font-weight: 600; }
+table.stab td.m i { font-style: normal; font-size: 9.5px; margin-left: 3px; opacity: 0.85; }
+
+/* v1.49：稀有度列——游戏原版徽章：彩色描边胶囊 + 档位中文名 */
+table.stab td.rare {
+  width: 42px;
+  text-align: center;
+  padding: 2px 1px;
+}
+table.stab td.rare .stab-rare-pill {
+  display: inline-block;
+  min-width: 34px;
+  padding: 1px 4px;
+  border: 1px solid var(--rc, #9aa4b1);
+  border-radius: 9px;
+  color: var(--rc, #9aa4b1);
+  background: transparent;
+  font-size: 9.5px;
+  line-height: 1.25;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+table.stab td.v {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+table.stab td.v b { font-weight: 700; }
+
+/* v1.109：综合榜的数值格是两行 —— 上面综合分，下面「输出分/耐久分」小字。
+   原来这里右边还挂一条柱状图，按玩家要求删掉了。 */
+table.stab td.v b { display: block; line-height: 1.25; }
+table.stab td.v i {
+  display: block;
+  font-style: normal;
+  font-size: 9px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--muted);
+  opacity: 0.9;
+}
+
+table.stab td.v .bar {
+  display: inline-block;
+  height: 6px;
+  border-radius: 3px;
+  margin-left: 5px;
+  vertical-align: middle;
+  opacity: 0.5;
+}
+
+/* v1.139：.stab-eg / .stab-forms 两段表下说明已删，样式不再需要。 */
+
+/* 地下通道「优先执行」提示已在第二十二批删除（功能描述里已经写了同样的顺序） */
+
+/* 「被击败 N 次」：0 次就是普通灰字，>0 标红加粗，别让人看不见 */
+.leg-lose {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.leg-lose.hot {
+  color: var(--danger-strong);
+  font-weight: 800;
+  text-shadow: 0 0 8px var(--danger-glow);
+}
+
+.leg-cur:not(.on) .leg-lose.hot {
+  color: var(--danger-soft);
+}
+
+/* 1.9.55：收藏文件夹 + 四地区异色进度 */
+#fav-clear { width: 100%; }
+.ug-slots li.off { border-left-color: var(--line-strong); opacity: .72; }
+.ug-slots li.off em { color: var(--faint); }
+
+/* 刷钱（1.9.68） */
+.farm-mode { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 6px; }
+.farm-pick {
+  display: flex; align-items: flex-start; gap: 8px; cursor: pointer;
+  padding: 7px 9px; border-radius: 8px;
+  background: var(--hairline-bg);
+  border: 1px solid var(--hairline);
+}
+.farm-pick:hover { border-color: var(--blue-line); }
+.farm-pick input { margin: 2px 0 0; accent-color: var(--blue-accent); }
+.farm-pick b { display: block; font-size: 12px; font-weight: 700; color: var(--text); }
+.farm-pick em { display: block; font-style: normal; font-size: 11px; line-height: 1.45; opacity: .62; margin-top: 2px; }
+/* 第三十八批：图鉴捕捉两个模式互斥的视觉——
+ *   .dim   没选中的那块：整块压灰、去掉底色，一眼看出现在走的是另一个模式（仍可点，点了就切）；
+ *   .lock  功能跑起来之后的锁定态：两块都灰、都不能点（半路换模式没意义）；
+ *   .off   「指定宝可梦」那一行输入框，在「一键补全」模式下也压灰。 */
+#pane-dex .farm-pick { transition: opacity .12s ease, background-color .12s ease; }
+#pane-dex .farm-pick.dim {
+  opacity: .45;
+  background: transparent;
+  border-style: dashed;
+}
+#pane-dex .farm-pick.dim b { color: var(--muted); }
+#pane-dex .farm-pick.dim:hover { opacity: .82; border-color: var(--blue-line); }
+#pane-dex .farm-pick.lock { opacity: .34; cursor: not-allowed; }
+#pane-dex .farm-pick.lock:hover { border-color: var(--hairline); }
+#pane-dex .farm-pick.lock.dim { background: transparent; }
+/* 第四十八批：功能跑起来时「选中的那一块」不再压灰，只是不能再点（改模式要先停）。
+ * 原来两块一起变 .34，用户看着自己选的那个也灰了，会以为选错 / 没生效。 */
+#pane-dex .farm-pick.run {
+  opacity: 1;
+  cursor: default;
+  border-color: var(--blue-line);
+  background: var(--hairline-bg);
+}
+#pane-dex .farm-pick.run:hover { border-color: var(--blue-line); }
+#pane-dex .farm-pick.run em { opacity: .62; }
+#pane-dex .dex-target-row.off { opacity: .45; }
+#pane-dex .dex-target-row.off:hover { opacity: .85; }
+/* 第七十二批：.dex-target-row 自己是 display:flex，浏览器默认那条
+ * [hidden] { display: none } 会被 display 覆盖 —— 所以「只在指定宝可梦模式露出来」
+ * 必须显式补一条，否则 row.hidden 压根藏不住（第一版就踩了这个坑）。 */
+#pane-dex .dex-target-row[hidden],
+#pane-dex .dex-resolve[hidden],
+#pane-dex .dx-rotom[hidden] { display: none; }
+#pane-dex input:disabled { cursor: not-allowed; }
+.farm-stat { list-style: none; margin: 6px 0 8px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+.farm-stat li { font-size: 11px; line-height: 1.5; opacity: .8; display: flex; justify-content: space-between; gap: 6px; }
+.farm-stat li span { opacity: .66; }
+.farm-stat li b { font-weight: 700; color: var(--warn); }
+.farm-stat li.empty { grid-column: 1 / -1; opacity: .5; }
+/* ============ v1.10.2 面板重排 ============ */
+/* 第八十九批：手机上（触摸屏）弹窗差不多就是整屏，宽度交给浏览器自己撑，
+ * 写死 380px 在 360dp 的安卓机上会横向溢出。桌面弹窗仍旧 380×620。 */
+body { width: 380px; max-height: 620px; padding: 10px 12px 12px; }
+
+@media (pointer: coarse) {
+  body { width: auto; max-width: 100%; max-height: none; }
+}
+
+.top { margin-bottom: 9px; }
+.pills { display: flex; align-items: center; gap: 5px; }
+/* 第三十三批：头像换成「宝可梦球 + 黄色闪电」的插件图标（icons/icon48.png），
+ * 上面那颗纯 CSS 闪电方块不再需要。 */
+.brand .mark {
+  flex: none;
+  display: block;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+/* 版本号下面那行小字：作者 */
+.brand .by {
+  display: block;
+  margin-top: 1px;
+  color: var(--faint);
+  font-size: 10px;
+  line-height: 1.35;
+}
+.pill.compat { cursor: pointer; }
+.pill.compat[data-level="ok"] { color: var(--on-green); background: var(--green); border-color: var(--green); font-weight: 700; }
+.pill.compat[data-level="warn"] { color: var(--on-gold); background: var(--gold-solid); border-color: var(--gold-solid); font-weight: 700; }
+.pill.compat[data-level="wait"] { color: var(--muted); }
+
+/* 状态栏：3 列网格，比原来的逐行列表省一半高度 */
+.status-card {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.stat {
+  min-width: 0;
+  padding: 7px 8px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--card);
+}
+.stat small { display: block; margin-bottom: 2px; color: var(--muted); font-size: 10.5px; }
+.stat b {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+.stat[data-state="ok"] b { color: var(--green); }
+.stat[data-state="warn"] b { color: var(--gold); }
+.stat[data-state="off"] b { color: var(--danger-soft); }
+
+.compat-detail {
+  margin: -4px 0 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--card);
+  font-size: 11px;
+  line-height: 1.55;
+}
+.compat-detail .ci { display: flex; gap: 6px; padding: 1px 0; }
+.compat-detail .ci b { flex: 0 0 88px; font-weight: 500; color: var(--muted); }
+.compat-detail .ci i { font-style: normal; }
+.compat-detail .ci.ok i { color: var(--green); }
+.compat-detail .ci.miss i { color: var(--danger); }
+.compat-detail .ci.na i { color: var(--faint); }
+.compat-detail .cnote { margin: 5px 0 2px; color: var(--gold); }
+.compat-detail .compat-copy { margin-top: 6px; }
+
+/* 第二十五批：三组卡片的组标题（置顶 / 互斥 / 一次性），只做分隔，不占交互 */
+.sec-label {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 12px 2px 6px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .4px;
+}
+.sec-label::after {
+  content: '';
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--line);
+  transform: translateY(-2px);
+}
+.sec-label em {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 10.5px;
+  color: var(--faint);
+  letter-spacing: 0;
+}
+/* 第三十二批：分组标题右边的「一键关闭」（目前只有「自动化任务」用到）。
+ * 这一行塞了标题 + 描述 + 按钮，360px 下会把标题挤成两行——所以让带按钮的标题行
+ * 允许换行，描述整句落到第二行：第一行「标题 —— 按钮」，第二行描述。 */
+.sec-label.has-act {
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 1px;
+}
+.sec-label.has-act::after { order: 1; }
+.sec-label.has-act .sec-stop { order: 2; }
+.sec-label.has-act em { order: 3; flex: 1 1 100%; }
+.sec-label .sec-stop {
+  order: 9;
+  flex: none;
+  align-self: center;
+  margin-left: 4px;
+  padding: 2px 9px;
+  border: 1px solid var(--danger-line);
+  border-radius: 999px;
+  background: rgba(255, 107, 107, .12);
+  color: var(--danger);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .2px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sec-label .sec-stop:hover {
+  background: rgba(255, 107, 107, .22);
+  color: #fff;
+  border-color: var(--danger);
+}
+.sec-label .sec-stop:disabled {
+  opacity: .5;
+  cursor: default;
+  background: transparent;
+  color: var(--muted);
+  border-color: var(--line);
+}
+
+/* 可折叠分组：默认收起不常用的，展开状态会记住 */
+details.group, details.pane {
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  overflow: hidden;
+}
+details > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 12.5px;
+  user-select: none;
+}
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(-45deg);
+  transition: transform .15s;
+}
+details[open] > summary::before { transform: rotate(45deg); }
+details > summary b { font-weight: 600; }
+/* 第二十批：功能卡片统一规范
+ * 收起的标题行：左边功能名，最右边运行状态徽标（.brief）
+ *   绿=运行中 / 金=等待中 / 灰=未启动 / 红=未连接
+ * 展开后固定三段：第一行功能描述（.pane-hint）→ 第二行运行状态（.run）→ 下面才是各种选项 */
+.brief {
+  margin-left: auto;
+  /* 摘要文字每秒会被读秒刷新，固定最小宽度 + 等宽数字，避免字数变化带着整行左右抽动 */
+  min-width: 76px;
+  max-width: 176px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 10.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brief[data-state]::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: 1px;
+  background: currentColor;
+}
+.brief[data-state="off"]::before,
+.brief[data-state="idle"]::before { display: none; }
+.brief[data-state="on"] { color: var(--green); font-weight: 700; }
+.brief[data-state="wait"] { color: var(--gold); font-weight: 600; }
+.brief[data-state="err"] { color: var(--danger); font-weight: 600; }
+.brief[data-state="idle"] { color: var(--faint); }
+
+/* 运行状态行：一枚状态标签 + 一句「正在做什么」
+   第二十二批：改成两列栅格——标签永远和「正在做什么」同一行，长文字不会把标签挤到单独一行去。
+   第三十五批：原来第二段（.rx）那句今日次数 / 最近一批已经并进 .rt 同一句，这一行只剩两列 */
+.run {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 7px;
+  row-gap: 2px;
+  margin: 0 0 7px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--sunken);
+  font-size: 11px;
+  line-height: 1.45;
+}
+.run > .rst {
+  flex: none;
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--card2);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .3px;
+  white-space: nowrap;
+}
+.run > .rt {
+  min-width: 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.run > .rt[hidden] { display: none; }
+.run[data-state="on"] { border-color: var(--run-on-line); background: var(--run-on-wash); }
+.run[data-state="on"] > .rst {
+  border-color: transparent;
+  background: var(--green);
+  color: var(--on-green);
+}
+.run[data-state="on"] > .rt { color: var(--text-soft); }
+.run[data-state="wait"] { border-color: var(--run-wait-line); background: var(--run-wait-wash); }
+.run[data-state="wait"] > .rst {
+  border-color: transparent;
+  background: var(--gold);
+  color: var(--on-gold);
+}
+.run[data-state="wait"] > .rt { color: var(--text-soft); }
+.run[data-state="err"] { border-color: var(--danger-line); background: var(--warn-wash); }
+.run[data-state="err"] > .rst { border-color: var(--danger-line); color: var(--danger); }
+details.group .toggles {
+  margin: 0;
+  padding: 2px 10px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+.pane-body { padding: 8px 10px 10px; border-top: 1px solid var(--line); }
+.pane-hint { margin: 0 0 5px; color: var(--muted); font-size: 11px; line-height: 1.4; }
+
+/* 日志：级别过滤 + 模块标签 + 去重计数 */
+.logs-head { display: flex; align-items: center; gap: 8px; }
+.log-count { color: var(--faint); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.log-tools { margin-left: auto; display: flex; gap: 5px; }
+button.tiny {
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--card2);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+.log-filters { display: flex; gap: 4px; margin: 7px 0 4px; }
+.log-filters button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 3px 2px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+.log-filters button.on { background: var(--filter-on-bg); color: var(--text); border-color: var(--filter-on-line); }
+.logs ul { max-height: 190px; }
+#log li {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--log-line);
+  font-size: 11.5px;
+}
+#log li time { flex: 0 0 46px; color: var(--faint); font-variant-numeric: tabular-nums; }
+#log li .lv { flex: 0 0 30px; padding: 0 2px; border-radius: 4px; font-size: 10px; text-align: center; }
+#log li .msg { flex: 1 1 auto; min-width: 0; word-break: break-word; }
+#log li .mod {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 0 3px;
+  border-radius: 3px;
+  background: var(--mod-bg);
+  color: var(--mod-fg);
+  font-size: 9.5px;
+  font-style: normal;
+}
+#log li .n { flex: none; color: var(--gold); font-size: 10px; }
+#log li.lv-info .lv { background: var(--lv-info-bg); color: var(--lv-info-fg); }
+#log li.lv-ok .lv { background: var(--lv-ok-bg); color: var(--lv-ok-fg); }
+#log li.lv-warn .lv { background: var(--lv-warn-bg); color: var(--warn); }
+#log li.lv-error .lv { background: var(--lv-error-bg); color: var(--danger); }
+#log li.lv-debug .lv { background: var(--lv-debug-bg); color: var(--lv-debug-fg); }
+#log li.lv-warn .msg { color: var(--warn); }
+#log li.lv-error .msg { color: var(--danger); }
+#log li.empty { display: block; border: 0; color: var(--faint); }
+
+/* 战力榜：固定列宽，表头吸顶，数值列不再乱跳
+   v1.49 重新分配列宽：名字列加宽防截断，稀有度胶囊有稳定位置，
+   招式/数值列收紧但保证「招式名+威力+类别+命中」完整显示。
+   总宽约 20+92+46+122+66 = 346px，380px 弹窗内还有余量。 */
+table.stab { table-layout: fixed; }
+/* v1.105：固定列宽原来是 18+108+42+120+62 = 350px，而 .pane-body 只有 334px 内宽，
+   整张表往右溢出 16px，「期望值」这一列连同表头在卡片右边缘被裁掉（玩家反馈）。
+   现在只给 4 列写死宽度（合计 233px），名字列留 auto 吃掉剩下的空间，永远不溢出。 */
+table.stab th.r, table.stab td.r { width: 17px; padding-left: 0; padding-right: 0; }
+table.stab th.n, table.stab td.n { width: auto; max-width: none; font-size: 10.5px; padding-left: 2px; padding-right: 1px; }
+/* 稀有度列要装得下最长的「独一无二」胶囊（4 字 × 9.5px + 左右 4px 内边距 + 边框 = 48px） */
+table.stab th.rare, table.stab td.rare { width: 50px; padding-left: 0; padding-right: 0; }
+table.stab th.m, table.stab td.m { width: 112px; padding-left: 2px; padding-right: 2px; }
+table.stab th.v, table.stab td.v { width: 62px; padding-left: 1px; padding-right: 1px; white-space: nowrap; }
+table.stab thead th { position: sticky; top: 0; z-index: 1; background: var(--card); }
+/* 期望值列：数字 + 极细色条，色条再收窄一点，保证不把数字挤到下一行 */
+table.stab td.v .bar { max-width: 12px; margin-left: 2px; }
+/* 名字列：立绘固定不收缩，文字用省略号兜底极端长名 */
+table.stab td.n .mon-art { flex: none; }
+/* 招式子项不换行被砍：威力与命中紧跟招式名，字号收紧确保一行放得下 */
+table.stab td.m b { font-size: 10.5px; }
+table.stab td.m i { font-size: 9px; margin-left: 2px; }
+/* v1.129：威力榜 / 综合榜行高统一。综合榜的数值格是两行（综合分 + 输出/耐久），
+ * 威力榜只有一行（期望值），两张表的行高原来是 31px 与 23px —— 一切标签整张表就跳。
+ * 这里给行一个统一的最小行高，两档看起来就是同一个尺寸。 */
+table.stab tbody tr { height: 32px; }
+table.stab tbody td { height: 32px; }
+
+/* ===== 外观切换按钮 ===== */
+.theme-btn {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  font: 14px/1 system-ui, "Segoe UI", sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+}
+.theme-btn:hover { color: var(--gold); border-color: var(--gold-border); }
+.theme-btn[data-mode="auto"] { color: var(--blue); }
+
+/* 第五十二批：标题栏上的「刷新游戏页」——传统刷新图标，跟外观键同规格同位置，
+ * 不再是一颗写字的宽按钮；需要刷新时（插件刚装/更新）描一圈金色（.ask）。 */
+.icon-btn {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.icon-btn .ico {
+  display: block;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon-btn:hover { color: var(--gold); border-color: var(--gold-border); }
+.icon-btn.ask {
+  color: var(--warn-text);
+  border-color: var(--warn-line);
+  background: var(--warn-bg);
+}
+.icon-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ===== 第二批：图鉴捕捉面板 ===== */
+.dex-target-row { display: flex; gap: 6px; margin: 8px 0 2px; }
+.dex-target-row input[type="text"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--sunken);
+  color: var(--text);
+  font-size: 12px;
+}
+.dex-target-row input[type="text"]::placeholder { color: var(--faint); }
+.dex-resolve { margin: 0 0 4px; font-size: 10.5px; color: var(--faint); line-height: 1.4; }
+/* 第二十一批：速度 / 进度检查 / 单只超时 / 无进展重刷 四项参数从界面移除 */
+.dex-checks { display: grid; gap: 3px; margin: 8px 0 8px; }
+.dex-checks label {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-soft);
+  line-height: 1.4;
+}
+.dex-checks input { flex: none; margin: 2px 0 0; accent-color: var(--blue-accent); }
+/* 第九十九批：状态行与下面那句说明合并成一条（#dex-note），.dex-sum 这块不再需要 */
+.dex-plan { list-style: none; margin: 0; padding: 0; max-height: 172px; overflow: auto; }
+.dex-plan li {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 7px;
+  border-left: 2px solid var(--line-strong);
+  border-bottom: 1px solid var(--row-line);
+  font-size: 11px;
+}
+.dex-plan li .nm {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dex-plan li .pr { flex: none; color: var(--gold); font-variant-numeric: tabular-nums; }
+.dex-plan li .cd { flex: none; color: var(--warn); font-size: 10px; }
+.dex-plan li.locked { border-left-color: var(--line-strong); opacity: .6; }
+.dex-plan li.cur { border-left-color: var(--gold); background: var(--gold-wash); }
+.dex-plan li.done { border-left-color: var(--green-soft); }
+.dex-plan li.done .pr { color: var(--green); }
+.dex-plan li.empty { display: block; border: 0; color: var(--faint); }
+
+/* ===== 第三批：培育屋监测面板 ===== */
+.ns-sec {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 9px 0 3px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11.5px;
+}
+.ns-sec b { color: var(--text-soft); }
+.ns-sec span { color: var(--faint); font-size: 10px; }
+.ns-list { list-style: none; margin: 0; padding: 0; max-height: 168px; overflow: auto; }
+.ns-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-left: 2px solid var(--line-strong);
+  border-bottom: 1px solid var(--row-line);
+  font-size: 11px;
+}
+.ns-list li .nm {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ns-list li .tm { flex: none; color: var(--muted); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.ns-list li .tag { flex: none; color: var(--faint); font-size: 10px; }
+.ns-list li.sh { border-left-color: var(--gold); background: var(--gold-wash-soft); }
+.ns-list li.sh .nm { color: var(--gold); font-weight: 700; }
+.ns-list li.rd { border-left-color: var(--green); }
+.ns-list li.rd .tm { color: var(--green); font-weight: 700; }
+.ns-list li.empty { display: block; border: 0; color: var(--faint); }
+.ns-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; margin-top: 5px; }
+.ns-stats div { display: flex; justify-content: space-between; gap: 5px; font-size: 10.5px; color: var(--muted); }
+.ns-stats div b { color: var(--text-soft); font-variant-numeric: tabular-nums; }
+.ns-events { max-height: 132px; }
+.ns-events li .tm { flex: none; width: 42px; color: var(--faint); }
+/* v1.129：「同一句话合并成 ×N」的次数徽标（催蛋缺果子这类状态不再刷屏） */
+.ns-events li .xn { flex: none; margin-left: 4px; padding: 0 4px; border-radius: 7px;
+  background: var(--track); color: var(--muted); font-size: 9.5px; font-weight: 700;
+  font-variant-numeric: tabular-nums; }
+.ns-checks { display: grid; gap: 3px; margin: 10px 0 8px; }
+/* 第四十七批：开关变多了，把「显示类」和「自动化类」用一条虚线分开 */
+.ns-checks label.ns-sep { margin-top: 5px; padding-top: 5px; border-top: 1px dashed var(--line); }
+.ns-checks label {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-soft);
+  line-height: 1.4;
+}
+.ns-checks input { flex: none; margin: 2px 0 0; accent-color: var(--pk-orange); }
+.ns-warn { color: var(--warn); }
+/* v1.56「自动吃果催蛋」的设置参数组：缩进 + 左侧竖线表明归属，
+   这几项仍是独立配置，id/字段不变，兼容旧存档。 */
+.ns-checks .ns-sub {
+  margin: 1px 0 2px 6px; padding: 2px 0 2px 8px;
+  border-left: 2px solid var(--gold-border);
+  display: grid; gap: 3px;
+}
+.ns-checks .ns-sub label { font-size: 10.5px; }
+/* v1.125：托管换人时催蛋自动让路 —— 一句说明放在「自动吃果催蛋」参数组末尾 */
+.ns-checks .ns-sub .ns-tip { margin: 3px 0 0; color: var(--faint); font-size: 10px; line-height: 1.5; }
+/* v1.160：自动收蛋的「会自动关闭弹窗」小字 + 特殊捕捉标题的红白球图标 */
+.ns-checks .ns-tip { margin: 3px 0 0; color: var(--faint); font-size: 10px; line-height: 1.5; }
+summary .sp-ball { vertical-align: -2px; margin-right: 5px; flex: 0 0 auto; }
+/* v1.109：两个「自动收蛋」选项做成明显互斥的一组 —— 同一个框里两颗单选圆点，
+   选中的那一行整行高亮。字段仍是两个布尔值（autoHatch / autoHatchShiny），
+   互斥规则由 nsSyncShinyLock() 保证，旧档不用迁移。 */
+.ns-checks .ns-excl {
+  margin: 5px 0 3px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--sunken);
+  display: grid;
+  gap: 2px;
+}
+.ns-checks .ns-excl.ns-sep { border-top: 1px dashed var(--line); }
+.ns-checks .ns-excl > label {
+  align-items: center;
+  gap: 7px;
+  padding: 4px 7px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: background .14s ease, border-color .14s ease;
+}
+.ns-checks .ns-excl > label:hover { background: var(--pk-orange-wash); }
+.ns-checks .ns-excl > label.on {
+  background: var(--pk-orange-wash);
+  border-color: var(--pk-orange-line);
+  color: var(--text);
+  font-weight: 800;
+}
+.ns-checks .ns-excl input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  border: 2px solid var(--muted);
+  border-radius: 50%;
+  background: transparent;
+  box-sizing: border-box;
+}
+.ns-checks .ns-excl input[type="checkbox"]:checked {
+  border-color: var(--pk-orange);
+  background: var(--pk-orange);
+  box-shadow: inset 0 0 0 2.5px var(--card);
+}
+/* v1.119：吃果闪光那两项也在 .ns-sub 里做互斥单选 —— 第二行文案较长，
+   圆点要顶对齐（默认是居中），否则换行后圆点会浮在中间。 */
+.ns-checks .ns-sub .ns-excl { margin: 2px 0 3px; padding: 3px; gap: 1px; }
+.ns-checks .ns-sub .ns-excl > label { align-items: flex-start; font-size: 10.5px; line-height: 1.45; }
+.ns-checks .ns-sub .ns-excl input[type="checkbox"] { margin-top: 2.5px; }
+
+/* ===== 第四批：黑市扫货面板 ===== */
+.mk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin: 8px 0 7px; }
+.mk-cell {
+  min-width: 0;
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--sunken);
+}
+.mk-cell small { display: block; color: var(--faint); font-size: 10px; }
+.mk-cell b {
+  display: block;
+  margin-top: 2px;
+  color: var(--text);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mk-cell b.gold { color: var(--gold); }
+.mk-sum { margin: 0 0 6px; color: var(--muted); font-size: 10.5px; line-height: 1.4; }
+.mk-sec {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 9px 0 3px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11.5px;
+}
+.mk-sec b { color: var(--text-soft); }
+.mk-sec span { color: var(--faint); font-size: 10px; }
+.mk-rules, .mk-hits, .mk-events { list-style: none; margin: 0; padding: 0; max-height: 160px; overflow: auto; }
+.mk-hits { max-height: 132px; }
+.mk-events { max-height: 118px; }
+.mk-rules li, .mk-hits li, .mk-events li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 6px;
+  border-left: 2px solid var(--line-strong);
+  border-bottom: 1px solid var(--row-line);
+  font-size: 11px;
+}
+.mk-rules li .nm, .mk-hits li .nm, .mk-events li .nm {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mk-rules li .pr, .mk-hits li .pr { flex: none; color: var(--gold); font-variant-numeric: tabular-nums; font-size: 10.5px; }
+.mk-rules li.off { opacity: .55; }
+.mk-rules li .tag { flex: none; color: var(--faint); font-size: 10px; }
+/* 第三十批：意向行第二行「意向 99 · 已买 1」——塞进 .nm 里换行，免得把价格和「删」挤出去 */
+.mk-rules li .mk-meta {
+  display: block;
+  margin-top: 1px;
+  color: var(--faint);
+  font-family: inherit;
+  font-size: 10px;
+  font-style: normal;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  white-space: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mk-hits li.sh { border-left-color: var(--gold); background: var(--gold-wash-soft); }
+.mk-hits li.sh .nm { color: var(--gold); font-weight: 700; }
+.mk-hits li.done { opacity: .55; }
+.mk-events li .tm { flex: none; width: 46px; color: var(--faint); font-size: 10px; font-variant-numeric: tabular-nums; }
+/* 第三十批：「命中商品」改成一笔一笔的购买记录 */
+.mk-hits li.buy .tm { flex: none; width: 46px; color: var(--faint); font-size: 10px; font-variant-numeric: tabular-nums; }
+.mk-hits li.buy { border-left-color: var(--green); }
+.mk-events li.ev-ok .nm { color: var(--green); }
+.mk-events li.ev-warn .nm { color: var(--warn); }
+.mk-rules li.empty, .mk-hits li.empty, .mk-events li.empty { display: block; border: 0; color: var(--faint); }
+.mk-act {
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--card2);
+  color: var(--muted);
+  font: 10px/1.4 inherit;
+  padding: 1px 5px;
+  cursor: pointer;
+}
+.mk-act.del { color: var(--danger); border-color: var(--danger-line); }
+/* 第三十批：多了「数量」一格（默认 1、最高 99），弹窗只有 360px 宽，
+ * 所以拆成两行：第一行 宝可梦 / 意向价 / 数量，第二行 闪光 / 添加 */
+.mk-add { display: grid; grid-template-columns: minmax(0, 1fr) 76px 54px; gap: 4px; margin: 7px 0 2px; }
+.mk-add #mk-shiny { grid-column: 1 / 3; }
+.mk-add #mk-add-btn { grid-column: 3; }
+.mk-add input, .mk-add select, .mk-opts input, .mk-opts select {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--sunken);
+  color: var(--text);
+  font: 11px/1.4 inherit;
+  padding: 4px 6px;
+}
+.mk-add .tiny { width: auto; padding: 0 8px; }
+.mk-resolve { margin: 2px 0 6px; color: var(--faint); font-size: 10px; line-height: 1.4; }
+.mk-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; margin: 6px 0 8px; }
+.mk-opts label { display: flex; align-items: center; gap: 4px; font-size: 10.5px; color: var(--muted); min-width: 0; }
+.mk-opts input, .mk-opts select { flex: 1 1 auto; width: auto; max-width: 78px; padding: 3px 4px; }
+.mk-opts .unit { flex: none; color: var(--faint); font-size: 10px; }
+.mk-checks { display: grid; gap: 3px; margin: 0 0 9px; }
+.mk-checks label { display: flex; align-items: flex-start; gap: 5px; font-size: 11px; color: var(--text-soft); line-height: 1.4; }
+.mk-checks input { flex: none; margin: 2px 0 0; accent-color: var(--blue-accent); }
+
+
+/* ---------------- 第五批：道具刷取 / 树果刷取 ---------------- */
+.sg-grid, .fm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin: 7px 0; }
+.sg-cell, .fm-cell { min-width: 0; padding: 5px 7px; border: 1px solid var(--line); border-radius: 8px; background: var(--sunken); }
+.sg-cell small, .fm-cell small { display: block; color: var(--faint); font-size: 10px; }
+.sg-cell b, .fm-cell b { display: block; margin-top: 2px; color: var(--text); font-size: 12px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sg-cell b.gold, .fm-cell b.gold { color: var(--gold); }
+.sg-checks, .fm-checks { display: grid; gap: 4px; margin: 7px 0; font-size: 11.5px; color: var(--text-soft); }
+.sg-checks label, .fm-checks label { display: flex; align-items: center; gap: 6px; }
+.sg-checks input[type="number"], .fm-opts input[type="number"], .fm-opts select {
+  width: 78px; padding: 3px 5px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--card); color: var(--text); font-size: 11.5px;
+}
+.sg-logs, .fm-logs { list-style: none; margin: 6px 0; padding: 0; max-height: 132px; overflow: auto; }
+.sg-logs li, .fm-logs li { display: flex; gap: 6px; padding: 3px 6px; border-bottom: 1px solid var(--row-line);
+  font-size: 11px; color: var(--text-soft); }
+.sg-logs li b, .fm-logs li b { color: var(--faint); font-weight: 400; flex: 0 0 auto; }
+.fm-sec { display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  margin: 10px 0 5px; padding-bottom: 4px; border-bottom: 1px solid var(--hairline); }
+.fm-sec b { font-size: 12px; color: var(--text); }
+.fm-sec span { font-size: 10.5px; color: var(--faint); }
+/* 第五十批：左边那两个字（「意向道具」「获取期望排行」）不许被右侧长说明挤成两行，
+ * 说明自己换行 / 右对齐，占满剩下的宽度。 */
+.fm-sec b { flex: 0 0 auto; white-space: nowrap; }
+.fm-sec span { flex: 1 1 auto; min-width: 0; text-align: right; line-height: 1.4; }
+.fm-targets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.fm-targets label { display: flex; align-items: center; gap: 5px; min-width: 0; padding: 3px 6px;
+  border: 1px solid var(--line); border-radius: 7px; background: var(--sunken);
+  font-size: 11px; color: var(--text-soft); cursor: pointer; }
+.fm-targets label.on { border-color: var(--gold-border); background: var(--gold-wash-soft); color: var(--text); }
+/* 第二十七批：树果行右边要写「捕捉 ×1.25 · 有 12」，比道具那边的概率串长，
+ * 给个可缩小的空间，实在放不下就省略号，别把名字挤掉。 */
+.fm-targets label small { margin-left: auto; color: var(--faint); font-size: 10px;
+  white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* 第二十六批：稀有道具「仅限获得一次」——
+ * 已获得 / 地图未解锁的一律变灰发黑、点不动，右边写清原因；正在找的那个描金边。 */
+.fm-targets label.dim { border-color: var(--line); background: var(--sunken); color: var(--faint);
+  opacity: .5; filter: grayscale(1); cursor: default; }
+.fm-targets label.dim input { cursor: default; }
+.fm-targets label.dim small { color: var(--faint); font-weight: 700; opacity: 1; }
+/* 第五十七批：白金宝珠这类带精确原因的格子（「地图未解锁 + 需拥有骑拉帝纳」）
+ * 一行塞不下，会把名称和说明都挤成省略号。让说明独占第二行、可换行右对齐，
+ * 名称完整留在第一行。只作用于带 lockMsg 的格子，其它格子仍是紧凑一行。 */
+.fm-targets label.long-msg { flex-wrap: wrap; row-gap: 1px; }
+.fm-targets label.long-msg small { flex: 0 0 100%; margin-left: 0; text-align: right;
+  white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; }
+.fm-targets label.got small { text-decoration: none; }
+.fm-targets label.cur { border-color: var(--gold-border); background: var(--gold-wash-soft); }
+.fm-targets label.cur small { color: var(--gold); font-weight: 700; }
+/* 第五十六批：功能跑起来后整张意向表锁住。
+ *   .lock 没选中的那些 —— 变灰、鼠标禁用；
+ *   .run  选中的那条 —— 保留金色高亮，让人一眼看到这次在刷什么。
+ * 只靠 data-locked="1" 才生效，停止（属性变 0）立刻恢复原样。 */
+.fm-targets[data-locked="1"] label { cursor: not-allowed; }
+.fm-targets[data-locked="1"] label input { cursor: not-allowed; }
+.fm-targets[data-locked="1"] label.lock { opacity: .42; filter: grayscale(1);
+  border-color: var(--line); background: var(--sunken); color: var(--faint); }
+.fm-targets[data-locked="1"] label.lock:hover { border-color: var(--line); }
+.fm-targets[data-locked="1"] label.run { opacity: 1; filter: none;
+  border-color: var(--gold-border); background: var(--gold-wash-soft); color: var(--text); }
+.fm-targets[data-locked="1"] label.run small.own,
+.fm-targets[data-locked="1"] label.run small.eff { color: var(--gold); }
+/* 第五十四批：意向树果按文档那张 6 列 × 5 行表格重排 ——
+ * 每行两组、每组三段「名称 / 效果 / 持有数N」。一格只有 ~176px，硬塞三列
+ * 会把「金色蔓莓果 + 捕捉×1.5 + 持有数25」挤成省略号，所以折成两行：
+ *   第一行  ○ 名称                     持有数 N
+ *   第二行    效果
+ * 顺序与文案一律照文档，不再用旧版「普通树果·有12」那种简写。 */
+#pane-berry .fm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#by-targets label { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto; column-gap: 4px; row-gap: 0;
+  align-items: center; padding: 3px 5px; font-size: 10.5px; }
+#by-targets label .cbx { grid-column: 1; grid-row: 1 / span 2; display: inline-flex;
+  align-items: center; justify-content: center; width: 14px; height: 14px; }
+#by-targets label .cbx input { margin: 0; width: 12px; height: 12px; cursor: pointer; }
+#by-targets label .nm { grid-column: 2; grid-row: 1; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; }
+#by-targets label small { font-size: 9.5px; white-space: nowrap; min-width: 0; }
+#by-targets label .own { grid-column: 3; grid-row: 1; margin-left: 0;
+  color: var(--gold); font-weight: 700; }
+#by-targets label .eff { grid-column: 2 / span 2; grid-row: 2; margin-left: 0;
+  color: var(--faint); overflow: hidden; text-overflow: ellipsis; }
+#by-targets label.cur small.own { color: var(--gold); font-weight: 700; }
+#by-targets label.cur small.eff { color: var(--text-soft); }
+/* 「狂爆刷取任意树果」独占最后一行，通栏 + 单行显示 */
+#by-targets label[data-id="any"] { grid-column: 1 / -1; display: flex; gap: 6px;
+  align-items: center; font-size: 11px; }
+#by-targets label[data-id="any"] input { width: 13px; height: 13px; }
+#by-targets label[data-id="any"] .nm { flex: 0 0 auto; }
+#by-targets label[data-id="any"] small.tip { margin-left: auto; font-size: 9.5px;
+  color: var(--faint); overflow: hidden; text-overflow: ellipsis; }
+/* 第五十批：稀有道具多选按「点击先后」排队 —— 序号直接画在勾选框里（1 先刷、2 次之…）。
+ * 自己画方框而不是用原生对勾：原生勾会跟数字打架，而且一格里宽度本来就紧，
+ * 序号塞进方框里不占额外宽度（名字 / 概率那串一点没被挤）。树果是单选，不套这一层。 */
+#it-targets label .cbx { position: relative; flex: 0 0 auto; display: inline-flex;
+  width: 14px; height: 14px; }
+#it-targets label .cbx input { -webkit-appearance: none; appearance: none; margin: 0;
+  width: 14px; height: 14px; border: 1px solid var(--line); border-radius: 4px;
+  background: var(--sunken); cursor: pointer; }
+#it-targets label .cbx input:checked { border-color: var(--gold-border); background: var(--gold-wash); }
+/* 第五十三批：徽标改成金底白字，比原来的细金线数字醒目；
+ * 真正兜底的是 fmOrderEnsure() 写进元素的内联样式（样式表旧了也照样显示）。 */
+#it-targets label .cbx b.ord { position: absolute; inset: 0; display: none;
+  align-items: center; justify-content: center; font-size: 10px; font-weight: 800;
+  line-height: 1; color: #fff; background: var(--gold); border-radius: 3px;
+  z-index: 3; pointer-events: none; }
+#it-targets label .cbx b.ord:not(:empty) { display: flex; }
+/* 清单上方的纯文字顺序行：CSS 只是兜底，JS 同样会把样式内联写一遍 */
+.fm-order { margin: 0 0 6px; padding: 5px 8px; border-radius: 7px;
+  background: var(--gold-wash-soft); color: var(--text); font-size: 11px;
+  line-height: 1.5; word-break: break-all; }
+.fm-order[hidden] { display: none; }
+#it-targets label.dim .cbx input { cursor: default; }
+/* v1.27：道具格改成两行——第一行是勾选框 + 完整道具名（不再被挤成省略号），
+ * 第二行是功能描述 / 概率 / 状态，可整行换行显示。v1.26 给每个道具加了功能描述，
+ * 单行里说明和名字抢宽度，长说明（如「骑拉帝纳起源形态」）会把名字压成「白…」。
+ * 让 small 独占第二行、名称独占第一行，文字再长名字也完整可见、内容也全显示。 */
+#it-targets label { flex-wrap: wrap; row-gap: 1px; align-content: center; }
+#it-targets label > span.nm { flex: 1 1 auto; min-width: 0; white-space: nowrap;
+  overflow: visible; text-overflow: clip; }
+#it-targets label > small { flex: 0 0 100%; margin-left: 0; text-align: left;
+  white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; }
+.fm-ranks { list-style: none; margin: 0; padding: 0; max-height: 168px; overflow: auto; }
+.fm-ranks li { display: flex; align-items: center; gap: 6px; padding: 4px 6px;
+  border-bottom: 1px solid var(--row-line); font-size: 11px; color: var(--text-soft); }
+.fm-ranks li.locked { opacity: .55; }
+.fm-ranks li.cur { background: var(--gold-wash-soft); }
+/* 第四十一批：轮换用的前两名标 ①②，名字加粗一点，一眼能看出插件只用这两张 */
+.fm-ranks li.pick { background: var(--gold-wash-soft); }
+.fm-ranks li.pick .nm { color: var(--text); font-weight: 700; }
+.fm-ranks .nm { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fm-ranks .pr { flex: 0 0 auto; color: var(--gold); font-weight: 700; }
+.fm-ranks .rs { flex: 0 1 auto; min-width: 0; color: var(--faint); font-size: 10px;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: right; }
+.fm-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 8px; margin: 6px 0; }
+.fm-opts label { display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--text-soft); }
+/* 第二十七批：「仓库达到 N 个就停」这句连输入框一起放满一行，别挤成两截 */
+.fm-opts label.wide { grid-column: 1 / -1; }
+.fm-opts .unit { flex: none; color: var(--faint); font-size: 10px; margin-left: 2px; }
+.fm-opts select { flex: 1 1 auto; min-width: 0; }
+.fm-tally { display: flex; flex-wrap: wrap; gap: 4px; margin: 7px 0; }
+.fm-tally span { padding: 2px 7px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--sunken); font-size: 10.5px; color: var(--text-soft); }
+.fm-tally span.gold { border-color: var(--gold-border); background: var(--gold-wash-soft); color: var(--gold); }
+
+/* ---------------- 第六批：图鉴状态卡 ----------------
+ * 「未捕捉」筛选开关第八批起移到「页面自动化」，这里只留状态卡样式。 */
+.dx-env { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 9px; }
+.dx-env span { flex: 1 1 auto; padding: 4px 7px; border: 1px solid var(--line);
+  border-radius: 7px; background: var(--sunken); font-size: 10.5px; color: var(--faint); }
+.dx-env b { color: var(--text-soft); font-variant-numeric: tabular-nums; }
+.dx-sec { display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  margin: 10px 0 5px; padding-bottom: 4px; border-bottom: 1px solid var(--hairline); }
+.dx-sec b { font-size: 12px; color: var(--text); }
+.dx-sec span { font-size: 10px; color: var(--faint); }
+.dx-gaps { list-style: none; margin: 0; padding: 0; display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.dx-gaps li { padding: 5px 7px; border: 1px solid var(--line); border-radius: 7px;
+  background: var(--sunken); }
+.dx-gaps .gp-hd { display: flex; justify-content: space-between; gap: 5px;
+  font-size: 10.5px; color: var(--text-soft); }
+.dx-gaps .gp-hd b { color: var(--warn); font-variant-numeric: tabular-nums; }
+.dx-gaps .gp-bar { height: 4px; margin-top: 5px; border-radius: 3px;
+  background: var(--line); overflow: hidden; }
+.dx-gaps .gp-bar i { display: block; height: 100%; background: var(--gold); }
+.dx-gaps li.full .gp-hd b { color: var(--green); }
+.dx-gaps li.empty { grid-column: 1 / -1; border: 0; background: none; color: var(--faint); }
+/* 第九十九批：分类格子改成「6 列等分的一排」——
+ * 以前是 flex 换行，6 个分类（含最后的「特殊获取」）在窄面板里放不下，
+ * 第 6 个会单独换到下一行并被撑成一条满宽的长条，跟上面 5 个完全不像一套东西。
+ * 用 grid 等分后每个格子一样宽、一样高，特殊获取就是第 6 格。 */
+.dx-totals { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px; margin: 5px 0 7px; align-items: stretch; }
+.dx-totals span { padding: 2px 7px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--sunken); font-size: 10.5px; color: var(--text-soft); }
+.dx-totals span.gold { border-color: var(--gold-border); background: var(--gold-wash-soft); color: var(--gold); }
+.dx-totals span.warn { border-color: var(--warn); color: var(--warn); }
+/* 第六十九批：图鉴捕捉里的「洛托姆 5 形态」清单
+ * 第七十七批：整份清单换成跟未捕捉清单同一套 .dx-card 卡片（勾选框挪到卡片头部），
+ * 所以这里只留「它不是滚动小窗」和三条状态色，其余全用 .dx-card / .dx-head /
+ * .dx-where / .dx-why 的原样式，别再单独画一套。 */
+.dx-rotom { margin: 6px 0 2px; }
+.dx-rotom-list { list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 4px; }
+.dx-rotom-list.dex-plan.dx-list { max-height: none; overflow: visible; }
+.dx-rotom-list li.dx-card { margin-bottom: 0; }
+.dx-rotom-list li.dx-card .dx-head { align-items: flex-start; }
+.dx-rotom-list li.dx-card .dx-head input[type="checkbox"] {
+  flex: none; margin: 2px 6px 0 0; }
+.dx-rotom-list li.dx-card .dx-name { flex: 1; min-width: 0; }
+.dx-rotom-list li.dx-card .dx-badge { margin-top: 1px; }
+.dx-rotom-list li.dx-card.rt-owned { background: var(--gold-wash-soft);
+  border-left-color: var(--gold) !important; }
+.dx-rotom-list li.dx-card.rt-on { background: var(--sunken); }
+/* 第八十二批：条件不满足被自动关掉勾选的那几只 —— 虚线边 + 压淡，一眼看出「没在刷」 */
+.dx-rotom-list li.dx-card.rt-park { border-left-style: dashed; opacity: .72; }
+/* 第八十三批：没拿到普通洛托姆之前，5 种形态整块压灰（勾选框不可点） */
+.dx-rotom-list li.dx-card.rt-lock { opacity: .55; }
+.dx-rotom-list li.dx-card.rt-lock .dx-name { color: var(--faint); }
+.dx-rotom-list li.dx-card.rt-lock .dx-badge.dx-badge-lock {
+  border-color: var(--line-strong); color: var(--faint); background: var(--sunken); }
+.dx-rotom-list li.dx-card .dx-head input[type="checkbox"]:disabled { cursor: default; }
+/* 第一百二十批：特殊相遇已用过 / 图鉴已收录 → 整块压灰、勾选框不可点 */
+.dx-rotom-list li.dx-card.rt-done { opacity: .55; }
+.dx-rotom-list li.dx-card.rt-done .dx-name { color: var(--faint); }
+.dx-rotom-list li.dx-card.rt-done .rt-caught { color: var(--faint);
+  background: var(--sunken); border-color: var(--line-strong); box-shadow: none; }
+.dx-badge.dx-badge-done { border-color: var(--line-strong); color: var(--faint);
+  background: var(--sunken); }
+/* 第一百二十一批：洛托姆点击顺序序号 —— 显示在「勾选框里」。
+ * input 透明盖在自绘方框上，保留原生 checked/disabled 语义与事件委托；
+ * 未勾时是空方框，勾选后框内显示点击顺序数字（1/2/3…）。 */
+.dx-rotom-list li.dx-card .dx-head .rt-chk {
+  position: relative; display: inline-block; flex: none;
+  width: 17px; height: 17px; margin: 1px 6px 0 0; }
+.dx-rotom-list li.dx-card .dx-head .rt-chk input[type="checkbox"] {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  margin: 0; opacity: 0; cursor: pointer; z-index: 2; }
+.dx-rotom-list li.dx-card .dx-head .rt-chk input[type="checkbox"]:disabled { cursor: default; }
+.dx-rotom-list li.dx-card .dx-head .rt-chk .rt-chk-box {
+  position: absolute; inset: 0; box-sizing: border-box;
+  border: 1.5px solid var(--line-strong); border-radius: 4px;
+  background: var(--sunken);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 800; line-height: 1;
+  color: var(--text); font-variant-numeric: tabular-nums; }
+.dx-rotom-list li.dx-card .dx-head .rt-chk input[type="checkbox"]:checked + .rt-chk-box {
+  border-color: var(--gold); background: var(--gold-wash-soft); color: var(--gold); }
+/* 有序号：勾选后框内显示点击顺序号（data-seq 在 .rt-chk-box 上） */
+.dx-rotom-list li.dx-card .dx-head .rt-chk .rt-chk-box.has-seq { color: var(--faint); }
+.dx-rotom-list li.dx-card .dx-head .rt-chk input[type="checkbox"]:checked + .rt-chk-box.has-seq::after {
+  content: attr(data-seq); color: var(--gold); }
+/* 无序号但被勾上（兜底）：显示 ✓ */
+.dx-rotom-list li.dx-card .dx-head .rt-chk input[type="checkbox"]:checked + .rt-chk-box:not(.has-seq)::after {
+  content: "\2713"; }
+/* 已收录 / 锁定项：勾选框压灰 */
+.dx-rotom-list li.dx-card.rt-done .rt-chk .rt-chk-box,
+.dx-rotom-list li.dx-card.rt-lock .rt-chk .rt-chk-box {
+  opacity: .7; border-color: var(--line-strong); background: var(--sunken); }
+/* 旧 .rt-seq 已废弃（序号改在勾选框内），保留以免历史 DOM 残片裸奔 */
+.rt-seq { display: none; }
+.dx-rotom-list li.dx-card.st-done { opacity: 1; }
+.dx-rotom-list li.empty { border: 0; background: none; color: var(--faint); padding: 2px; }
+
+.dex-plan.dx-list { max-height: 300px; }
+.dex-plan.dx-list li.dx-card { display: block; padding: 6px 8px; margin-bottom: 5px;
+  border: 1px solid var(--line); border-left: 3px solid var(--line-strong);
+  border-radius: 7px; background: var(--sunken); }
+.dex-plan.dx-list li.dx-card.st-ready-cond { border-left-color: var(--gold); background: var(--gold-wash-soft); }
+.dex-plan.dx-list li.dx-card.st-ready { border-left-color: var(--green); }
+.dex-plan.dx-list li.dx-card.st-weather,
+.dex-plan.dx-list li.dx-card.st-time { border-left-color: var(--warn); }
+/* v1.174:季节限定(合众的球菇这类)—— 用秋季橙,跟天气 / 时段的警示黄分开 */
+.dex-plan.dx-list li.dx-card.st-season { border-left-color: #e07a39; }
+.dex-plan.dx-list li.dx-card.st-locked,
+.dex-plan.dx-list li.dx-card.st-evo,
+.dex-plan.dx-list li.dx-card.st-special { border-left-color: var(--line-strong); opacity: .82; }
+.dx-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.dx-name { font-size: 11.5px; font-weight: 700; color: var(--text); }
+.dx-name small { font-weight: 400; color: var(--faint); font-size: 10px; }
+.dx-badge { flex: none; padding: 1px 6px; border-radius: 9px; font-size: 9.5px;
+  border: 1px solid var(--line); color: var(--muted); background: var(--sunken); }
+.st-ready-cond .dx-badge { border-color: var(--gold-border); color: var(--gold); background: var(--gold-wash-soft); }
+.st-ready .dx-badge { border-color: var(--green-soft); color: var(--green); }
+.st-weather .dx-badge, .st-time .dx-badge { border-color: var(--warn); color: var(--warn); }
+.st-season .dx-badge { border-color: #e07a39; color: #c25e20; }
+.dx-where { margin-top: 3px; font-size: 10.5px; color: var(--muted); }
+.dx-where b { color: var(--gold); font-variant-numeric: tabular-nums; }
+/* 第一百一十五批：洛托姆卡的「图鉴已收录（仍可刷）」靠右 + 更显眼。
+ * 路径文字与徽标拆成两块，用 flex 把徽标推到最右；金色描边药丸比原来
+ * 混在路径里的一串灰字醒目得多，也不挤占路径的换行。 */
+.dx-rotom-list .dx-where { display: flex; align-items: flex-start; gap: 6px; }
+.dx-rotom-list .dx-where-txt { flex: 1 1 auto; min-width: 0; }
+.rt-caught {
+  flex: 0 0 auto; align-self: flex-start; white-space: nowrap;
+  font-size: 10px; font-weight: 800; letter-spacing: .2px;
+  color: var(--gold); background: var(--gold-wash-soft);
+  border: 1px solid var(--gold-border); border-radius: 9px; padding: 1px 7px;
+  box-shadow: 0 0 8px var(--gold-wash-soft);
+}
+/* 第七十七批：明细区改成「左侧竖线 + 条目之间细横线」的引文块样式 ——
+ * 卡面（名字 / 徽标 / 路径行）负责摘要，这一块负责逐条摆事实，一条一行看得清。
+ * 洛托姆清单与未捕捉清单共用同一套，两边长得一模一样。 */
+.dx-why { list-style: none; margin: 5px 0 0; padding: 0 0 0 7px;
+  border-left: 2px solid var(--line); }
+.dx-why li { font-size: 10px; line-height: 1.45; color: var(--faint); padding: 2.5px 0; }
+.dx-why li + li { border-top: 1px solid var(--hairline); }
+.dx-why li::before { content: '· '; color: var(--gold); }
+.dx-why li.hi { color: var(--warn); }
+
+/* ---------------- 第六批：培育屋金色艺术字 / 经验进度 / 直白概率 ---------------- */
+.brief.ns-brief-gold { font-weight: 800; letter-spacing: .5px;
+  color: var(--gold); border-radius: 8px;
+  background: linear-gradient(100deg, transparent, var(--gold-wash-soft) 50%, transparent);
+  text-shadow: 0 1px 0 var(--bg), 0 0 7px var(--gold-border), 0 0 14px var(--gold); }
+[data-scheme="dark"] .brief.ns-brief-gold {
+  text-shadow: 0 0 8px var(--gold), 0 0 16px var(--gold-border); }
+.ns-odds { margin: 6px 0; padding: 7px 8px; border: 1px solid var(--gold-border);
+  border-radius: 8px; background: var(--gold-wash-soft); }
+.ns-odds .od-lead { font-size: 11.5px; line-height: 1.5; color: var(--text); }
+.ns-odds .od-lead b { color: var(--gold); font-size: 14px; }
+.ns-odds .od-row { display: flex; justify-content: space-between; gap: 6px;
+  margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--hairline);
+  font-size: 10.5px; color: var(--muted); }
+.ns-odds .od-row b { color: var(--text-soft); font-variant-numeric: tabular-nums; }
+.ns-odds .od-row.hit b { color: var(--gold); }
+/* v1.135：概率框底部那条脚注按玩家要求删掉，它的样式也一起删了。 */
+/* v1.56：概率框里的三档解释（闪光亲代 / 吃果闪光亲代 / 普通亲代）
+ * v1.105：四档说明改成长句（能孵出什么 + 吃不吃果 + 概率），字号放大一档、
+ * 行距放松，两行的「吃果」档读起来不挤。 */
+.ns-odds .od-why { margin-top: 7px; padding-top: 6px; border-top: 1px dashed var(--line);
+  display: grid; gap: 6px; font-size: 10.5px; line-height: 1.55; color: var(--text-soft); }
+.ns-odds .od-why > b { color: var(--gold); font-size: 10.5px; }
+.ns-odds .od-why > div { display: flex; align-items: baseline; gap: 5px; }
+.od-pill { flex: none; font-style: normal; font-weight: 700; font-size: 9px; line-height: 1;
+  padding: 2px 5px; border-radius: 9px; white-space: nowrap; }
+/* v1.107：图例四档也按稀有度递进；v1.108 按玩家指定改成 深紫 → 淡紫 → 橙金 → 槟金，
+ * 与预测表里的胶囊标签、悬浮窗徽标完全同一套色。 */
+.od-pill-t1 { color: #fff; border: 1px solid #7a3fd0; font-weight: 900;
+  background: linear-gradient(100deg, #a56cf0, #7a3fd0);
+  text-shadow: 0 1px 2px rgba(46,10,86,.55); }
+.od-pill-t2 { color: #59309c; border: 1px solid #b18ae0; font-weight: 800;
+  background: linear-gradient(100deg, #f5edff, #e2ccff); }
+.od-pill-t3 { color: #7a4400; border: 1px solid #e3922b; font-weight: 800;
+  background: linear-gradient(100deg, #ffeab4, #ffc169);
+  text-shadow: 0 1px 0 rgba(255,248,220,.75); }
+.od-pill-t4 { color: #8a6a24; border: 1px solid #dcc08a; font-weight: 700;
+  background: linear-gradient(100deg, #fffaf0, #f6e9d2); }
+/* 旧图例类名兜底映射到新梯度 */
+.od-pill-gold { color: #7a4400; border: 1px solid #e3922b; background: linear-gradient(100deg, #ffeab4, #ffc169); }
+.od-pill-gray { color: var(--muted); border: 1px solid var(--line); }
+.od-pill-green { color: #8a6a24; border: 1px solid #dcc08a; background: linear-gradient(100deg, #fffaf0, #f6e9d2); }
+.od-pill-red   { color: #59309c; border: 1px solid #b18ae0; background: linear-gradient(100deg, #f5edff, #e2ccff); }
+.od-pill-goldart { color: #7a4400; border: 1px solid #e3922b; font-weight: 800;
+  background: linear-gradient(100deg, #ffeab4, #ffc169);
+  text-shadow: 0 1px 0 rgba(255,248,220,.75); }
+.od-pill-graygold { color: #8a6a24; border: 1px solid #dcc08a; font-weight: 700;
+  background: linear-gradient(100deg, #fffaf0, #f6e9d2);
+  text-shadow: 0 1px 2px rgba(46,10,86,.55); }
+
+/* ---------------- 第七批：可点击分类 / 游戏原生图标与配色 ---------------- */
+.dx-cat-tip { margin: 0 0 7px; font-size: 10px; line-height: 1.4; color: var(--faint); }
+.dx-totals { gap: 5px; }
+button.dx-cat { display: flex; align-items: center; justify-content: center; gap: 3px;
+  min-height: 52px; padding: 6px 3px; border: 1px solid var(--line); border-radius: 11px;
+  background: var(--sunken); color: var(--text-soft);
+  font: inherit; font-size: 10px; line-height: 1.25; text-align: center;
+  word-break: break-all; overflow-wrap: anywhere; cursor: pointer;
+  transition: border-color .12s, background .12s, color .12s; }
+button.dx-cat:hover { border-color: var(--dxc); color: var(--dxc); }
+button.dx-cat img { width: 13px; height: 13px; object-fit: contain; flex: none;
+  image-rendering: pixelated; }
+button.dx-cat b { color: inherit; font-variant-numeric: tabular-nums; font-weight: 800; }
+button.dx-cat.on { border-color: var(--dxc); color: var(--dxc);
+  background: var(--gold-wash-soft); box-shadow: 0 0 0 1px var(--dxc) inset; }
+[data-scheme="dark"] button.dx-cat.on { background: rgba(255, 216, 74, .12); }
+.dex-plan.dx-list li.dx-card { border-left-color: var(--dxc, var(--line-strong)) !important; }
+.dex-plan.dx-list li.dx-card .dx-badge { color: var(--dxc, var(--muted)) !important;
+  border-color: var(--dxc, var(--line)) !important; }
+.dx-badge { display: inline-flex; align-items: center; gap: 3px; }
+img.dx-ico { width: 12px; height: 12px; object-fit: contain; flex: none;
+  image-rendering: pixelated; }
+.dx-wx { margin-right: 4px; letter-spacing: 1px; }
+/* 所有功能面板标题统一用游戏 assets/ 里的小图标；闪光标记也用游戏 sparkle.svg */
+img.pane-ico { width: 14px; height: 14px; object-fit: contain; flex: none;
+  image-rendering: pixelated; opacity: .92; }
+/* 路闪监测的闪光精灵球是矢量 SVG，别用 pixelated 把边缘锯齿化 */
+img.pane-ico.pane-ico-svg { image-rendering: auto; opacity: 1; }
+/* 第六十五批：两枚标题图标改成文字符号（联盟刷钱 ₽ / 定点循环 🔁），
+   占和 img.pane-ico 一样大的 14px 格子，跟标题基线对齐 */
+span.pane-glyph { width: 14px; height: 14px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; line-height: 1; font-weight: 700;
+  color: var(--gold-soft); }
+span.pane-glyph:first-letter { letter-spacing: 0; }
+img.ns-sh-ico { width: 11px; height: 11px; object-fit: contain; flex: none;
+  vertical-align: -1px; margin-left: 3px; image-rendering: pixelated; }
+
+/* 第一百一十一批：清单里的宝可梦小立绘。18px 内联、垂直居中，
+   不改行高、不撑高卡片；透明 PNG 用 contain，免得不同编号尺寸不一被拉伸。 */
+img.mon-art {
+  width: 18px; height: 18px; flex: none;
+  object-fit: contain; vertical-align: -4px;
+  margin-right: 3px; opacity: .95;
+}
+img.mon-art.mon-art-s {
+  width: 15px; height: 15px; vertical-align: -3px; margin-right: 2px;
+}
+/* 名字区是 flex 且带省略号，图标固定不参与收缩 */
+.ns-list li .nm img.mon-art,
+.dx-card .dx-name img.mon-art,
+.leg-list .leg-name img.mon-art,
+.leg-cur-nm img.mon-art { flex: none; }
+
+/* 第五十八批：定点循环面板 —— 地区 / 章节 / 步骤三个下拉挤在窄弹窗里，
+   统一折行排，章节名长的时候让它自己换到下一行，别把「取当前」挤出去 */
+.orb-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0 8px;
+}
+
+.orb-row label {
+  flex: none;
+  color: var(--text);
+}
+
+.orb-row select {
+  flex: 1 1 96px;
+  min-width: 0;
+  max-width: none;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+}
+
+.orb-row #orb-mode { flex: 1 1 100%; }
+
+/* 第五十八批：.orb-row 写了 display:flex，比浏览器默认的 [hidden]{display:none}
+ * 更具体，所以「定点」行和「形态」行靠 hidden 属性根本藏不住 —— 不补这条，
+ * 非定点模式下这两个选择行会一直挂在卡片里。 */
+.orb-row[hidden] { display: none; }
+
+.orb-row #point-region {
+  flex: 0 0 72px;
+}
+
+/* 「取当前」带着 .ug-btn，那套样式是给整行按钮用的 width:100%，
+ * 摆在行内会被撑满、把自己挤到下一行，这里改回内容宽度。 */
+.orb-row #point-take {
+  flex: none;
+  width: auto;
+  margin: 0 0 0 auto;
+  padding: 4px 8px;
+}
+
+/* ==================================================================
+ * 第八十九批：手机浏览器（Kiwi / Edge Canary 等安卓 Chromium 内核）适配
+ *
+ * 三件事：
+ *   1) 触摸屏上一切点击区都要够大（安卓建议 ≥ 40px 高、44px 宽），
+ *      指针变粗时统一放大开关、图标键、折叠标题、输入框；
+ *   2) 三列网格在 360dp 的屏上挤成一团，降到两列；
+ *   3) 全屏模式（popup.html?tab=1，body.mode-tab）：手机上边玩游戏边调设置，
+ *      宽度按屏幕走、居中、不限高、标题栏吸顶，正文不再被 popup 的 620px 卡住。
+ * 只加规则、不动原有桌面样式，桌面上这些 media 一条都不会命中。
+ * ================================================================== */
+
+/* ---- ① 触摸屏：尺寸与排布 ---- */
+@media (pointer: coarse) {
+  body {
+    font-size: 14px;
+    line-height: 1.5;
+    /* 惯性滚动跟手，滚到边界别把整个弹窗一起拖走 */
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  /* 开关：整行都是热区，高度撑到 44px 以上 */
+  .sw { padding: 11px 0; gap: 11px; }
+  .sw .track { width: 42px; height: 24px; }
+  .sw .track::after { width: 20px; height: 20px; }
+  .sw input:checked + .track::after { transform: translateX(18px); }
+  .sw .txt em { font-size: 13.5px; }
+  .sw .txt small { font-size: 12px; line-height: 1.45; }
+  .sw.star { padding: 12px 8px; }
+  .sw.risk { padding: 12px 8px; }
+
+  /* 标题栏图标键：24px 在手指下太难点 */
+  .icon-btn { width: 34px; height: 34px; border-radius: 9px; }
+  .icon-btn .ico { width: 18px; height: 18px; }
+  .theme-btn { width: 34px; height: 34px; font-size: 15px; }
+
+  /* 折叠标题（每张卡的标题行） */
+  details > summary { padding: 11px 2px; font-size: 14px; }
+  details > summary::before { width: 20px; }
+
+  /* 普通按钮 / 输入框 */
+  button { min-height: 36px; }
+  button.tiny { min-height: 30px; padding: 5px 9px; }
+  input[type="text"], input[type="number"], select { min-height: 32px; font-size: 13px; }
+  input[type="checkbox"], input[type="radio"] { transform: scale(1.25); margin: 4px; }
+
+  /* 三列网格 → 两列（360dp 上三列每列只剩 100px，字全被挤断） */
+  .mk-grid, .sg-grid, .fm-grid, .status-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #pane-berry .fm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mk-add { grid-template-columns: minmax(0, 1fr) 68px 50px; }
+  .mk-opts, .fm-opts, .farm-stat, .ns-stats { grid-template-columns: 1fr; }
+
+  /* 列表行（日志 / 黑市命中 / 培育屋）行高放宽，方便点 */
+  #log li { padding: 5px 0; }
+  .ns-list li, .mk-events li, .mk-hits li { padding: 6px 0; }
+
+  /* 卡片里的状态条也放大一档，缩着看不清 */
+  .dx-card .dx-name, .dx-card .dx-where { font-size: 12.5px; }
+}
+
+/* ---- ② 全屏模式（标签页里打开） ---- */
+body.mode-tab {
+  width: auto;
+  max-width: 680px;
+  max-height: none;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 12px 14px 28px;
+  /* 安卓浏览器底部地址栏会遮挡：留出安全区 */
+  padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+}
+
+/* 全屏模式下标题栏吸顶：往下翻到「图鉴捕捉」时也能一眼看到连接状态、点刷新 */
+body.mode-tab .top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  margin: -12px -14px 10px;
+  padding: 10px 14px;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--pk-head-line);
+  background: var(--pk-head-grad);
+}
+
+/* 全屏模式里把「全屏」键自己藏掉（已经在全屏了） */
+body.mode-tab #expand { display: none; }
+
+/* 桌面浏览器上全屏模式：加一条竖线边框，别把内容摊成 1200px 长条 */
+@media (min-width: 720px) {
+  body.mode-tab {
+    margin: 16px auto;
+    min-height: calc(100vh - 32px);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .28);
+    max-height: none;
+    overflow: visible;
+  }
+  body.mode-tab .top { margin: -12px -14px 10px; }
+}
+
+/* ---- ③ 手机全屏模式下的文字提示（弹窗里那条 hint 太长） ---- */
+body.mode-tab .hint { font-size: 12.5px; }
+
+/* ---- ④ v1.138 侧边面板（游戏页悬浮钮点开的 iframe：popup.html?side=1） ----
+ * 跟 mode-tab 共用同一套界面，只是宽度交给侧栏容器、高度铺满 iframe，
+ * 「在新标签页打开」那颗键藏掉（已经在页面里了），标题栏吸顶方便随时刷新。 */
+body.mode-side {
+  width: auto;
+  max-width: none;
+  max-height: none;
+  min-height: 100%;
+  margin: 0;
+  padding: 10px 10px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+body.mode-side .top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  margin: -10px -10px 9px;
+  /* v1.139：抽屉贴角那枚 × 会盖住右上角的状态胶囊，给标题栏右侧留位 */
+  padding: 9px 46px 9px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--pk-head-line);
+  border-radius: 0;
+  background: var(--pk-head-grad);
+}
+body.mode-side #expand { display: none; }
+body.mode-side .hint { font-size: 12.5px; }
+
+/* ===== 第一百一十批：路闪监测（本次 / 历史两栏 + 游戏闪光立绘） ===== */
+.rs-sum {
+  margin: 10px 0 6px; padding: 7px 9px; font-size: 12px; font-weight: 700;
+  color: var(--text-soft); background: var(--sunken);
+  border: 1px solid var(--line); border-radius: 8px;
+}
+.rs-tools { display: flex; align-items: center; gap: 8px; margin: 8px 0 4px; flex-wrap: wrap; }
+.rs-note { font-size: 11px; color: var(--faint); }
+.rs-h {
+  margin: 12px 0 5px; font-size: 12px; font-weight: 700;
+  color: var(--gold-soft); letter-spacing: .3px;
+}
+.rs-list {
+  list-style: none; margin: 0; padding: 0;
+  max-height: 220px; overflow-y: auto;
+  border: 1px solid var(--line); border-radius: 8px;
+}
+.rs-list .empty { padding: 12px; text-align: center; font-size: 12px; color: var(--faint); }
+.rs-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px; border-bottom: 1px solid var(--row-line);
+}
+.rs-row:last-child { border-bottom: 0; }
+.rs-row.rs-got { background: var(--gold-wash-soft); }
+.rs-art {
+  width: 52px; height: 52px; flex: 0 0 52px; object-fit: contain;
+  background: var(--sunken); border-radius: 8px;
+}
+.rs-art-none {
+  display: flex; align-items: center; justify-content: center;
+  width: 52px; height: 52px; flex: 0 0 52px;
+  color: var(--faint); font-size: 20px; background: var(--sunken); border-radius: 8px;
+}
+.rs-main { min-width: 0; flex: 1; }
+.rs-line1 { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.rs-line1 b { font-size: 13px; color: var(--text); }
+.rs-line1 small { font-size: 11px; color: var(--faint); }
+.rs-tag {
+  font-size: 10px; line-height: 1.5; padding: 0 6px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--card2); color: var(--muted);
+}
+.rs-tag.ok {
+  color: var(--green); border-color: var(--run-on-line); background: var(--run-on-wash);
+}
+.rs-line2 { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.rs-line3 {
+  font-size: 11px; color: var(--text-soft); margin-top: 3px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* 第一百一十九批：配置备份卡片的状态行 */
+#cfg-note{margin:6px 0 0;font-size:11px;color:var(--muted,#9aa3bb)}
+#cfg-note[data-tone="ok"]{color:#4ec98a}
+#cfg-note[data-tone="warn"]{color:#e0a44a}
+
+
+/* ===== 地下预测：晶洞序列 + 探险结果预览 ===== */
+.uf-controls { display:flex; flex-wrap:wrap; gap:10px; margin:8px 0; }
+.uf-controls label { display:flex; align-items:center; gap:7px; color:var(--muted); font-size:11px; }
+.uf-controls select { min-width:90px; max-width:100%; padding:5px 7px; color:var(--text); background:var(--sunken); border:1px solid var(--line); border-radius:6px; }
+/* v1.40：晶洞档位自定义下拉（每项带游戏原生晶洞图标） */
+.uf-controls select.gf-tier-native { display:none; }
+.gf-dd { position:relative; display:inline-block; }
+.gf-dd-btn { display:inline-flex; align-items:center; gap:6px; min-width:104px; padding:4px 8px;
+  color:var(--text); background:var(--sunken); border:1px solid var(--line); border-radius:6px;
+  font-size:11px; cursor:pointer; line-height:1.2; }
+.gf-dd-btn .gf-ico,.gf-dd-item .gf-ico { width:18px; height:18px; object-fit:contain; flex:none; image-rendering:auto; }
+.gf-dd-caret { margin-left:auto; width:0; height:0; border-left:4px solid transparent; border-right:4px solid transparent;
+  border-top:5px solid var(--muted); flex:none; }
+.gf-dd-menu { position:absolute; z-index:60; left:0; top:calc(100% + 3px); min-width:132px; padding:4px;
+  /* v1.42：原来误用未定义的 --panel 导致浅色主题下回退成深色 #1c2030，深色字落在深底看不清。
+     改用主题感知的 --card（浅色 #f7f9fc / 深色 #1b1f2b），文字 var(--text) 对比度正常。 */
+  background:var(--card,#1b1f2b); border:1px solid var(--line); border-radius:8px;
+  box-shadow:0 6px 18px rgba(0,0,0,.18); }
+.gf-dd-menu[hidden] { display:none; }
+.gf-dd-item { display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:6px;
+  font-size:12px; color:var(--text); cursor:pointer; white-space:nowrap; }
+.gf-dd-item:hover { background:var(--sunken); }
+.gf-dd-item.sel { color:var(--gold); background:var(--gold-wash); }
+/* ===== v1.130：探险结果预览 —— 顶部工具条（槽位 + 召回同排） ===== */
+.uf-lead { margin:0 0 8px; font-size:11px; line-height:1.55; color:var(--muted); }
+.uf-lead b { color:var(--text-soft); font-weight:700; }
+.uf-toolbar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 8px; }
+.uf-pick { display:flex; align-items:center; gap:6px; flex:1 1 132px; min-width:0;
+  padding:3px 4px 3px 9px; border:1px solid var(--pk-surface-line); border-radius:999px; background:var(--pk-surface-2); }
+.uf-pick-lb { flex:none; font-size:10px; color:var(--faint); letter-spacing:.5px; }
+.uf-pick select { flex:1 1 auto; min-width:0; padding:4px 2px; border:0; border-radius:999px;
+  background:transparent; color:var(--text); font:inherit; font-size:11.5px; font-weight:700; cursor:pointer; }
+.uf-pick select:focus-visible { outline:2px solid var(--pk-orange); outline-offset:1px; }
+/* 胶囊开关：整块可点，勾选后整颗变橘，比裸勾选框显眼也好按（手指） */
+.uf-tog { display:inline-flex; align-items:center; gap:6px; flex:none; padding:4px 10px 4px 6px;
+  border:1px solid var(--pk-surface-line); border-radius:999px; background:var(--pk-surface-2);
+  cursor:pointer; user-select:none; transition:border-color .15s, background .15s; }
+.uf-tog:hover { border-color:var(--pk-orange-line); }
+.uf-tog input { position:absolute; width:1px; height:1px; margin:0; opacity:0; pointer-events:none; }
+.uf-tog-track { position:relative; flex:none; width:26px; height:15px; border-radius:999px;
+  background:var(--pk-track); transition:background .15s; }
+.uf-tog-track i { position:absolute; top:2px; left:2px; width:11px; height:11px; border-radius:50%;
+  background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.28); transition:transform .15s; }
+.uf-tog-txt { font-size:11px; font-weight:700; color:var(--muted); white-space:nowrap; }
+.uf-tog input:checked + .uf-tog-track { background:var(--pk-orange); }
+.uf-tog input:checked + .uf-tog-track i { transform:translateX(11px); }
+.uf-tog input:checked ~ .uf-tog-txt { color:var(--pk-orange-deep); }
+.uf-tog:has(input:checked) { border-color:var(--pk-orange-line); background:var(--pk-orange-wash); }
+.uf-tog input:focus-visible + .uf-tog-track { outline:2px solid var(--pk-orange); outline-offset:2px; }
+.uf-tog input:disabled ~ .uf-tog-txt { opacity:.5; }
+
+.uf-status { margin:0 0 6px; font-size:11px; line-height:1.5; color:var(--muted); }
+.uf-status:empty { display:none; }
+/* 说明条：左边一枚圆形信息标，比灰扑扑一整段小字好读 */
+.uf-note { position:relative; margin:0 0 8px; padding:7px 9px 7px 26px; font-size:11px; line-height:1.55;
+  color:var(--text-soft); background:var(--pk-surface-2); border:1px solid var(--pk-surface-line); border-radius:10px; }
+.uf-note::before { content:"i"; position:absolute; left:9px; top:8px; width:12px; height:12px; border-radius:50%;
+  background:var(--pk-orange-wash); color:var(--pk-orange-deep); font-style:normal;
+  font:800 8px/12px ui-sans-serif, system-ui, sans-serif; text-align:center; }
+.uf-note:empty { display:none; }
+#uf-recall-note[data-tone="ok"] { color:var(--green); border-color:rgba(61,220,132,.38); }
+#uf-recall-note[data-tone="ok"]::before { content:"✓"; background:rgba(61,220,132,.18); color:var(--green); font-size:9px; }
+#uf-recall-note[data-tone="warn"] { color:var(--warn-text); border-color:var(--warn-line); }
+#uf-recall-note[data-tone="warn"]::before { content:"!"; background:var(--warn-wash); color:var(--warn-text); }
+/* v1.31：闪光化石召回目标清单——每条一行，紧凑换行 */
+.uf-recall-list { list-style:none; margin:0 0 8px; padding:0; }
+.uf-recall-list li { position:relative; margin:4px 0; padding:6px 9px 6px 24px; font-size:11px; line-height:1.5;
+  color:var(--text); background:var(--pk-orange-wash); border:1px solid var(--pk-orange-line); border-radius:9px; }
+.uf-recall-list li::before { content:"✦"; position:absolute; left:8px; top:6px; color:var(--pk-orange-deep); font-size:10px; }
+.uf-geodes { list-style:none; padding:0; margin:8px 0; }
+.uf-geodes { max-height:300px; overflow-y:auto; border:1px solid var(--line); border-radius:8px; }
+.uf-geodes .empty { padding:14px 9px; font-size:12px; text-align:center; color:var(--muted); }
+/* v1.130：探险预览的卡片列表——一张卡一个槽位，卡片之间留 10px */
+.uf-runs { list-style:none; padding:0; margin:8px 0 0; display:flex; flex-direction:column; gap:10px; }
+.uf-runs>.empty,.uf-empty { display:block; padding:16px 10px; text-align:center; font-size:12px;
+  color:var(--muted); background:var(--pk-surface-2); border:1px dashed var(--pk-surface-line); border-radius:var(--pk-r-md); }
+.uf-empty small { display:block; margin-top:4px; font-size:11px; color:var(--faint); line-height:1.5; }
+.uf-geode-row { display:flex; align-items:center; gap:8px; padding:8px; border-bottom:1px solid var(--row-line); font-size:11px; }
+.uf-geode-row:last-child { border-bottom:0; }
+.uf-hit { background:var(--gold-wash); }
+.uf-hit .uf-main b { color:var(--gold); }
+.uf-order { flex:0 0 48px; color:var(--text-soft); font-variant-numeric:tabular-nums; }
+.uf-order small,.uf-main small { display:block; font-size:10px; color:var(--muted); margin-top:3px; }
+.uf-main { min-width:0; flex:1; overflow-wrap:anywhere; }
+.uf-main b { font-size:12px; }
+/* v1.40：宝石图标与宝石名同一行对齐 */
+.uf-main .gf-gem-ico { width:18px; height:18px; object-fit:contain; vertical-align:middle;
+  margin-right:5px; image-rendering:auto; flex:none; }
+.uf-main > .gf-gem-ico + b { display:inline; vertical-align:middle; }
+.uf-badges { display:flex; flex-direction:column; align-items:flex-end; gap:3px; }
+.uf-badge { display:inline-block; font-style:normal; font-size:10px; color:var(--muted); padding:1px 5px; border:1px solid var(--line); border-radius:8px; white-space:nowrap; }
+.uf-owned { color:var(--gold-soft); border-color:var(--gold-border); }
+.uf-unstocked .uf-order { color:var(--muted); }
+/* ===== v1.130：探险结果卡（一整块重排） =====
+ * 一张卡一个槽位：卡头（主题 + 槽位 + 出发 / 状态标）→ 进度条 → 三格数字 →
+ * 结论条 → 待领取 → 跑完可得 → 经验预存 → 化石结算层 → 逐层明细。
+ * 全部走 --pk-* 暖橘变量，浅色（奶油底白卡）/ 深色（暖墨底）两套自动跟随。 */
+.uf-exp { margin:0; padding:11px 11px 9px; border:1px solid var(--pk-surface-line);
+  border-radius:var(--pk-r-lg); background:var(--pk-surface); box-shadow:var(--pk-surface-shadow);
+  overflow-wrap:anywhere; }
+.uf-exp[data-st="run"] { border-color:var(--pk-orange-line); }
+.uf-exp[data-st="done"],.uf-exp[data-st="hist"] { background:var(--pk-surface-2); box-shadow:none; }
+/* v1.163：空闲 / 未解锁槽位也走同一张卡，但不抢眼——左侧色条区分状态 */
+.uf-exp[data-st="idle"],.uf-exp[data-st="lock"] { background:var(--pk-surface-2); box-shadow:none;
+  border-left:3px solid var(--pk-surface-line); padding:9px 11px; }
+.uf-exp[data-st="idle"] { border-left-color:var(--pk-orange); }
+.uf-exp[data-st="lock"] { border-left-color:var(--pk-surface-line); }
+.uf-exp[data-st="lock"] .uf-title b { color:var(--faint); }
+.uf-exp[data-st="lock"] .uf-title small { color:var(--faint); }
+/* 卡内的队伍三行：卡片是块级容器，不再需要撑满一行 */
+.uf-exp .ug-team { border-top:1px dashed var(--line); margin-top:8px; padding-top:5px; }
+
+.uf-top { display:flex; align-items:flex-start; gap:8px; }
+.uf-title { min-width:0; flex:1 1 auto; }
+.uf-title b { display:block; font-size:13px; font-weight:800; color:var(--text); line-height:1.25; }
+.uf-title small { display:block; margin-top:2px; font-size:10.5px; font-weight:600; color:var(--faint); }
+.uf-pill { flex:none; padding:2px 8px; border-radius:999px; font-size:10px; font-weight:800; line-height:1.5;
+  white-space:nowrap; color:var(--muted); background:var(--pk-surface-2); border:1px solid var(--pk-surface-line); }
+.uf-pill[data-st="run"] { color:var(--pk-orange-deep); background:var(--pk-orange-wash); border-color:var(--pk-orange-line); }
+.uf-pill[data-st="done"] { color:var(--faint); }
+.uf-pill[data-st="recall"] { color:var(--blue); background:rgba(74,143,214,.12); border-color:rgba(74,143,214,.42); }
+
+/* 进度条 + 「8 / 99 层」 */
+.uf-prog { margin:10px 0 8px; }
+.uf-bar { height:10px; border-radius:999px; background:var(--pk-track); overflow:hidden; }
+.uf-bar i { display:block; height:100%; border-radius:999px; background:var(--pk-grad-orange); transition:width .3s; }
+.uf-bar.is-done i { background:linear-gradient(180deg,#5fd39a,#31a06c); }
+.uf-prog-meta { display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-top:5px; }
+/* v1.164：玩家要求「已完成层数与层数上限显眼一点」——
+ * 当前层数放大到 17px 并用橘色强调，上限一起放大到 13px，一眼能看到进度到哪。 */
+.uf-prog-meta b { font-size:17px; font-weight:900; color:var(--pk-orange-deep); font-variant-numeric:tabular-nums; letter-spacing:.2px; }
+.uf-prog-meta b span { font-size:13px; font-weight:800; color:var(--text-soft); }
+.uf-exp[data-st="done"] .uf-prog-meta b,
+.uf-exp[data-st="recall"] .uf-prog-meta b { color:var(--text); }
+.uf-prog-meta em { font-style:normal; font-size:10.5px; color:var(--faint); }
+
+/* v1.163：槽位卡里那两格「待领取 / 跑完可得」数字已删（与下面区块标题重复），
+   对应的 .uf-kpis / .uf-kpi 规则一并移除。 */
+
+/* 结论条：守卫战失败 / 跑完全程 / 召回 / 进行中，一眼看结果 */
+.uf-res { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:9px 0 0;
+  padding:6px 9px; border-radius:9px; font-size:11px; line-height:1.4;
+  background:var(--pk-surface-2); border:1px solid var(--pk-surface-line); }
+.uf-res b { font-weight:800; color:var(--text-soft); }
+.uf-res em { font-style:normal; font-size:10.5px; color:var(--faint); font-variant-numeric:tabular-nums; }
+.uf-res[data-tone="bad"] { background:var(--risk-wash); border-color:var(--danger-line); }
+.uf-res[data-tone="bad"] b { color:var(--danger); }
+.uf-res[data-tone="good"] { background:rgba(61,220,132,.12); border-color:rgba(61,220,132,.4); }
+.uf-res[data-tone="good"] b { color:var(--green); }
+.uf-res[data-tone="info"] { background:rgba(74,143,214,.1); border-color:rgba(74,143,214,.38); }
+.uf-res[data-tone="info"] b { color:var(--blue); }
+.uf-res[data-tone="wait"] { background:var(--pk-orange-wash); border-color:var(--pk-orange-line); }
+.uf-res[data-tone="wait"] b { color:var(--pk-orange-deep); }
+
+/* 掉落小卡：一物一颗，不再是一长串顿号 */
+.uf-sec { margin:11px 0 0; }
+.uf-sec-h { display:flex; align-items:baseline; gap:6px; margin-bottom:5px; }
+.uf-sec-h b { font-size:11px; font-weight:800; color:var(--text-soft); }
+.uf-sec-h em { margin-left:auto; font-style:normal; font-size:9.5px; color:var(--faint); }
+.uf-sec[data-tone="get"] .uf-sec-h b { color:var(--green); }
+.uf-sec[data-tone="all"] .uf-sec-h b { color:var(--pk-orange-deep); }
+/* v1.164：「已完成 · 待领取」改成可折叠栏——标题行即折叠头，
+ * 右侧一枚 ▸/▾；点开才展开那串掉落小卡，卡不会被撑得很高。 */
+.uf-sec-fold > summary { cursor:pointer; list-style:none; margin-bottom:0; padding:2px 0; }
+.uf-sec-fold > summary::-webkit-details-marker { display:none; }
+.uf-sec-fold > summary::after { content:"▸"; margin-left:4px; color:var(--faint); font-size:10px; }
+.uf-sec-fold[open] > summary { margin-bottom:5px; }
+.uf-sec-fold[open] > summary::after { content:"▾"; }
+.uf-chips { display:flex; flex-wrap:wrap; gap:4px; list-style:none; margin:0; padding:0; }
+.uf-chip { display:inline-flex; align-items:center; gap:4px; max-width:100%; padding:3px 7px; border-radius:8px;
+  font-size:10.5px; line-height:1.35; background:var(--pk-surface-2); border:1px solid var(--pk-surface-line); }
+.uf-chip span { min-width:0; color:var(--text-soft); overflow-wrap:anywhere; }
+.uf-chip b { flex:none; font-weight:800; color:var(--text); font-variant-numeric:tabular-nums; }
+.uf-chip[data-k="money"] { background:var(--gold-wash); border-color:var(--gold-border); }
+.uf-chip[data-k="money"] b { color:var(--gold); }
+.uf-chip[data-k="geode"] { background:rgba(120,90,220,.10); border-color:rgba(120,90,220,.35); }
+.uf-chip[data-k="fossil"] { background:rgba(74,143,214,.10); border-color:rgba(74,143,214,.35); }
+.uf-chip[data-k="plate"] b { font-size:9.5px; font-weight:700; color:var(--muted); }
+.uf-none { margin:0; padding:7px 9px; font-size:11px; line-height:1.5; color:var(--muted);
+  background:var(--pk-surface-2); border:1px dashed var(--pk-surface-line); border-radius:9px; }
+
+/* 经验预存：一只一行，右对齐「当前 / 终点」 */
+.uf-team { margin:10px 0 0; }
+.uf-team-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:3px; }
+.uf-team-list li { display:flex; align-items:center; gap:8px; padding:4px 8px; border-radius:8px;
+  background:var(--pk-surface-2); font-size:11px; }
+.uf-tn { min-width:0; flex:1 1 auto; color:var(--text-soft); overflow-wrap:anywhere; }
+.uf-sh { margin-left:3px; font-style:normal; color:var(--gold); }
+.uf-tv { flex:none; font-weight:800; color:var(--text); font-variant-numeric:tabular-nums; }
+.uf-tv em { font-style:normal; font-weight:600; color:var(--faint); }
+
+/* 小提示条：左侧一根细色条，说明 / 警告分开 */
+.uf-tip { margin:8px 0 0; padding:6px 9px; font-size:10.5px; line-height:1.55; color:var(--muted);
+  background:var(--hairline-bg); border-left:2px solid var(--pk-surface-line); border-radius:6px; }
+.uf-tip[data-tone="warn"] { color:var(--warn-text); background:var(--warn-wash); border-left-color:var(--warn-line); }
+
+/* 化石闪光结算层：可折叠，每份化石一小卡 + 一枚状态标 */
+.uf-fossil { margin:11px 0 0; border:1px solid var(--line); border-radius:12px; background:var(--pk-surface-2); }
+.uf-fossil>summary { display:flex; align-items:center; gap:6px; padding:8px 10px; cursor:pointer;
+  list-style:none; font-size:11px; }
+.uf-fossil>summary::-webkit-details-marker { display:none; }
+.uf-fossil>summary::after { content:"▾"; margin-left:auto; color:var(--faint); font-size:10px; }
+.uf-fossil:not([open])>summary::after { content:"▸"; }
+.uf-fossil[open]>summary { border-bottom:1px solid var(--line); }
+.uf-fossil-ico { color:var(--pk-orange); font-size:11px; }
+.uf-fossil>summary b { font-weight:800; color:var(--text-soft); }
+.uf-fossil>summary em { font-style:normal; font-size:10px; color:var(--faint); }
+.uf-fossil-body { padding:8px 10px 10px; }
+.uf-fs { margin:0 0 7px; padding:8px 9px; border-radius:10px;
+  background:var(--pk-surface); border:1px solid var(--pk-surface-line); }
+.uf-fs-h { display:flex; align-items:center; gap:8px; }
+.uf-fs-h b { min-width:0; flex:1 1 auto; font-size:11.5px; font-weight:800; color:var(--text); }
+.uf-fs-tag { flex:none; padding:1px 7px; border-radius:999px; font-size:9.5px; font-weight:800;
+  white-space:nowrap; color:var(--muted); background:var(--pk-surface-2); border:1px solid var(--line); }
+.uf-fs-tag[data-tone="good"] { color:var(--gold); background:var(--gold-wash); border-color:var(--gold-border); }
+.uf-fs-tag[data-tone="wait"] { color:var(--pk-orange-deep); background:var(--pk-orange-wash); border-color:var(--pk-orange-line); }
+.uf-fs-meta { margin-top:3px; font-size:10px; color:var(--faint); }
+.uf-fs-say { margin:4px 0 0; font-size:11px; line-height:1.55; color:var(--text-soft); }
+.uf-fs-say b { color:var(--gold); }
+
+/* v1.170 化石闪光线报：蛋预测式逐条清单 */
+.uf-ol { margin:8px 0 0; max-height:300px; overflow-y:auto; border:1px solid var(--line);
+  border-radius:10px; background:var(--pk-surface-2); }
+.uf-ol-row { display:flex; align-items:center; gap:6px; padding:5px 10px; font-size:11.5px;
+  color:var(--text-soft); border-bottom:1px solid var(--hairline); }
+.uf-ol-row:last-child { border-bottom:none; }
+.uf-ol-row b { color:var(--gold); }
+.uf-ol-badge { margin-left:auto; flex:none; padding:1px 8px; border-radius:999px;
+  font-size:9.5px; font-weight:800; border:1px solid var(--pk-orange-line);
+  color:var(--pk-orange-deep); background:var(--pk-orange-wash); }
+.uf-ol-badge[data-tone="dex"] { color:var(--dex-t); background:var(--dex-wash); border-color:var(--dex-line); }
+.uf-ol-none { color:var(--muted); }
+
+/* 逐层奖励（折叠） */
+.uf-floors { margin:11px 0 0; border-top:1px dashed var(--line); }
+.uf-floors>summary { display:flex; align-items:center; gap:6px; padding:9px 0 6px; cursor:pointer;
+  list-style:none; font-size:11px; }
+.uf-floors>summary::-webkit-details-marker { display:none; }
+.uf-floors>summary span { font-weight:800; color:var(--text-soft); }
+.uf-floors>summary em { margin-left:auto; font-style:normal; font-size:10px; color:var(--faint); }
+.uf-floors>summary::after { content:"▾"; margin-left:4px; color:var(--faint); font-size:10px; }
+.uf-floors:not([open])>summary::after { content:"▸"; }
+.uf-floor-scroll { max-height:300px; overflow:auto; }
+.uf-floor { padding:7px 0; border-bottom:1px solid var(--row-line); font-size:11px; }
+.uf-floor:last-child { border-bottom:0; }
+.uf-floor-head { display:flex; justify-content:space-between; gap:8px; }
+.uf-floor-head b { color:var(--text); }
+.uf-floor-head span,.uf-floor>small { font-size:10px; color:var(--muted); }
+.uf-floor>p { margin:3px 0; line-height:1.6; color:var(--text-soft); }
+.uf-finished .uf-floor-head b { color:var(--green); }
+/* 深色下卡片是暖墨底，KPI / 掉落小卡 / 经验行的底色跟卡片太接近，提一档亮度 + 描边把层次拉开 */
+[data-scheme="dark"] .uf-chip,
+[data-scheme="dark"] .uf-team-list li,
+[data-scheme="dark"] .uf-note,
+[data-scheme="dark"] .uf-none { background:#2b2831; border-color:rgba(255,255,255,.10); }
+[data-scheme="dark"] .uf-exp[data-st="done"],
+[data-scheme="dark"] .uf-exp[data-st="hist"] { background:#232126; }
+
+
+
+/* ===== v1.163：地下通道 = 一栏槽位卡 =====
+ * 原来「地下通道（槽位列表）」和「本次探险结果预览」是两个折叠块，
+ * 同一个槽位、同一个层数、同一个回来时间各写一遍。现在合成一栏：
+ * 顶部工具条（槽位筛选 + 闪光化石召回）→ 槽位卡列表（一张卡一个槽位）。
+ * 空闲 / 未解锁的槽位是短卡（卡头 + 主题 + 队伍），探险中的是完整卡。 */
+.ug-bars { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:10px 0 8px; }
+/* 卡内的主题徽标行留一点上下间距，别贴着卡头 */
+.uf-exp > .ug-meta { margin-top:6px; }
+
+/* ===== v1.23：闪光蛋预测折叠头 + 合并表的类别小标签 ===== */
+.ns-pred-fold > summary { cursor: pointer; list-style: none; }
+.ns-pred-fold > summary::-webkit-details-marker { display: none; }
+.ns-pred-fold > summary::after {
+  content: '▾'; color: var(--faint); font-size: 10px; margin-left: 4px; flex: none; }
+.ns-pred-fold:not([open]) > summary::after { content: '▸'; }
+.ns-pred-fold > summary { align-items: center; }
+.ns-pred-fold[open] > summary { border-bottom-color: var(--gold-border); }
+.ns-pred .pred-tag {
+  font-style: normal; font-weight: 700; font-size: 9px; line-height: 1;
+  margin-left: 6px; padding: 2px 5px; border-radius: 5px; white-space: nowrap;
+  border: 1px solid var(--gold-border); color: var(--gold); background: var(--gold-wash-soft); }
+.ns-pred .pred-tag-f { color: #d98a2b; border-color: #d98a2b55; }
+.ns-pred .pred-tag-p { color: var(--muted); border-color: var(--line); background: var(--sunken); }
+
+/* ===== v1.107 四档预测配色：按「稀有度」递进 =====
+ * 玩家给的两种主题色：橙金玫瑰（低稀有）+ 紫玫瑰（高稀有）。
+ * 稀有度从低到高：普通亲代 → 吃果普通亲代 → 闪光亲代 → 吃果闪光亲代。
+ * v1.108：按玩家指定，颜色顺序改为「深紫 → 淡紫 → 橙金 → 槟金」——
+ * 也就是越稀有越浓，普通亲代吃到最深的紫，吃果闪光亲代回到最浅的槟金。 */
+.pred-row { border-left: 3px solid transparent; padding-left: 6px; }
+.pred-row.cat-t1 { border-left-color: #7a3fd0; background: transparent; }
+.pred-row.cat-t2 { border-left-color: #b18ae0; background: transparent; }
+.pred-row.cat-t3 { border-left-color: #e3922b; background: transparent; }
+.pred-row.cat-t4 { border-left-color: #dcc08a; background: transparent; }
+.pred-row.pred-normal  { border-left-color: transparent; background: transparent; }
+/* 旧类名别名，兼容历史缓存 / 外部引用 */
+.pred-row.cat-bare, .pred-row.cat-goldart { border-left-color: #7a3fd0; background: transparent; }
+.pred-row.cat-plainbx { border-left-color: #b18ae0; background: transparent; }
+.pred-row.cat-gray, .pred-row.cat-parent { border-left-color: #e3922b; background: transparent; }
+.pred-row.cat-green { border-left-color: #dcc08a; background: transparent; }
+.pred-row.cat-gold  { border-left-color: #e3922b; background: transparent; }
+.pred-row.cat-red, .pred-row.cat-parentbx, .pred-row.cat-graygold { border-left-color: #dcc08a; background: transparent; }
+
+/* 四档胶囊标签（两张面板共用一套）：按 深紫 → 淡紫 → 橙金 → 槟金 排列 */
+.ns-pred .pred-tag.cat-t1-tag {
+  color: #fff; border-color: #7a3fd0;
+  background: linear-gradient(100deg, #a56cf0 0%, #7a3fd0 100%);
+  font-weight: 900; letter-spacing: .2px;
+  text-shadow: 0 1px 2px rgba(46,10,86,.55);
+}
+.ns-pred .pred-tag.cat-t2-tag {
+  color: #59309c; border-color: #b18ae0;
+  background: linear-gradient(100deg, #f5edff 0%, #e2ccff 100%);
+  font-weight: 800;
+}
+.ns-pred .pred-tag.cat-t3-tag {
+  color: #7a4400; border-color: #e3922b;
+  background: linear-gradient(100deg, #ffeab4 0%, #ffc169 100%);
+  font-weight: 800; letter-spacing: .2px;
+  text-shadow: 0 1px 0 rgba(255,248,220,.75);
+}
+.ns-pred .pred-tag.cat-t4-tag {
+  color: #8a6a24; border-color: #dcc08a;
+  background: linear-gradient(100deg, #fffaf0 0%, #f6e9d2 100%);
+  font-weight: 700;
+}
+
+/* 四档描边胶囊标签：同一套色系在两张面板里完全一致 */
+.ns-pred .pred-tag.cat-gray-tag  { color: var(--muted); border-color: var(--line); background: var(--sunken); }
+.ns-pred .pred-tag.cat-green-tag { color: #8a6a24; border-color: #dcc08a; background: linear-gradient(100deg, #fffaf0, #f6e9d2); }
+.ns-pred .pred-tag.cat-gold-tag  { color: #7a4400; border-color: #e3922b; background: linear-gradient(100deg, #ffeab4, #ffc169); }
+.ns-pred .pred-tag.cat-red-tag   { color: #59309c; border-color: #b18ae0; background: linear-gradient(100deg, #f5edff, #e2ccff); }
+/* 旧标签类名别名 */
+.ns-pred .pred-tag.cat-bare-tag     { color: #fff; border-color: #7a3fd0; background: linear-gradient(100deg, #a56cf0, #7a3fd0); }
+.ns-pred .pred-tag.cat-plainbx-tag  { color: #59309c; border-color: #b18ae0; background: linear-gradient(100deg, #f5edff, #e2ccff); }
+.ns-pred .pred-tag.cat-parent-tag   { color: #7a4400; border-color: #e3922b; background: linear-gradient(100deg, #ffeab4, #ffc169); }
+.ns-pred .pred-tag.cat-parentbx-tag { color: #8a6a24; border-color: #dcc08a; background: linear-gradient(100deg, #fffaf0, #f6e9d2); }
+/* 旧的金色艺术字 / 灰金两个类名直接映射到新梯度，避免残留调用方变回杂色 */
+.ns-pred .pred-tag.cat-goldart-tag  { color: #7a4400; border-color: #e3922b;
+  background: linear-gradient(100deg, #ffeab4 0%, #ffc169 100%);
+  font-weight: 800; letter-spacing: .2px;
+  text-shadow: 0 1px 0 rgba(255,248,220,.75); box-shadow: none; }
+.ns-pred .pred-tag.cat-graygold-tag { color: #8a6a24; border-color: #dcc08a;
+  background: linear-gradient(100deg, #fffaf0 0%, #f6e9d2 100%);
+  font-weight: 700; letter-spacing: .2px;
+  text-shadow: none; }
+
+/* ===== v1.56 闪光蛋预测：图3 目标风格 =====
+   行本身统一浅底、无彩色左边框，只靠描边胶囊标签区分。v1.58 起四档各一色。 */
+#ns-next-shiny .pred-row { border-left-color: transparent; background: transparent; }
+#ns-next-shiny .pred-row.hit b { color: var(--gold); }
+
+/* ===== v1.101 两张预测表统一「当前颗」高亮 =====
+ * 蛋序列预测里正在产的那颗（k = laid）、闪光蛋预测里最近的那颗（hit）：
+ * 蓝底 + 左侧蓝边，蛋序列那行行尾再挂一枚绿色「当前」小标；
+ * 其余行一律透明底（和闪光蛋预测完全一致），四档只靠胶囊标签区分。 */
+#ns-seq-rows .pred-row { border-left-color: transparent; background: transparent; }
+#ns-seq-rows .pred-row.cur,
+#ns-next-shiny .pred-row.cur {
+  background: rgba(59,130,246,.15);
+  border-left-color: #3b82f6;
+  border-radius: 5px;
+}
+#ns-seq-rows .pred-row.cur b,
+#ns-next-shiny .pred-row.cur b { color: var(--text); font-weight: 800; }
+[data-scheme="dark"] #ns-seq-rows .pred-row.cur,
+[data-scheme="dark"] #ns-next-shiny .pred-row.cur {
+  background: rgba(96,165,250,.22);
+  border-left-color: #60a5fa;
+}
+.ns-pred .pred-now {
+  font-style: normal; font-weight: 800; font-size: 9.5px; line-height: 1;
+  /* v1.103：按玩家要求「当前」挪到概率（1/16）前面 */
+  margin-right: 6px; padding: 2px 5px; border-radius: 8px;
+  color: #2f8f4e; background: rgba(70,180,110,.16); border: 1px solid rgba(70,180,110,.45);
+  white-space: nowrap;
+}
+[data-scheme="dark"] .ns-pred .pred-now { color: #7ee2a3; background: rgba(70,180,110,.18); border-color: rgba(126,226,163,.45); }
+/* v1.108：四档顺序改成 深紫 → 淡紫 → 橙金 → 槟金，
+ * 深色主题下只把边界提亮一档，免得和深底糊在一起。 */
+[data-scheme="dark"] .ns-pred .pred-tag.cat-t1-tag { border-color: #8f57e0; }
+[data-scheme="dark"] .ns-pred .pred-tag.cat-t2-tag { border-color: #b98bea; }
+[data-scheme="dark"] .ns-pred .pred-tag.cat-t3-tag { border-color: #f0a63f; }
+[data-scheme="dark"] .ns-pred .pred-tag.cat-t4-tag { border-color: #c9ab74; }
+.ns-pred .pred-tag.cat-t1-tag, .ns-pred .pred-tag.cat-t2-tag,
+.ns-pred .pred-tag.cat-t3-tag, .ns-pred .pred-tag.cat-t4-tag,
+.ns-pred .pred-tag.cat-gray-tag, .ns-pred .pred-tag.cat-green-tag,
+.ns-pred .pred-tag.cat-gold-tag, .ns-pred .pred-tag.cat-red-tag,
+.ns-pred .pred-tag.cat-bare-tag, .ns-pred .pred-tag.cat-plainbx-tag,
+.ns-pred .pred-tag.cat-parent-tag, .ns-pred .pred-tag.cat-parentbx-tag,
+.ns-pred .pred-tag.cat-goldart-tag, .ns-pred .pred-tag.cat-graygold-tag {
+  border-radius: 9px; padding: 2px 7px; }
+
+/* 蛋序列区块：内容普通，不要整块金底，改成和卡片一致的底 + 灰边
+   （v1.101：标题行「下一个 k=…·池子…」整行已删除） */
+#ns-seq-rows {
+  border-color: var(--line); background: var(--card, #fff); }
+#ns-seq-rows .od-row { color: var(--text); }
+#ns-seq-rows .od-row { border-top: 1px solid var(--hairline); }
+#ns-seq-rows .od-row:first-child { border-top: none; }
+#ns-seq-rows .od-row span { min-width: 0; overflow-wrap: anywhere; }
+#ns-seq-rows .od-row b { flex: none; white-space: nowrap; }
+
+/* ===== v1.26：查看掉落筛选合并进逐层奖励 ===== */
+/* v1.163：地下通道与探险预览已合并成一栏，原来的 .uf-preview-fold / .uf-preview-body 折叠壳删掉 */
+.uf-drop-filter { display: flex; align-items: center; gap: 7px; margin: 2px 0 7px; }
+.uf-drop-filter label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 10.5px; }
+.uf-drop-filter select { min-width: 128px; max-width: 100%; padding: 4px 6px; color: var(--text);
+  background: var(--pk-surface-2); border: 1px solid var(--line); border-radius: 9px; font: inherit; font-size: 10.5px; }
+
+/* ============ v1.69 今日团体战监测（只读，无悬浮窗）============ */
+.rd-daily-meta {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin: 8px 0; padding: 7px 10px; font-size: 12px;
+  background: var(--sunken); border: 1px solid var(--line); border-radius: 8px;
+  flex-wrap: wrap;
+}
+.rd-daily-meta .rdd-time { color: var(--muted); }
+.rd-daily-meta .rdd-time b { color: var(--gold-soft); font-variant-numeric: tabular-nums; }
+.rd-daily-meta .rdd-prog { color: var(--text-soft); font-weight: 700; }
+.rd-daily-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+}
+.rd-daily-empty {
+  grid-column: 1 / -1; padding: 22px 12px; text-align: center;
+  font-size: 12px; color: var(--faint); line-height: 1.7;
+  border: 1px dashed var(--line); border-radius: 8px;
+}
+.rdd-card {
+  position: relative; overflow: hidden;
+  padding: 8px 6px 7px; text-align: center;
+  background: var(--card); border: 1px solid var(--line);
+  border-top: 3px solid var(--rdd-color, #888);
+  border-radius: 9px;
+}
+.rdd-card.rdd-drawn { box-shadow: 0 0 0 1px var(--gold-border), 0 0 10px var(--gold-wash); }
+.rdd-card.rdd-caught { background: var(--gold-wash-soft); }
+.rdd-flag {
+  position: absolute; top: 4px; right: 4px; z-index: 3;
+  font-size: 9px; font-weight: 800; color: #3a2a00;
+  background: var(--gold); border-radius: 5px; padding: 1px 4px;
+  transform: scale(.9); transform-origin: 100% 0;
+}
+/* v1.71：「今日抽中」徽标置顶，避免被立绘图片遮挡 */
+.rdd-flag:empty { display: none; }
+/* v1.70：立绘在固定栏位里居中 + 自适应，不溢出、不拉伸 */
+.rdd-card .rdd-art {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; max-width: 64px; height: 52px; margin: 3px auto 4px;
+  background: var(--sunken); border-radius: 8px;
+  object-fit: contain; image-rendering: auto;
+}
+.rdd-art.rdd-none {
+  display: flex !important; align-items: center; justify-content: center;
+  line-height: 1; font-size: 22px; font-weight: 800; color: var(--faint);
+}
+.rdd-name {
+  font-size: 12px; font-weight: 800; color: var(--text); line-height: 1.2;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+/* v1.70：宝可梦名字（原图鉴编号位置），单行省略不撑破栏位 */
+.rdd-boss {
+  font-size: 10px; color: var(--text-soft); margin-top: 2px;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  min-height: 14px;
+}
+/* v1.107：卡面补充 属性牌 / 总能力值 / 稀有度 */
+.rdd-tys {
+  display: flex; flex-wrap: wrap; gap: 3px; justify-content: center;
+  margin-top: 3px;
+}
+.rdd-ty {
+  font-style: normal; font-size: 9px; font-weight: 800; line-height: 1;
+  padding: 2px 5px; border-radius: 5px; color: #fff;
+  background: var(--tc, #888);
+  text-shadow: 0 1px 1px rgba(0,0,0,.35);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.18);
+}
+.rdd-facts {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  gap: 4px; margin-top: 3px;
+  font-size: 9px; color: var(--faint);
+}
+.rdd-facts span { white-space: nowrap; }
+.rdd-facts b { color: var(--text-soft); font-variant-numeric: tabular-nums; }
+.rdd-rar {
+  font-style: normal; font-weight: 800; font-size: 9px; line-height: 1;
+  padding: 1px 4px; border-radius: 5px; white-space: nowrap;
+  color: var(--rc, #9aa4b1);
+  border: 1px solid var(--rc, #9aa4b1);
+  background: var(--card);
+}
+.rdd-state {
+  display: inline-block; margin-top: 4px; padding: 1px 6px;
+  font-size: 10px; font-weight: 700; border-radius: 6px;
+  background: var(--sunken); color: var(--muted);
+}
+/* v1.71：捕获成功 / 挑战中=绿，未挑战=白底描边，未抽中=浅灰 */
+.rdd-state.ok    { color: #1c7a3e; background: rgba(40,180,90,.16); }
+.rdd-state.fight { color: #1c7a3e; background: rgba(40,180,90,.16); }
+.rdd-state.idle  { color: var(--text-soft); background: var(--card); border: 1px solid var(--line); }
+.rdd-state.none  { color: var(--muted); background: var(--sunken); }
+.rdd-state.lock  { color: var(--faint); }
+/* v1.100：重抽预测 —— 今天还能再转一次轮盘时，插件按游戏自己的抽签公式
+   算出「再转会落到哪个地区」，那一张卡换成紫色的「预测抽取」。 */
+.rdd-card.rdd-pred {
+  border-style: dashed;
+  border-color: rgba(139, 92, 246, .55);
+  box-shadow: inset 0 0 0 1px rgba(139, 92, 246, .12);
+}
+.rdd-state.pred {
+  color: #4b2ba8; background: rgba(139, 92, 246, .16);
+  border: 1px dashed rgba(139, 92, 246, .55);
+}
+.rd-daily-meta .rdd-predhint { color: var(--gold-soft); font-weight: 800; }
+.rd-daily-meta .rdd-predhint b { color: var(--text); }
+/* v1.113：预测结论的可信度分级 —— 没被真实重抽结果校准过的挂一个「?」，
+   规则全被否掉时只报「重抽候选」，两种都别再用「确定」的配色。 */
+.rd-daily-meta .rdd-predhint.guess { color: var(--muted); }
+.rd-daily-meta .rdd-predhint.guess b { color: var(--text-soft); }
+.rd-daily-meta .rdd-predhint .rdd-q {
+  font-style: normal; font-weight: 900; font-size: 9px; line-height: 1;
+  display: inline-block; margin-left: 2px; padding: 1px 4px; border-radius: 50%;
+  color: #fff; background: var(--muted); vertical-align: 1px;
+}
+.rd-daily-meta .rdd-predhint.cands { color: var(--muted); }
+.rd-daily-meta .rdd-predhint.cands b { color: var(--text-soft); }
+.rdd-pity { font-size: 9px; color: var(--faint); margin-top: 3px; }
+/* v1.71：正在挑战进度行高亮为绿色 */
+.rd-daily-meta .rdd-prog.chasing { color: var(--green); font-weight: 800; }
+
+/* ==========================================================================
+   v1.102 —— 全新皮肤「主机菜单风」
+   灵感来自参考图（橘色主色 + 深墨圆角名卡 + 白色大胶囊列表 + 橙色圆形箭头）。
+   做法：先加一套 --pk-* 语义变量（深 / 浅两张表），再对既有选择器做覆盖，
+   所以原有的功能样式、尺寸、交互一个都不用动，换肤只改这一层。
+   深色与浅色都从这两张表取色，别再把颜色写进具体规则里。
+   ========================================================================== */
+:root {
+  /* 主色：橘 */
+  --pk-orange: #ff7a45;
+  --pk-orange-hi: #ffa072;
+  --pk-orange-deep: #d94e22;
+  --pk-orange-wash: rgba(255,122,69,.15);
+  --pk-orange-line: rgba(255,122,69,.45);
+  --pk-grad-orange: linear-gradient(180deg, #ff9560, #ef5f2c);
+  /* 深墨（名卡 / 悬浮窗底）——深浅两套都用它，像游戏里的黑色名卡 */
+  --pk-ink: #231d1b;
+  --pk-ink2: #191413;
+  --pk-ink-text: #fff7f3;
+  --pk-ink-soft: rgba(255,247,243,.62);
+  --pk-head-grad: linear-gradient(158deg, #3a2f29 0%, #241d1b 62%, #1d1817 100%);
+  --pk-head-line: rgba(255,255,255,.07);
+  --pk-head-shadow: 0 10px 24px rgba(0,0,0,.28);
+  --pk-head-glow: rgba(255,122,69,.22);
+  --pk-head-chip: rgba(255,255,255,.10);
+  --pk-head-chip-line: rgba(255,255,255,.18);
+  --pk-head-chip-hover: var(--pk-orange);
+  /* 页面底 */
+  --pk-body-1: #17161a;
+  --pk-body-2: #121114;
+  --pk-body-glow: rgba(255,122,69,.17);
+  /* 卡片面 */
+  --pk-surface: #1f1e23;
+  --pk-surface-2: #27252b;
+  --pk-surface-line: rgba(255,255,255,.075);
+  --pk-surface-shadow: 0 10px 24px rgba(0,0,0,.42);
+  --pk-track: rgba(255,255,255,.16);
+  /* 圆角 */
+  --pk-r-lg: 20px;
+  --pk-r-md: 14px;
+
+  /* 把旧的蓝灰底表烤成暖墨色：没被新皮肤单独覆盖到的地方也跟着变暖，
+     免得整页出现淡蓝块跟奶油底打架。语义色（金 / 绿 / 红 / 蓝）保持不动。 */
+  --card: #1f1e23;
+  --card2: #262429;
+  --sunken: #171519;
+  --tip-bg: #221e1c;
+  --line: #332b27;
+  --line-strong: #3d332e;
+  --line-hover: #4a3d36;
+  --hairline: rgba(255,255,255,.08);
+  --hairline-bg: rgba(255,255,255,.04);
+  --row-line: rgba(255,255,255,.06);
+  --log-line: rgba(255,255,255,.06);
+  --track: #3a3230;
+  --mod-bg: #2c2622;
+  --mod-fg: #a89a92;
+  --filter-on-bg: #332a26;
+  --filter-on-line: #4a3d36;
+  --shadow: rgba(0,0,0,.5);
+}
+
+:root[data-scheme="light"] {
+  --pk-orange: #f2622f;
+  --pk-orange-hi: #ff8b57;
+  --pk-orange-deep: #d2451b;
+  --pk-orange-wash: rgba(242,98,47,.11);
+  --pk-orange-line: rgba(242,98,47,.42);
+  --pk-grad-orange: linear-gradient(180deg, #ff8b57, #ee5a28);
+  /* v1.104：浅色下顶栏改成暖白名卡（原来是深墨渐变，浅色主题里像块黑砖） */
+  --pk-ink-text: #2b201c;
+  --pk-ink-soft: rgba(86,64,54,.68);
+  --pk-head-grad: linear-gradient(158deg, #ffffff 0%, #fff8f3 56%, #ffeade 100%);
+  --pk-head-line: rgba(150,80,45,.14);
+  --pk-head-shadow: 0 8px 20px rgba(150,70,30,.12);
+  --pk-head-glow: rgba(242,98,47,.16);
+  --pk-head-chip: #ffffff;
+  --pk-head-chip-line: rgba(150,80,45,.18);
+  --pk-head-chip-hover: var(--pk-orange);
+  --pk-body-1: #fff7f1;
+  --pk-body-2: #fdece1;
+  --pk-body-glow: rgba(242,98,47,.20);
+  --pk-surface: #ffffff;
+  --pk-surface-2: #fff6f0;
+  --pk-surface-line: rgba(150,80,45,.14);
+  --pk-surface-shadow: 0 6px 16px rgba(150,70,30,.12);
+  --pk-track: rgba(120,100,90,.28);
+
+  /* 同一套烤暖（浅色） */
+  --card: #fffdfb;
+  --card2: #fff6ef;
+  --sunken: #fff2ea;
+  --tip-bg: #fffdfb;
+  --line: #eeded3;
+  --line-strong: #e2cabb;
+  --line-hover: #d9bda9;
+  --hairline: rgba(140,80,45,.13);
+  --hairline-bg: rgba(255,255,255,.6);
+  --row-line: rgba(140,80,45,.10);
+  --log-line: rgba(140,80,45,.10);
+  --track: #e8d8cd;
+  --mod-bg: #ffe9dd;
+  --mod-fg: #8a6a58;
+  --filter-on-bg: #ffe6d9;
+  --filter-on-line: #f3c3a8;
+  --shadow: rgba(150,70,30,.18);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-scheme="dark"]) {
+    --pk-orange: #f2622f;
+    --pk-orange-hi: #ff8b57;
+    --pk-orange-deep: #d2451b;
+    --pk-orange-wash: rgba(242,98,47,.11);
+    --pk-orange-line: rgba(242,98,47,.42);
+    --pk-grad-orange: linear-gradient(180deg, #ff8b57, #ee5a28);
+    /* v1.104：浅色下顶栏改成暖白名卡（原来是深墨渐变，浅色主题里像块黑砖） */
+    --pk-ink-text: #2b201c;
+    --pk-ink-soft: rgba(86,64,54,.68);
+    --pk-head-grad: linear-gradient(158deg, #ffffff 0%, #fff8f3 56%, #ffeade 100%);
+    --pk-head-line: rgba(150,80,45,.14);
+    --pk-head-shadow: 0 8px 20px rgba(150,70,30,.12);
+    --pk-head-glow: rgba(242,98,47,.16);
+    --pk-head-chip: #ffffff;
+    --pk-head-chip-line: rgba(150,80,45,.18);
+    --pk-head-chip-hover: var(--pk-orange);
+    --pk-body-1: #fff7f1;
+    --pk-body-2: #fdece1;
+    --pk-body-glow: rgba(242,98,47,.20);
+    --pk-surface: #ffffff;
+    --pk-surface-2: #fff6f0;
+    --pk-surface-line: rgba(150,80,45,.14);
+    --pk-surface-shadow: 0 6px 16px rgba(150,70,30,.12);
+    --pk-track: rgba(120,100,90,.28);
+
+    /* 同一套烤暖（浅色） */
+    --card: #fffdfb;
+    --card2: #fff6ef;
+    --sunken: #fff2ea;
+    --tip-bg: #fffdfb;
+    --line: #eeded3;
+    --line-strong: #e2cabb;
+    --line-hover: #d9bda9;
+    --hairline: rgba(140,80,45,.13);
+    --hairline-bg: rgba(255,255,255,.6);
+    --row-line: rgba(140,80,45,.10);
+    --log-line: rgba(140,80,45,.10);
+    --track: #e8d8cd;
+    --mod-bg: #ffe9dd;
+    --mod-fg: #8a6a58;
+    --filter-on-bg: #ffe6d9;
+    --filter-on-line: #f3c3a8;
+    --shadow: rgba(150,70,30,.18);
+  }
+}
+
+/* ---------- 页底：一条斜切的橘色光，像参考图右侧那块橘 ---------- */
+body {
+  background:
+    radial-gradient(130% 54% at 106% -8%, var(--pk-body-glow), transparent 62%),
+    linear-gradient(180deg, var(--pk-body-1), var(--pk-body-2));
+  background-attachment: fixed;
+  font-family: "Segoe UI", system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--pk-orange-wash);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* ---------- 顶栏名卡 ----------
+ * v1.104：浅色主题原来是深墨渐变（几乎全黑），在奶油底上像块黑砖；
+ * 现在深浅各一张名卡：深色=暖墨 + 橘光，浅色=暖白 + 橘光，字色各自跟主题走。
+ * 左侧那条橘色竖条和右上角那团橘光两套共用，保证是一套视觉。 */
+.top {
+  position: relative;
+  margin-bottom: 12px;
+  padding: 10px 11px 10px 15px;
+  border-radius: var(--pk-r-lg);
+  border: 1px solid var(--pk-head-line);
+  background: var(--pk-head-grad);
+  box-shadow: var(--pk-head-shadow);
+  color: var(--pk-ink-text);
+  overflow: hidden;
+  /* v1.105：名卡自己换行。380px 弹窗装不下「头像 + 名字 + 三颗圆键 + 两个状态胶囊」，
+     原来一律挤在一行、overflow:hidden 把最右边那颗外观键裁掉一半。
+     现在 .tools / .pills 是两块独立的小组，放不下就整块换到下一行右对齐。 */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px 10px;
+}
+.top::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 5px;
+  background: linear-gradient(180deg, var(--pk-orange-hi), var(--pk-orange-deep));
+}
+.top::after {
+  content: "";
+  position: absolute;
+  right: -34px; top: -52px;
+  width: 132px; height: 132px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, var(--pk-head-glow), transparent 68%);
+}
+.top > * { position: relative; z-index: 1; }
+/* v1.105：名卡三块 —— 品牌（可缩）、右上角三颗圆键、状态胶囊。
+   brand 不设 min-width:0，它的最小宽度就是文字宽度，装不下时下面两块整体换行。 */
+.top .brand { flex: 1 0 auto; min-width: 0; }
+.top .tools,
+.top .pills {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+}
+/* 圆键跟着品牌贴右；状态胶囊换行时靠 margin-left:auto 自己右对齐 */
+.top .pills { margin-left: auto; }
+.top .brand b {
+  color: var(--pk-ink-text);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: .6px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.top .brand small { color: var(--pk-ink-soft); line-height: 1.35; }
+.top .brand .by { color: var(--pk-ink-soft); opacity: .8; }
+.top .brand .mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--pk-head-chip);
+  box-shadow: 0 0 0 2px var(--pk-head-chip), 0 0 0 3.5px var(--pk-orange-line);
+}
+.top .pill {
+  background: var(--pk-head-chip);
+  border-color: var(--pk-head-chip-line);
+  color: var(--pk-ink-text);
+  /* v1.105：名卡里的胶囊比全局小一档，两个胶囊 + 三颗圆键才装得下 */
+  padding: 2px 8px;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+.top .pill.on {
+  background: var(--pk-grad-orange);
+  border-color: transparent;
+  color: #fff;
+}
+.top .pill.off { background: #b8342f; border-color: transparent; color: #fff; }
+.top .pill.warn {
+  background: var(--warn-bg);
+  border-color: var(--warn-line);
+  color: var(--warn-text);
+}
+.top .pill.compat[data-level="ok"] { background: var(--pk-grad-orange); border-color: transparent; color: #fff; }
+.top .pill.compat[data-level="warn"] { background: var(--pk-grad-orange); border-color: transparent; color: #fff; }
+.top .icon-btn,
+.top .theme-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border-color: var(--pk-head-chip-line);
+  background: var(--pk-head-chip);
+  color: var(--pk-ink-text);
+}
+.top .icon-btn:hover,
+.top .theme-btn:hover {
+  background: var(--pk-orange);
+  border-color: transparent;
+  color: #fff;
+}
+.top .theme-btn[data-mode="auto"] { color: var(--pk-orange); }
+.top .icon-btn.ask { background: var(--pk-grad-orange); border-color: transparent; color: #fff; }
+
+/* ---------- 提示条 ---------- */
+.hint {
+  border-radius: var(--pk-r-md);
+  border-color: var(--pk-orange-line);
+  background: var(--pk-orange-wash);
+  color: var(--text);
+}
+
+/* ---------- 状态格子：白色胶囊卡 ---------- */
+.status-card { gap: 7px; margin-bottom: 12px; }
+.stat {
+  padding: 8px 9px;
+  border-radius: var(--pk-r-md);
+  border: 1px solid var(--pk-surface-line);
+  background: var(--pk-surface);
+  box-shadow: var(--pk-surface-shadow);
+}
+.stat small { color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .2px; }
+.stat b { font-size: 14px; font-weight: 900; letter-spacing: .2px; }
+
+/* ---------- 分组 / 功能卡：大圆角白卡 ---------- */
+details.group,
+details.pane {
+  margin-bottom: 10px;
+  border-radius: var(--pk-r-lg);
+  border: 1px solid var(--pk-surface-line);
+  background: var(--pk-surface);
+  box-shadow: var(--pk-surface-shadow);
+}
+details > summary {
+  gap: 9px;
+  padding: 11px 13px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+details > summary b { font-weight: 800; }
+/* 箭头换成参考图里那颗「橙色圆形 ›」：收起空心橘、展开实心橘 + 转 90° */
+details > summary::before {
+  content: "›";
+  width: 18px;
+  height: 18px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pk-orange-wash);
+  color: var(--pk-orange);
+  font: 900 14px/1 system-ui, "Segoe UI", sans-serif;
+  transform: none;
+  transition: transform .18s ease, background .18s ease, color .18s ease;
+}
+details[open] > summary::before {
+  transform: rotate(90deg);
+  background: var(--pk-grad-orange);
+  color: #fff;
+}
+details.group .toggles {
+  padding: 2px 13px 6px;
+  border-top: 1px solid var(--pk-surface-line);
+  background: transparent;
+}
+.pane-body {
+  padding: 10px 13px 12px;
+  border-top: 1px solid var(--pk-surface-line);
+}
+/* 左边已经有橙色圆箭头了，右边那枚小三角属于重复，去掉 */
+.ns-pred-fold > summary::after { content: none; }
+/* ===== v1.115：预测窗三个折叠标题统一靠最左 =====
+ * 玩家反馈「这几个标题最左」（@image：当前亲代能孵出闪光的概率居中偏右、
+ * 蛋序列预测 / 闪光蛋预测靠左，三个标题左边缘对不齐）。
+ * 原因是 .ns-sec 用了 justify-content:space-between —— 本来是给
+ * 「左边小标题 + 最右边说明」的普通行用的，套进 <summary> 之后
+ * 前面还多了那枚 18px 橙色圆箭头，于是标题被推到中间/右边。
+ * 这里在折叠头里改成「全部从箭头右边开始排」，说明文字用 margin-left:auto 顶到最右。 */
+.ns-pred-fold > summary.ns-sec {
+  justify-content: flex-start;
+}
+.ns-pred-fold > summary > b {
+  flex: 0 0 auto;
+  margin-left: 0;
+  text-align: left;
+}
+.ns-pred-fold > summary > span {
+  margin-left: auto;
+  text-align: right;
+}
+.ns-pred-fold > summary > .brief { margin-left: auto; }
+details.pane > summary .brief { color: var(--muted); }
+details.pane[open] > summary { border-bottom: 0; }
+
+/* 卡里再用的小卡：不画第二层边框，只换底色 */
+.card,
+.feed,
+.logs,
+.compat-detail,
+.ns-stats,
+.ns-odds,
+.ug-meta,
+.uf-recall {
+  border-radius: var(--pk-r-md);
+  border-color: var(--pk-surface-line);
+  background: var(--pk-surface-2);
+  box-shadow: none;
+}
+
+/* 分组小标题：橘色短竖条 + 橘字 */
+.sec-label { color: var(--pk-orange); font-weight: 800; letter-spacing: .5px; }
+.sec-label::before {
+  content: "";
+  flex: none;
+  width: 3px;
+  height: 11px;
+  margin-right: 1px;
+  border-radius: 2px;
+  background: var(--pk-orange);
+  transform: translateY(1px);
+}
+.sec-label em { color: var(--faint); }
+
+/* ---------- 开关：轨道变橘、滑块留白 ---------- */
+.sw { padding: 9px 0; border-bottom-color: var(--pk-surface-line); }
+.sw .track {
+  width: 40px;
+  height: 22px;
+  margin-top: 0;
+  background: var(--pk-track);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.18);
+}
+.sw .track::after {
+  width: 18px;
+  height: 18px;
+  top: 2px;
+  left: 2px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,.28);
+}
+.sw input:checked + .track { background: var(--pk-grad-orange); }
+.sw input:checked + .track::after { transform: translateX(18px); background: #fff; }
+.sw .txt em { font-weight: 700; }
+.sw input:focus-visible + .track { outline-color: var(--pk-orange); }
+.sw.star {
+  border-radius: var(--pk-r-md);
+  background: linear-gradient(90deg, var(--pk-orange-wash), transparent 74%);
+  box-shadow: inset 0 0 0 1px var(--pk-orange-line);
+}
+.sw.star .txt em { color: var(--pk-orange); }
+.sw.risk {
+  border-radius: var(--pk-r-md);
+  background: linear-gradient(90deg, var(--risk-wash), transparent 72%);
+}
+
+/* ---------- 运行状态行 ---------- */
+.run {
+  border-radius: var(--pk-r-md);
+  border-color: var(--pk-surface-line);
+  background: var(--pk-surface-2);
+  padding: 5px 9px;
+}
+.run > .rst {
+  border-radius: 999px;
+  border-color: transparent;
+  background: var(--pk-surface);
+  color: var(--muted);
+  padding: 2px 8px;
+}
+.run[data-state="on"] { background: var(--run-on-wash); }
+.run[data-state="wait"] { background: var(--run-wait-wash); }
+.run[data-state="err"] { background: var(--risk-wash); }
+.run[data-state="on"] > .rst { background: var(--green); color: var(--on-green); }
+
+/* 折叠标题右边那枚状态徽标：做成小胶囊 */
+.brief {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--pk-surface-2);
+  color: var(--muted);
+  font-weight: 700;
+}
+.brief[data-state="on"] { background: rgba(61,220,132,.14); color: var(--green); }
+.brief[data-state="wait"] { background: var(--gold-wash); color: var(--gold); }
+.brief[data-state="err"] { background: var(--risk-wash); color: var(--danger); }
+.brief[data-state="idle"] { background: transparent; }
+/* 空的徽标别再撑出一枚空胶囊（原来靠 min-width 占位，跟新皮肤的底色一撞就成一条灰杠） */
+.brief:empty { display: none; }
+
+/* ---------- 按钮：主按钮橘色胶囊，次按钮白胶囊 ---------- */
+button {
+  border-radius: 999px;
+  border: 1px solid var(--pk-surface-line);
+  background: var(--pk-surface-2);
+  font-weight: 800;
+  letter-spacing: .2px;
+  transition: filter .12s ease, transform .12s ease;
+}
+button:hover { filter: brightness(1.06); }
+button:active { transform: translateY(1px); }
+button.primary,
+button.primary:hover {
+  background: var(--pk-grad-orange);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(235,90,40,.34);
+}
+button.ghost { background: transparent; color: var(--text); }
+button.tiny { border-radius: 999px; font-weight: 700; }
+.ug-btn {
+  border-radius: 999px;
+  padding: 9px 12px;
+  font-weight: 800;
+}
+.ug-btn.ghost { background: transparent; }
+.ug-stop { border-color: var(--danger-line); color: var(--danger); }
+.ug-stop:hover { background: rgba(200,60,50,.14); }
+.sec-label .sec-stop { border-radius: 999px; font-weight: 800; }
+
+/* ---------- 输入 / 下拉：圆角白底 ---------- */
+.ug-row input[type="number"],
+.ug-row select,
+.dex-target-row input[type="text"],
+.uf-drop-filter select,
+#ns-keep-slots,
+input[type="text"],
+input[type="number"],
+select {
+  border-radius: 12px;
+  border-color: var(--pk-surface-line);
+  background: var(--pk-surface);
+  font-weight: 600;
+}
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+textarea:focus-visible { outline: 2px solid var(--pk-orange); outline-offset: 1px; }
+
+/* ---------- 列表行（图鉴 / 传说 / 地下通道 ...）留白稍微松一点 ---------- */
+.ns-list li,
+.leg-list li,
+.ug-slots li,
+.feed-list li { border-color: var(--pk-surface-line); }
+
+/* ---------- 页脚 ---------- */
+footer { color: var(--faint); }
+footer .rights { color: var(--pk-orange); font-weight: 700; }
+
+/* ===== v1.106：行首「下一颗 / 再过 N 颗 · k=N」改回默认文字色 =====
+   v1.103 曾把它染成橘色（当前那颗染蓝），玩家反馈一堆红字太扎眼，
+   现在只保留加粗做强调，颜色跟主题正文一致。 */
+#ns-next-shiny .pred-row .pred-when {
+  font-weight: 800; color: var(--text);
+}
+
+/* ===== v1.103 蛋位 / 亲代列表：闪光蛋换异色立绘 + 金色描边 ===== */
+#ns-eggs li .mon-art,
+#ns-parents li .mon-art { transition: box-shadow .15s ease; }
+#ns-eggs li.sh .mon-art,
+#ns-parents li.sh .mon-art {
+  border-radius: 7px;
+  box-shadow: 0 0 0 2px var(--pk-orange-line), 0 0 7px rgba(255,122,69,.45);
+}
+/* v1.133：名字染色统一由 .nry-slot.sh .nry-slot-nm / .nry-egg.sh .nry-egg-nm 管
+   （老结构里的 li .nm 已经不存在了），这里只留立绘描边这一条。 */
+
+/* ===== v1.116 培育屋托管（「我的循环」） =====
+   两块名单 + 添加区 + 三个开关 + 起停。配色全部走主题变量，
+   深色 / 浅色都由 theme.js 切的那套变量决定，不写死颜色。 */
+.pency-hint {
+  margin: 0 0 4px;
+  color: var(--faint);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+/* v1.133：「托管块」不再是一条分隔线 + 胶囊小标题，而是和监测读数一样的一张
+   .nry-card 卡（标题走 .nry-card-h）。原来的 .ns-block / .ns-block-h 已无元素使用，删掉。 */
+
+.pency-list { max-height: 200px; }
+.pency-list li.pency-row { gap: 5px; }
+.pency-list li.pency-row .nm { font-size: 11px; }
+.pency-list li.pency-row .nm b { font-weight: 700; }
+.pency-rank {
+  display: inline-block;
+  margin-left: 3px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--gold-wash-soft);
+  color: var(--gold-deep, var(--gold));
+  font-size: 9.5px;
+  font-style: normal;
+  font-weight: 800;
+  vertical-align: 1px;
+}
+.pency-chip {
+  flex: none;
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--faint);
+  font-size: 9.5px;
+}
+.pency-chip.on { border-color: var(--green); color: var(--green); }
+.pency-chip.bad { border-color: var(--pk-orange-line); color: var(--pk-orange-deep); }
+.pency-acts { flex: none; display: flex; gap: 1px; }
+.pency-acts button {
+  width: 19px; height: 19px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--card2);
+  color: var(--muted);
+  font: inherit;
+  font-size: 10px;
+  line-height: 1;
+  cursor: pointer;
+}
+.pency-acts button:hover { border-color: var(--pk-orange); color: var(--pk-orange-deep); }
+.pency-acts button:disabled { opacity: .35; cursor: default; }
+
+/* ===== v1.131 蛋亲代：▲▼ 优先级 + 号位 + 闪光家族 X / Y + 下一颗闪光 =====
+   一行两排：上面「名字 + 等阶 + 号位」，下面一行小字讲清「家族点了几格 / 下一颗闪光
+   什么时候轮到它」。两排都靠 .nm 的单行省略兜底，长名字不会把按钮挤出去。 */
+.pency-list li.pency-par-row { align-items: flex-start; }
+.pency-list li.pency-par-row .mon-art { margin-top: 1px; }
+.pency-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.pency-body > .nm {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pency-sub {
+  font-size: 9.5px;
+  line-height: 1.45;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.pency-sub .pency-gold { color: var(--pk-orange-deep); font-weight: 800; }
+[data-scheme="dark"] .pency-sub .pency-gold { color: var(--pk-orange-hi); }
+.pency-gap { font-style: normal; opacity: .55; margin: 0 3px; }
+.pency-chip.fam { border-color: var(--gold-border); color: var(--gold); }
+/* 深色下 --faint 那档小字贴得太近底色，单独提一档 */
+[data-scheme="dark"] .pency-sub { color: var(--muted); }
+
+.pency-add { padding: 2px 0 4px; }
+.pency-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  margin: 4px 0 6px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--sunken);
+}
+.pency-seg button {
+  padding: 5px 4px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pency-seg button.on {
+  border-color: var(--pk-orange-line);
+  background: var(--pk-orange-wash);
+  color: var(--text);
+}
+.pency-find { display: flex; gap: 5px; margin: 5px 0; }
+.pency-find input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card2);
+  color: var(--text);
+  font: inherit;
+  font-size: 11px;
+}
+.pency-find input:focus { outline: none; border-color: var(--pk-orange); }
+.pency-pick {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 4px;
+  max-height: 178px;
+  overflow: auto;
+  padding-right: 2px;
+}
+.pency-pick button {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 5px 3px 4px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--card2);
+  color: var(--text);
+  font: inherit;
+  font-size: 10px;
+  line-height: 1.25;
+  cursor: pointer;
+  text-align: center;
+}
+.pency-pick button:hover { border-color: var(--pk-orange); background: var(--pk-orange-wash); }
+.pency-pick button.in { border-color: var(--green); }
+.pency-pick button img.mon-art { width: 30px; height: 30px; margin: 0; }
+.pency-pick button .nm {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.pency-pick button .lv { color: var(--faint); font-variant-numeric: tabular-nums; }
+.pency-pick .empty { grid-column: 1 / -1; color: var(--faint); font-size: 10.5px; padding: 4px 2px; }
+
+/* ===== v1.133：培育屋（监测 + 托管）整块重排 =====
+ * 玩家原话：「为培育屋监测功能融合托管功能重新设计一套人性化的 ui」。
+ * 一张卡只留四层：总览条 → 屋里现在这样（号位卡 + 蛋位格）→ 名单 → 三个折叠。
+ * 以前是 15 个等重的「节」从头堆到尾，主线被埋掉，「谁在屋里」还要看两处。
+ * 配色全部走 --pk-* 暖橘变量：浅色 = 奶油底 + 白卡，深色 = 暖墨底，两套自动跟随。 */
+
+/* ---- ① 总览条 ---- */
+.nry-hero { margin:0 0 9px; padding:11px 11px 10px;
+  border:1px solid var(--pk-surface-line); border-radius:var(--pk-r-lg);
+  background:var(--pk-surface); box-shadow:var(--pk-surface-shadow); overflow-wrap:anywhere; }
+.nry-hero-h { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.nry-dot { flex:none; width:7px; height:7px; border-radius:50%; background:var(--faint);
+  transition:background .2s, box-shadow .2s; }
+.nry-hero-h .rst { flex:none; font-size:11.5px; font-weight:800; color:var(--text-soft); }
+.nry-hero-h .rt { flex:1 0 100%; margin-top:5px; font-size:11px; line-height:1.5; color:var(--muted); }
+.nry-hero-h .rt[hidden] { display:none; }
+
+.nry-hero[data-tone="on"] { border-color:var(--pk-surface-line); }
+.nry-hero[data-tone="on"] .nry-dot { background:var(--green); box-shadow:0 0 0 3px rgba(61,220,132,.16); }
+.nry-hero[data-tone="on"] .nry-hero-h .rst { color:var(--green); }
+.nry-hero[data-tone="wait"] { border-color:var(--pk-orange-line); }
+.nry-hero[data-tone="wait"] .nry-dot { background:var(--pk-orange); box-shadow:0 0 0 3px var(--pk-orange-wash); }
+.nry-hero[data-tone="wait"] .nry-hero-h .rst { color:var(--pk-orange-deep); }
+.nry-hero[data-tone="err"] { border-color:var(--danger-line); }
+.nry-hero[data-tone="err"] .nry-dot { background:var(--danger); box-shadow:0 0 0 3px rgba(255,107,107,.16); }
+.nry-hero[data-tone="err"] .nry-hero-h .rst { color:var(--danger); }
+
+/* 四格关键数：两列两行 —— 380px 的弹窗里四列每列只剩 80px，字全被截断 */
+.nry-kpis { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; margin-top:10px; }
+.nry-kpi { min-width:0; padding:5px 8px; border-radius:10px;
+  background:var(--pk-surface-2); border:1px solid var(--pk-surface-line); }
+.nry-kpi small { display:block; font-size:9.5px; color:var(--faint); letter-spacing:.3px; }
+.nry-kpi b { display:block; margin-top:1px; font-size:12.5px; font-weight:800; color:var(--text);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
+.nry-kpi b.gold { color:var(--gold); }
+
+/* 状态小标：以前一长串「·」串成一句，现在一格一件事，能数清 */
+.nry-pills { display:flex; flex-wrap:wrap; gap:4px; margin-top:9px; }
+.nry-pills[hidden] { display:none; }
+.nry-pill { display:inline-flex; align-items:center; padding:2px 7px; border-radius:8px;
+  font-style:normal; font-size:10px; line-height:1.5; white-space:nowrap;
+  color:var(--muted); background:var(--pk-surface-2); border:1px solid var(--pk-surface-line); }
+.nry-pill[data-tone="good"] { color:var(--green); background:rgba(61,220,132,.12);
+  border-color:rgba(61,220,132,.4); }
+.nry-pill[data-tone="wait"] { color:var(--pk-orange-deep); background:var(--pk-orange-wash);
+  border-color:var(--pk-orange-line); }
+.nry-pill[data-tone="warn"] { color:var(--warn-text); background:var(--warn-wash);
+  border-color:var(--warn-line); }
+
+/* ---- ② 屋里现在这样 ---- */
+.nry-card { margin:0 0 9px; padding:11px 11px 10px;
+  border:1px solid var(--pk-surface-line); border-radius:var(--pk-r-lg);
+  background:var(--pk-surface); box-shadow:var(--pk-surface-shadow); overflow-wrap:anywhere; }
+.nry-card-h { display:flex; align-items:baseline; gap:6px; }
+.nry-card-h b { flex:none; font-size:12px; font-weight:800; color:var(--text); }
+.nry-card-h em { min-width:0; margin-left:auto; font-style:normal; font-size:9.5px; color:var(--faint);
+  text-align:right; font-variant-numeric:tabular-nums; }
+.nry-sub-h { display:flex; align-items:baseline; gap:5px; margin:11px 0 5px; }
+.nry-sub-h b { flex:none; font-size:11px; font-weight:800; color:var(--text-soft); }
+.nry-sub-h span { min-width:0; font-size:9.5px; color:var(--faint);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+/* 号位卡：一个号位一行。号位号就是培育屋里的真实行号（0 = 百变怪那一行） */
+.nry-slots { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px; }
+.nry-slot { display:flex; align-items:center; gap:7px; padding:6px 8px; border-radius:10px;
+  background:var(--pk-surface-2); border:1px solid var(--pk-surface-line); }
+.nry-slot-n { flex:none; width:16px; height:16px; border-radius:5px; text-align:center;
+  font-size:9.5px; font-weight:800; line-height:15px; font-variant-numeric:tabular-nums;
+  color:var(--muted); background:var(--pk-surface); border:1px solid var(--pk-surface-line); }
+.nry-slot-art { flex:none; display:flex; align-items:center; }
+.nry-slot-art .mon-art { width:26px; height:26px; margin:0; }
+.nry-slot-b { min-width:0; flex:1 1 auto; display:flex; flex-direction:column; gap:2px; }
+.nry-slot-nm { display:flex; align-items:center; gap:4px; flex-wrap:wrap;
+  font-size:11.5px; font-weight:700; color:var(--text); }
+.nry-slot-sub { font-size:9.5px; line-height:1.45; color:var(--muted); }
+.nry-slot-lv { flex:none; font-size:10px; color:var(--muted); font-variant-numeric:tabular-nums; }
+.nry-slot-xp { display:block; height:3px; border-radius:3px; background:var(--pk-track); overflow:hidden; }
+.nry-slot-xp i { display:block; height:100%; border-radius:3px; background:var(--pk-grad-orange); }
+.nry-slot.sh { border-color:var(--gold-border); background:var(--gold-wash-soft); }
+.nry-slot.sh .nry-slot-nm { color:var(--gold); }
+.nry-slot.ditto { background:var(--pk-surface); }
+.nry-slot.empty { background:transparent; border-style:dashed; }
+.nry-slot.empty .nry-slot-n { color:var(--faint); border-style:dashed; }
+.nry-slot.empty .nry-slot-nm { font-weight:600; color:var(--faint); }
+.nry-slot.empty .nry-slot-sub { color:var(--faint); }
+
+/* 一枚小标：百变怪 / 可繁殖 / 闪光 / 生不了蛋 */
+.nry-tag { flex:none; padding:0 4px; border-radius:5px; font-style:normal; font-size:9px;
+  font-weight:700; line-height:1.6; white-space:nowrap;
+  color:var(--muted); background:var(--pk-surface); border:1px solid var(--pk-surface-line); }
+.nry-tag.sh { color:var(--gold); background:var(--gold-wash); border-color:var(--gold-border); }
+.nry-tag.lay { color:var(--green); border-color:rgba(61,220,132,.4); }
+.nry-tag.ditto { color:var(--blue); border-color:rgba(74,143,214,.42); }
+.nry-tag.bad { color:var(--pk-orange-deep); border-color:var(--pk-orange-line); }
+
+/* 蛋位格：一颗蛋一格，可孵绿框 / 闪光金框 / 空位虚线 */
+.nry-eggs { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px; }
+.nry-egg { display:flex; align-items:center; gap:7px; padding:5px 8px; border-radius:10px;
+  background:var(--pk-surface-2); border:1px solid var(--pk-surface-line); }
+.nry-egg.empty { justify-content:flex-start; gap:7px; background:transparent; border-style:dashed;
+  font-size:10.5px; line-height:1.5; color:var(--faint); }
+.nry-egg-i { flex:none; width:15px; height:15px; border-radius:50%; text-align:center;
+  font-size:9px; font-weight:800; line-height:14px; font-variant-numeric:tabular-nums;
+  color:var(--muted); background:var(--pk-surface); border:1px solid var(--pk-surface-line); }
+.nry-egg-art { flex:none; display:flex; align-items:center; }
+.nry-egg-art .mon-art { width:22px; height:22px; margin:0; }
+.nry-egg-b { min-width:0; flex:1 1 auto; display:flex; flex-direction:column; gap:3px; }
+.nry-egg-nm { font-size:11px; font-weight:700; color:var(--text); }
+.nry-egg-bar { display:block; height:3px; border-radius:3px; background:var(--pk-track); overflow:hidden; }
+.nry-egg-bar i { display:block; height:100%; border-radius:3px; background:var(--pk-grad-orange); }
+.nry-egg-t { flex:none; font-size:10px; color:var(--muted); font-variant-numeric:tabular-nums; }
+.nry-egg.sh { border-color:var(--gold-border); background:var(--gold-wash-soft); }
+.nry-egg.sh .nry-egg-nm { color:var(--gold); }
+.nry-egg[data-st="ready"] { border-color:rgba(61,220,132,.45); }
+.nry-egg[data-st="ready"] .nry-egg-t { color:var(--green); font-weight:800; }
+.nry-egg[data-st="ready"] .nry-egg-bar i { background:linear-gradient(180deg,#5fd39a,#31a06c); }
+
+/* ---- ③ 名单：分段页签同管「看哪一类 + 往哪一类加」 ---- */
+.nry-lists > .run { margin:9px 0 0; }
+/* 分段页签上的计数徽标：「蛋亲代 2/3」里的 /3 是静态后缀（见 popup.js 里 nsSet 那行） */
+.nry-seg { margin:9px 0 0; }
+.nry-seg button { display:flex; align-items:center; justify-content:center; gap:5px; }
+.nry-seg button i { font-style:normal; font-size:9.5px; font-weight:800; padding:0 5px;
+  border-radius:7px; line-height:1.6; color:var(--muted);
+  background:var(--pk-surface); border:1px solid var(--pk-surface-line); }
+.nry-seg button.on i { color:var(--pk-orange-deep); background:var(--pk-orange-wash);
+  border-color:var(--pk-orange-line); }
+.nry-grp { margin-top:8px; }
+.nry-lists[data-kind="train"] .nry-grp[data-kind="parents"],
+.nry-lists[data-kind="parents"] .nry-grp[data-kind="train"] { display:none; }
+/* v1.135：两条名单上的说明文字（排队规则 / 蛋亲代何时进培育屋）按玩家要求删掉，
+   它们的那条样式也跟着一起删。 */
+.nry-note { margin-top:6px; }
+/* v1.135：说明行为空时别留一条空灰条（读取中 / 无事可说的那几拍），
+   卡上凭空多出一个方框看着像内容没加载出来。 */
+.ug-note:empty { display:none; }
+
+/* ---- ④ 折叠：预测 / 自动化开关 / 实测与事件 ---- */
+.nry-fold { margin:0 0 8px; border:1px solid var(--pk-surface-line);
+  border-radius:var(--pk-r-md); background:var(--pk-surface); }
+.nry-fold > summary { display:flex; align-items:baseline; gap:6px; padding:9px 11px;
+  cursor:pointer; list-style:none; }
+.nry-fold > summary::-webkit-details-marker { display:none; }
+.nry-fold > summary b { flex:none; font-size:11.5px; font-weight:800; color:var(--text); }
+.nry-fold > summary span { min-width:0; flex:1 1 auto; font-size:9.5px; color:var(--faint);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+/* 展开/收起标记直接用面板全局那套「橙色圆形 ›」（details > summary::before 会自己转 90°），
+ * 这里不要再加一个 ▾，否则左边一个圈、右边一个三角，两个标记互相打架。 */
+.nry-fold[open] > summary { border-bottom:1px solid var(--pk-surface-line); }
+.nry-fold-body { padding:2px 11px 10px; }
+.nry-fold-body > .nry-sub-h:first-child { margin-top:7px; }
+/* 「添加宝可梦」是名单卡里的小折叠，底色比卡片浅一档，跟卡内区块分开 */
+.nry-add { margin:9px 0 0; background:var(--pk-surface-2); }
+.nry-add > summary { padding:8px 10px; }
+
+/* 深色：卡片是暖墨底，格子里再提一档亮度 + 描边，层次才拉得开 */
+[data-scheme="dark"] .nry-hero,
+[data-scheme="dark"] .nry-card { background:#232126; }
+[data-scheme="dark"] .nry-kpi,
+[data-scheme="dark"] .nry-pill,
+[data-scheme="dark"] .nry-slot,
+[data-scheme="dark"] .nry-egg { background:#2b2831; border-color:rgba(255,255,255,.10); }
+[data-scheme="dark"] .nry-slot.empty,
+[data-scheme="dark"] .nry-egg.empty { background:transparent; }
+[data-scheme="dark"] .nry-slot.sh,
+[data-scheme="dark"] .nry-egg.sh { background:rgba(255,203,5,.10); border-color:var(--gold-border); }
+[data-scheme="dark"] .nry-slot-n,
+[data-scheme="dark"] .nry-egg-i,
+[data-scheme="dark"] .nry-tag,
+[data-scheme="dark"] .nry-seg button i { background:#221f24; border-color:rgba(255,255,255,.12); }
+[data-scheme="dark"] .nry-slot.ditto { background:#2e2a30; }
+[data-scheme="dark"] .nry-slot-sub { color:#a89f9a; }
+[data-scheme="dark"] .nry-fold { background:#232126; border-color:rgba(255,255,255,.09); }
+[data-scheme="dark"] .nry-add { background:#2b2831; }
+
+/* ==========================================================================
+   v1.136 —— 功能卡统一骨架（除「培育屋监测」外的所有卡片）
+   --------------------------------------------------------------------------
+   玩家原话：「为除培育屋之外的所有其他功能设计一套人性化的 ui，背景色依旧符合主题。
+   包括各自功能的悬浮窗。（要求不影响原先功能的使用，不要乱加小字描述说明）」
+
+   培育屋那张卡在 v1.133 已经重排成「总览条 → 屋里现在这样 → 托管 → 三个折叠」，
+   这一版把这套骨架推广到其余每一张功能卡：
+     ① 状态条打头（.run / .leg-cur / #gf-status …）——先看「现在在干什么」
+     ② 主操作紧跟状态条（实心橘色主键永远在第一屏）
+     ③ 关键读数排成一行卡片（.ug-sum / .dx-env / .dx-totals / .fm-tally）
+     ④ 列表一律「一行一卡」（圆角 + 描边 + 左侧色条），空态用虚线框
+     ⑤ 开关 / 长说明 / 日志留在下方，视觉降一档，不再跟主操作抢注意力
+
+   做法跟 v1.102 换肤一样：只追加一层覆盖，不动任何原有选择器的功能含义，
+   也不改 DOM 顺序（顺序靠 .pane-body 的 flex order 排）——
+   所以 popup.js 里按 id 取值、按 index 找兄弟的代码一行都不用动。
+   颜色一律走 --pk-* 暖橘表，浅色奶油 / 深色暖墨两套自动跟随。
+   ========================================================================== */
+
+/* ---------- ① 卡内竖向节奏 ---------- */
+details.pane > .pane-body {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 10px 12px 13px;
+}
+details.pane > .pane-body > * { margin: 0; min-width: 0; }
+/* 排序只动三样东西：设置折叠沉底、说明折叠沉底、散落的说明文字沉底。
+ * 其余元素一律保持 HTML 原顺序 —— 玩家熟悉的位置不会被搬走。 */
+details.pane > .pane-body > .fx-fold { order: 30; }
+details.pane > .pane-body > .fx-note { order: 90; }
+details.pane > .pane-body > .pane-hint { order: 91; }
+
+/* ---------- ② 状态条 = 卡内的「总览条」 ---------- */
+.run {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: var(--pk-r-md);
+  border: 1px solid var(--pk-surface-line);
+  background: var(--pk-surface-2);
+}
+.run > .rst {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  border: 1px solid var(--pk-surface-line);
+  background: var(--pk-surface);
+  color: var(--muted);
+}
+/* 状态点：一色说明一切（未启动灰 / 运行中绿 / 等待橘 / 出错红） */
+.run > .rst::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .9;
+}
+.run > .rt {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+.run[data-state="on"] { border-color: var(--run-on-line); background: var(--pk-surface); }
+.run[data-state="on"] > .rst { color: var(--green); border-color: var(--run-on-line); background: var(--run-on-wash); }
+.run[data-state="wait"] { border-color: var(--run-wait-line); background: var(--pk-surface); }
+.run[data-state="wait"] > .rst { color: var(--pk-orange-deep); border-color: var(--pk-orange-line); background: var(--pk-orange-wash); }
+.run[data-state="err"] { border-color: var(--danger-line); background: var(--pk-surface); }
+.run[data-state="err"] > .rst { color: var(--danger); border-color: var(--danger-line); background: var(--risk-wash); }
+.run[data-state="off"] > .rst { color: var(--faint); }
+.run[data-state="off"] > .rst::before { opacity: .45; }
+
+/* ---------- ③ 主操作：一颗实心主键 + 若干描边副键 ---------- */
+.ug-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin: 0;
+}
+.ug-btns > .ug-btn { width: 100%; margin: 0; }
+/* 单颗按钮占整行；奇数颗时最后一颗占整行（通常是「停止」这类收尾动作） */
+.ug-btns > .ug-btn:only-child { grid-column: 1 / -1; }
+.ug-btns > .ug-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* 主键：橘色渐变 + 白字（按 id 指定，不改 HTML 的 class，老校验照旧过） */
+#ug-now, #dex-now, #it-now, #farm-now, #orb-now, #leg-now,
+#mb-apply, #kd-on, #raid-now, #cfg-export {
+  background: var(--pk-grad-orange);
+  border-color: transparent;
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 6px 14px rgba(240,95,44,.26);
+}
+#ug-now:hover, #dex-now:hover, #it-now:hover, #farm-now:hover,
+#orb-now:hover, #leg-now:hover, #mb-apply:hover, #kd-on:hover,
+#raid-now:hover, #cfg-export:hover { filter: brightness(1.05); }
+#ug-now:disabled, #dex-now:disabled, #it-now:disabled,
+#farm-now:disabled, #orb-now:disabled, #leg-now:disabled, #mb-apply:disabled,
+#kd-on:disabled, #raid-now:disabled {
+  filter: grayscale(.55) opacity(.6);
+  box-shadow: none;
+}
+/* 单独一颗按钮的卡（晶洞 / 探险预览）：描边用橘色，别一侧孤零零一片灰 */
+.ug-btns > .ug-btn:only-child {
+  border-color: var(--pk-orange-line);
+  color: var(--pk-orange-deep);
+  font-weight: 800;
+  background: var(--pk-surface);
+}
+/* 停止键：红描边，只在真能停的时候才亮 */
+.ug-stop {
+  border-color: var(--danger-line);
+  color: var(--danger);
+  background: transparent;
+  font-weight: 700;
+}
+.ug-stop:not(:disabled):hover { background: var(--risk-wash); }
+.ug-stop:disabled { border-color: var(--pk-surface-line); color: var(--faint); }
+
+/* ---------- ④ 关键读数 / 说明：浅色小卡 ---------- */
+.ug-sum,
+.dx-totals,
+.fm-tally,
+.kd-note,
+.ug-note,
+.np-note,
+.dex-resolve {
+  padding: 7px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--pk-surface-line);
+  background: var(--pk-surface-2);
+  color: var(--text-soft);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.ug-note:empty, .kd-note:empty, .np-note:empty, .fm-tally:empty { display: none; }
+/* 环境三连（天气 / 时段 / 解锁） */
+.dx-env {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.dx-env > span {
+  display: block;
+  padding: 7px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--pk-surface-line);
+  background: var(--pk-surface-2);
+  font-size: 10px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.dx-env > span b { display: block; margin-top: 2px; font-size: 12px; font-weight: 800; color: var(--text); }
+
+/* ---------- ⑤ 小节标题：左边一枚橘条 ---------- */
+.dx-sec,
+.fm-sec,
+.nry-sub-h {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 2px 0 0;
+  padding: 0 1px;
+  border: 0;
+  background: none;
+}
+.dx-sec > b,
+.fm-sec > b,
+.nry-sub-h > b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+.dx-sec > b::before,
+.fm-sec > b::before,
+.nry-sub-h > b::before {
+  content: "";
+  width: 3px;
+  height: 11px;
+  border-radius: 2px;
+  background: var(--pk-grad-orange);
+}
+.dx-sec > span,
+.fm-sec > span,
+.nry-sub-h > span {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+/* ---------- ⑥ 列表：一行一卡 ---------- */
+.ug-slots,
+.dex-plan,
+.farm-stat,
+.leg-list,
+.uf-runs,
+.fm-logs,
+.feed-list,
+.uf-recall-list,
+.ns-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ug-slots > li,
+.dex-plan > li,
+.farm-stat > li,
+.leg-list > li,
+.uf-runs > li,
+.fm-logs > li,
+.feed-list > li,
+.uf-recall-list > li,
+.ns-list > li {
+  margin: 0;
+  padding: 7px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--pk-surface-line);
+  border-left: 3px solid var(--pk-surface-line);
+  background: var(--pk-surface-2);
+  font-size: 11px;
+  line-height: 1.45;
+  transition: border-color .15s ease, background .15s ease;
+}
+.ug-slots > li:hover,
+.dex-plan > li:hover,
+.leg-list > li:hover,
+.feed-list > li:hover,
+.farm-stat > li:hover { border-color: var(--pk-orange-line); }
+/* 空态：虚线小卡，不装成一条数据 */
+.ug-slots > li.empty,
+.dex-plan > li.empty,
+.farm-stat > li.empty,
+.leg-list > li.empty,
+.uf-runs > li.empty,
+.fm-logs > li.empty,
+.feed-list > li.empty,
+.uf-recall-list > li.empty,
+.ns-list > li.empty {
+  border: 1px dashed var(--pk-surface-line);
+  border-left: 1px dashed var(--pk-surface-line);
+  background: transparent;
+  color: var(--faint);
+  font-size: 10.5px;
+  text-align: center;
+  padding: 10px 8px;
+}
+/* 地区缺口：两列网格，一行两块 */
+.dx-gaps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dx-gaps > li {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--pk-surface-line);
+  background: var(--pk-surface-2);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.dx-gaps > li.empty {
+  grid-column: 1 / -1;
+  border: 1px dashed var(--pk-surface-line);
+  background: transparent;
+  color: var(--faint);
+  font-size: 10.5px;
+  text-align: center;
+  padding: 10px 8px;
+}
+
+/* 槽位 / 名单里的左侧状态色条：跑着绿、完成金、空闲橘、锁定更淡 */
+.ug-slots > li.run { border-left-color: var(--green); }
+.ug-slots > li.done { border-left-color: var(--gold); }
+.ug-slots > li.free { border-left-color: var(--pk-orange); }
+.ug-slots > li.locked { border-left-color: var(--pk-surface-line); }
+.ug-slots > li.locked b, .ug-slots > li.locked em { color: var(--faint); }
+.ug-slots > li b { width: auto; min-width: 44px; font-weight: 800; color: var(--text); }
+.ug-slots > li em { color: var(--text-soft); }
+
+/* ---------- ⑦ 选择类卡片（模式 / 传说 / 道具） ---------- */
+.farm-pick,
+.farm-mode > .farm-pick {
+  border-radius: var(--pk-r-md);
+  border: 1px solid var(--pk-surface-line);
+  background: var(--pk-surface-2);
+  padding: 9px 11px;
+  transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.farm-pick:hover { border-color: var(--pk-orange-line); }
+.farm-pick:has(input:checked) {
+  border-color: var(--pk-orange);
+  background: var(--pk-orange-wash);
+  box-shadow: 0 0 0 1px var(--pk-orange-line) inset;
+}
+.farm-pick b { font-size: 12px; font-weight: 800; }
+.farm-pick em { font-size: 10.5px; color: var(--muted); font-style: normal; }
+
+/* ---------- ⑧ 开关 / 复选：轻量化，不再整块发白 ---------- */
+.sw {
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--pk-surface-line);
+  background: var(--pk-surface-2);
+}
+.sw .txt em { font-size: 12px; font-weight: 700; }
+.sw .txt small { font-size: 10.5px; line-height: 1.4; color: var(--muted); }
+.sw.risk { border-color: var(--danger-line); }
+.dex-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.dex-checks > label {
+  padding: 7px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--pk-surface-line);
+  background: var(--pk-surface-2);
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+.dex-checks > label:hover { border-color: var(--pk-orange-line); }
+.dex-checks input { accent-color: var(--pk-orange); }
+
+/* ---------- ⑨ 输入 / 下拉：统一圆角与高度 ---------- */
+details.pane select,
+details.pane input[type="text"],
+details.pane input[type="search"],
+details.pane input[type="number"] {
+  min-height: 30px;
+  padding: 0 9px;
+  border-radius: 10px;
+  border: 1px solid var(--pk-surface-line);
+  background: var(--pk-surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 11.5px;
+}
+details.pane select:focus-visible,
+details.pane input[type="text"]:focus-visible,
+details.pane input[type="search"]:focus-visible {
+  outline: 2px solid var(--pk-orange);
+  outline-offset: 1px;
+}
+details.pane .ug-row { gap: 8px; font-size: 11.5px; flex-wrap: wrap; }
+details.pane .ug-row > label { font-weight: 700; color: var(--text-soft); white-space: nowrap; }
+details.pane .ug-row > em { flex: 1 1 100%; font-style: normal; font-size: 10px; color: var(--faint); }
+
+/* ---------- ⑩ 卡内折叠（设置）：跟培育屋那几个折叠对齐（v1.163 起预览已并入主栏） ---------- */
+details.pane .ns-pred-fold > summary {
+  padding: 9px 11px;
+  border-radius: var(--pk-r-md);
+  border: 1px solid var(--pk-surface-line);
+  background: var(--pk-surface-2);
+}
+details.pane .ns-pred-fold[open] > summary { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.uf-exp { box-shadow: none; }
+
+/* ==========================================================================
+   ⑪ 每张卡自己的出场顺序（只改视觉顺序，DOM 与 JS 一行不动）
+   1 状态条 → 2 主操作 → 3 参数选择 → 4 关键读数 → 10 内容（默认）
+   → 20 收尾按钮 → 21 卡内备注 → 30 设置折叠 → 40 次级折叠
+   → 90 说明折叠 → 91 散落说明
+   ========================================================================== */
+details.pane > .pane-body > * { order: 10; }
+
+/* —— 状态条（先看「现在在干什么」） —— */
+#pane-ug #ug-phase,
+#pane-geodes #gf-status,
+#pane-dex #dex-phase,
+#pane-leg #leg-cur,
+#pane-item #it-phase,
+#pane-farm #farm-phase,
+#pane-orb #orb-phase,
+#pane-raid #raid-phase,
+#pane-moveban #mb-note,
+#pane-raid-daily #rd-daily-meta { order: 1; }
+
+/* —— 主操作 —— */
+#pane-ug .ug-btns,
+#pane-dex .ug-btns,
+#pane-leg .ug-btns,
+#pane-item .ug-btns,
+#pane-farm .ug-btns,
+#pane-orb .ug-btns,
+#pane-raid .ug-btns,
+#pane-moveban .ug-btns,
+#pane-keepdup .ug-btns,
+#pane-cfg .ug-btns { order: 2; }
+
+/* —— 参数选择（定点 / 起点层数 / 模式），紧跟在主操作下面 —— */
+#pane-ug .ug-row,
+#pane-dex #dex-mode,
+#pane-item .fm-sec,
+#pane-orb #point-row,
+#pane-geodes .uf-controls,
+#pane-geodes .ns-sec { order: 3; }
+
+/* —— 关键读数（天气 / 收益 / 当前追踪 …） —— */
+#pane-dex #dx-env,
+#pane-farm #farm-sum,
+#pane-farm .farm-mode,
+#pane-orb #orb-sum,
+#pane-orb #orb-tally,
+#pane-item #it-order,
+#pane-raid #raid-sum,
+#pane-geodes #gf-meta { order: 4; }
+
+/* —— 收尾按钮（清零 / 读取统计 / 刷新预测）落回内容之后 —— */
+#pane-item .ug-btns ~ .ug-btns,
+#pane-orb .ug-btns ~ .ug-btns,
+#pane-geodes .ug-btns { order: 20; }
+
+/* —— 卡内备注行（信息还在，只是不抢主操作的位置） —— */
+#pane-item #it-note,
+#pane-orb #orb-note,
+#pane-raid #raid-note,
+#pane-moveban #mb-note,
+#pane-keepdup .kd-note,
+#pane-cfg #cfg-note { order: 21; }
+
+/* —— 顺序（地下通道栏）——
+   v1.164：起点层数搬进「设置」，主操作（一键派遣 / 停止 / 重新读取）按玩家要求
+   下移到「设置」上方；所以现在的顺序是——
+   启动条(1) → 槽位筛选 + 召回开关(10) → 召回说明与目标(11/12) → 槽位卡列表(20)
+   → 主操作(25) → 设置折叠(30，起点层数在它里面) → 说明折叠(90) */
+#pane-ug .ug-btns { order: 25; }
+#pane-ug .ug-bars { order: 10; }
+#pane-ug #uf-recall-note { order: 11; }
+#pane-ug #uf-recall-list { order: 12; }
+#pane-ug #uf-runs { order: 20; }
+/* 设置里的起点层数：跟下面几个开关之间留一点间距 */
+#ug-setup .ug-row { margin: 0 0 8px; }
+/* 那行小字是「说明」不是「读数」，左对齐铺满一行更好读 */
+#ug-setup .ug-row > em { margin-left: 0; text-align: left; }
+
+/* ---------- ⑫ 一次性操作卡：主键占整行，其余两颗并排 ---------- */
+#pane-cfg .ug-btns { grid-template-columns: 1fr 1fr; }
+#pane-cfg .ug-btns > .ug-btn:first-child { grid-column: 1 / -1; }
+
+/* ---------- ⑬ 排名卡：表头底色与悬停 ---------- */
+#pane-stab .stab { border-radius: var(--pk-r-md); overflow: hidden; }
+#pane-stab .stab thead th {
+  background: var(--pk-surface-2);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 6px 8px;
+}
+#pane-stab .stab tbody tr { transition: background .12s ease; }
+#pane-stab .stab tbody tr:hover { background: var(--pk-orange-wash); }
+
+/* ---------- ⑮ 卡内「设置」折叠：跟培育屋那三个折叠同一套骨头 ---------- */
+.fx-fold {
+  margin: 0;
+  border: 1px solid var(--pk-surface-line);
+  border-radius: var(--pk-r-md);
+  background: var(--pk-surface-2);
+  order: 30;
+}
+.fx-fold > summary {
+  padding: 9px 11px;
+  border-radius: var(--pk-r-md);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.fx-fold[open] > summary {
+  border-bottom: 1px solid var(--pk-surface-line);
+  border-radius: var(--pk-r-md) var(--pk-r-md) 0 0;
+}
+.fx-fold-body { padding: 8px 9px 9px; }
+.fx-fold-body > * { margin: 0; }
+.fx-fold-body > * + * { margin-top: 5px; }
+
+/* ---------- ⑯ 图鉴：分类芯片收拾成一行可换行的胶囊 ---------- */
+.dx-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.dx-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--pk-surface-line);
+  background: var(--pk-surface-2);
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 10.5px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color .14s ease, background .14s ease, color .14s ease;
+}
+.dx-cat:hover { border-color: var(--pk-orange-line); }
+.dx-cat.on {
+  border-color: var(--pk-orange);
+  background: var(--pk-orange-wash);
+  color: var(--pk-orange-deep);
+  font-weight: 800;
+}
+.dx-cat img { width: 14px; height: 14px; flex: none; object-fit: contain; }
+.dx-cat b { font-weight: 800; }
+.dx-cat-tip { margin: 0; font-size: 10px; color: var(--faint); }
+
+/* ---------- ⑰ 图鉴：缺口卡里的进度条要贴底 ---------- */
+.dx-gaps > li .gp-hd { display: flex; align-items: baseline; gap: 6px; }
+.dx-gaps > li .gp-hd > span { flex: 1 1 auto; font-size: 11px; font-weight: 700; color: var(--text); }
+.dx-gaps > li .gp-hd > b { font-size: 11px; font-weight: 800; color: var(--pk-orange-deep); white-space: nowrap; }
+.dx-gaps > li .gp-bar { height: 5px; margin-top: 6px; border-radius: 999px; background: var(--pk-track); overflow: hidden; }
+.dx-gaps > li .gp-bar > i { display: block; height: 100%; border-radius: 999px; background: var(--pk-grad-orange); }
+.dx-gaps > li.full .gp-hd > b { color: var(--green); }
+
+/* ---------- ⑱ 图鉴：清单卡（名字 / 地点 / 条件三段） ---------- */
+.dex-plan > li.dx-card { padding: 9px 10px; }
+.dex-plan > li.dx-card .dx-head { display: flex; align-items: center; gap: 6px; }
+.dex-plan > li.dx-card .dx-name { flex: 1 1 auto; min-width: 0; font-size: 11.5px; font-weight: 800; }
+.dex-plan > li.dx-card .dx-name small { font-weight: 600; color: var(--faint); font-size: 10px; }
+.dex-plan > li.dx-card .dx-where { margin-top: 4px; font-size: 10.5px; color: var(--muted); }
+.dex-plan > li.dx-card .dx-where b { color: var(--text); }
+.dex-plan > li.dx-card .dx-why { margin: 3px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px; }
+.dex-plan > li.dx-card .dx-why > li {
+  margin: 0;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--pk-surface);
+  font-size: 10px;
+  color: var(--muted);
+}
+.dex-plan > li.dx-card .dx-why > li.hi { color: var(--pk-orange-deep); background: var(--pk-orange-wash); border-color: var(--pk-orange-line); }
+.dex-plan > li.dx-card .dx-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--dxc, var(--pk-surface-line));
+  background: var(--pk-surface);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--dxc, var(--muted));
+  white-space: nowrap;
+}
+.dex-plan > li.dx-card .dx-badge img { width: 12px; height: 12px; object-fit: contain; }
+
+/* ---------- ⑲ 小节标题右边的读数允许折行（稀有道具那行太长，会被裁掉） ---------- */
+.dx-sec, .fm-sec, .nry-sub-h { flex-wrap: wrap; }
+.dx-sec > span, .fm-sec > span, .nry-sub-h > span {
+  margin-left: auto;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+/* ---------- ⑳ 状态条右边那句「现在在干什么」为空时不留空胶囊 ---------- */
+.run > .rt:empty { display: none; }
+
+/* ---------- ㉑ 传说追踪：地区分组是标题，不是一行数据 ---------- */
+.leg-list > li.leg-grp {
+  border: 0;
+  border-left: 0;
+  background: none;
+  padding: 6px 2px 0;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--faint);
+  letter-spacing: .3px;
+}
+.leg-list > li.leg-grp:hover { border-color: transparent; }
+/* 传说名单每行本身就是一张选择卡（自带圆点 + 状态），别再套一层左色条 */
+.leg-list > li:not(.leg-grp) { border-left-width: 1px; }
+.leg-list > li.on { border-color: var(--pk-orange); background: var(--pk-orange-wash); }
+
+/* ---------- ㉒ 「说明」折叠：解释性长句收进抽屉，主路径只留功能 ---------- */
+.fx-note { order: 90; border-style: dashed; background: transparent; }
+.fx-note[open] { background: var(--pk-surface-2); }
+.fx-note > summary { color: var(--faint); font-weight: 700; }
+.fx-note .fx-fold-body > .pane-hint {
+  order: 0;
+  margin: 0;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.55;
+}
+.fx-note .fx-fold-body > .pane-hint + .pane-hint { margin-top: 6px; }
+
+/* ---------- ㉓ 培育屋并进同一套骨架（v1.136） ----------
+   培育屋在 v1.133 就是「总览条 → 屋里现在这样 → 托管 → 三个折叠」，
+   跟这一版给其余卡片定的骨架本来就是同一套。这里只把外观对齐：
+   间距交给 pane-body 的 gap，状态标签换成跟其余卡同款的胶囊，
+   三个折叠与「设置 / 说明」折叠长得一模一样。
+   结构与判定一个字不动。 */
+#pane-nursery > .pane-body > .nry-hero,
+#pane-nursery > .pane-body > .nry-card { margin: 0; }
+#pane-nursery > .pane-body > .nry-fold { margin: 0; }
+
+/* 状态标签：跟 .run > .rst 同一颗胶囊（点 + 字），一眼认得出是同一套 */
+.nry-hero-h .rst {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--pk-surface-line);
+  background: var(--pk-surface);
+  font-size: 11px;
+}
+.nry-hero[data-tone="on"] .nry-hero-h .rst {
+  color: var(--green); border-color: var(--run-on-line); background: var(--run-on-wash);
+}
+.nry-hero[data-tone="wait"] .nry-hero-h .rst {
+  color: var(--pk-orange-deep); border-color: var(--pk-orange-line); background: var(--pk-orange-wash);
+}
+.nry-hero[data-tone="err"] .nry-hero-h .rst {
+  color: var(--danger); border-color: var(--danger-line); background: var(--risk-wash);
+}
+.nry-hero[data-tone="off"] .nry-hero-h .rst { color: var(--faint); }
+/* 那句话跟在胶囊后面，不再整行另起 */
+.nry-hero-h { align-items: center; }
+.nry-hero-h .rt {
+  flex: 1 1 120px;
+  margin-top: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+
+/* 折叠：与「设置 / 说明」折叠同款骨头 */
+#pane-nursery .nry-fold { background: var(--pk-surface-2); }
+#pane-nursery .nry-fold > summary { padding: 9px 11px; border-radius: var(--pk-r-md); }
+#pane-nursery .nry-fold[open] > summary { border-radius: var(--pk-r-md) var(--pk-r-md) 0 0; }
+#pane-nursery .nry-fold-body { padding: 8px 9px 9px; }
+#pane-nursery .nry-fold-body > .nry-sub-h:first-child { margin-top: 0; }
+#pane-nursery .nry-add { margin: 0; }
+
+/* 屋里那两行（号位 / 蛋位）与其余卡的「一行一卡」同款 */
+#pane-nursery .nry-slot,
+#pane-nursery .nry-egg { border-radius: var(--pk-r-md); }
+
+/* ---------- ㉖ v1.137：托管从「一整块卡片」改成折叠 ----------
+   玩家要求：「托管功能也加个折叠展开，移动到预测下面一栏」。
+   DOM 上它已经是 <details class="nry-fold nry-lists">，排在 #nry-pred 后面，
+   这里只把里面那一叠（状态条 / 分段页签 / 两份名单 / 添加 / 起停 / 说明行）
+   的间距改成 fold 体内的统一节奏 —— 原来那些 margin 是按「卡片里堆区块」量出来的，
+   搬进 fold-body 后会把第一行顶低、末行留白。 */
+#pane-nursery #pency-block > .nry-fold-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 9px 9px 10px;
+}
+#pane-nursery #pency-block > .nry-fold-body > * { margin: 0; }
+
+/* ---------- ㉔ 三颗按钮的卡（图鉴）：主键独占一行，刷新 / 停止并排在下面 ---------- */
+#pane-dex .ug-btns { display: flex; flex-wrap: wrap; }
+#pane-dex .ug-btns > .ug-btn { flex: 1 1 calc(50% - 4px); width: auto; }
+#pane-dex .ug-btns > #dex-now { flex: 1 0 100%; order: -1; }
+
+/* ---------- ㉗ v1.138：把红框那一组（开始捕捉 / 刷新清单 / 停止 + 三种模式）
+ * 从卡片顶部挪到「设置」折叠正上方一栏。只改视觉顺序，DOM / JS 一行不动。
+ * 原来的 order 2 / 3 在这两张卡上被这里覆盖；其它卡仍是「主操作紧跟状态条」。 */
+#pane-dex .ug-btns { order: 28; }
+#pane-dex #dex-mode { order: 29; }
+
+/* ---------- ㉕ 空态统一：一行虚线框，不再有的实底有的虚线 ---------- */
+.fm-tally > li.empty,
+.fm-logs > li.empty,
+.ug-slots > li.empty { border-style: dashed; background: transparent; }
+
+/* ---------- ⑭ 事件日志卡 ---------- */
+section.logs {
+  border-radius: var(--pk-r-lg);
+  border: 1px solid var(--pk-surface-line);
+  background: var(--pk-surface);
+  box-shadow: var(--pk-surface-shadow);
+  padding: 10px 12px 12px;
+}
+
+/* ---------- v1.144：检测更新卡（v1.146 起更新源内置，地址输入框已删） ---------- */
+
+#pane-update .ug-btns { margin-top: 6px; }
+
+#pane-update .upd-auto {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+#pane-update .upd-auto input {
+  accent-color: var(--gold);
+  margin: 0;
+  flex: none;
+}
+
+#pane-update .pane-hint { margin-top: 6px; word-break: break-all; }
+
+/* v1.151：两颗键都常显（不按设备藏），所以高亮改成跟「能不能点」走：
+ * 有新版本（没 disabled）时上绿色主键样式，没新版本就退回普通灰键，不误导。 */
+#upd-apply:not([disabled]) {
+  background: linear-gradient(180deg, rgba(61, 220, 132, .22), rgba(61, 220, 132, .1));
+  border-color: rgba(61, 220, 132, .45);
+  color: var(--green);
+  font-weight: 700;
+}
+/* v1.150：「下载新版本压缩包」—— 想自己留一份包 / 自己导入时用。 */
+#upd-zip:not([disabled]) {
+  border-color: rgba(61, 220, 132, .45);
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* ---------- v1.146：发现新版本的绿字提示 ---------- */
+/* 卡片标题行右侧的徽标：有新版本时上绿字 */
+#brief-update.new-ver {
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* 面板顶部（连接提示那条下面）的绿色横幅 */
+.upd-banner {
+  background: rgba(61, 220, 132, .12);
+  border: 1px solid rgba(61, 220, 132, .4);
+  color: var(--green);
+}
+.upd-banner[hidden] { display: none; }
+
+/* ---------- v1.181：游戏页脚本没响应的一键修复条（橙底横幅 + 刷新按钮） ---------- */
+.fix-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 122, 69, .12);
+  border: 1px solid rgba(255, 122, 69, .45);
+  color: var(--warn, #ffa06a);
+  font-weight: 700;
+}
+.fix-banner[hidden] { display: none; }
+.fix-banner span {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.fix-banner button {
+  flex: none;
+  padding: 5px 12px;
+  font-size: 11.5px;
+  font-weight: 800;
+  border-radius: 999px;
+  background: var(--gold-solid, #f0a63c);
+  border-color: var(--gold-solid, #f0a63c);
+  color: #201408;
+}
+
+/* ---------- v1.156：图鉴捕捉地区选择 + 独立「特殊捕捉」 ---------- */
+.dx-region-row {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0 0 8px; padding: 6px 8px;
+  border: 1px solid var(--pk-surface-line); border-radius: 12px;
+  background: var(--pk-surface-2);
+}
+.dx-region-row label { flex: none; font-size: 11px; font-weight: 800; color: var(--muted); }
+.dx-region-row select {
+  flex: 1 1 auto; min-width: 0; padding: 4px 6px;
+  border: 1px solid var(--pk-surface-line); border-radius: 8px;
+  background: var(--sunken); color: var(--text); font-size: 11.5px;
+}
+.dx-region-row select:disabled { cursor: not-allowed; opacity: .6; }
+#pane-special .dx-sec:first-of-type { margin-top: 4px; }
+#pane-special .ug-note:empty,
+#pane-special .dx-rotom:empty { display: none; }
+
+/* ---------- v1.156：地区缺口 = 地区选择（可点卡片） + 输入框并入模式卡 ---------- */
+.dx-gaps li.gp { cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+.dx-gaps li.gp:hover { border-color: var(--pk-orange-line); background: var(--pk-orange-wash); }
+.dx-gaps li.gp.on {
+  border-color: var(--pk-orange); background: var(--pk-orange-wash);
+  box-shadow: 0 0 0 1px var(--pk-orange-line) inset;
+}
+.dx-gaps li.gp.on .gp-hd span { color: var(--pk-orange); font-weight: 800; }
+.dx-gaps li.gp.full { cursor: default; opacity: .55; }
+.dx-gaps li.gp.full:hover { border-color: var(--line); background: var(--sunken); }
+.dx-gaps.locked li.gp { cursor: default; }
+.dx-gaps.locked li.gp:hover { border-color: var(--line); background: var(--sunken); }
+#pane-dex .farm-pick .dex-target-row { display: flex; margin: 7px 0 3px; }
+#pane-dex .farm-pick .dex-resolve {
+  display: block; margin: 0 0 2px; padding: 0;
+  border: 0; background: none; font-size: 10px; color: var(--faint);
+}
+#pane-dex .farm-pick .dex-target-row[hidden],
+#pane-dex .farm-pick .dex-resolve[hidden] { display: none; }
+
+/* ---------- v1.157：洛托姆形态折叠 + 特殊相遇栏 ---------- */
+#sp-rotom-fold > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+#sp-rotom-fold > summary span {
+  flex: 1 1 auto; min-width: 0; text-align: right;
+  font-size: 10px; font-weight: 500; color: var(--faint);
+}
+/* v1.158：状态汇总行 + 刷新 / 开始 / 停止 按钮挪到「说明」上方 ——
+ * 两张清单（特殊相遇 / 洛托姆形态）先列完，再给操作区，最后才是说明折叠。
+ * .fx-fold 全局 order:30 会把洛托姆折叠推到按钮之后，这里用更高优先级把它
+ * 拉回清单和按钮之间；按钮与汇总行压到说明（order:90）的正上方。 */
+#pane-special > .pane-body > #sp-rotom-fold { order: 20; }
+#pane-special > .pane-body > #sp-note,
+#pane-special > .pane-body > .ug-btns { order: 80; }
+.dx-rotom-list li.dx-card.st-item { border-left-color: var(--warn); }
+.dx-rotom-list li.dx-card.st-item .dx-badge {
+  border-color: var(--warn) !important; color: var(--warn) !important;
+}
+
+/* ---------- v1.176:路闪(野外闪光)预测 ----------
+ * 状态栏照游戏样式:「下一颗闪光」「当前 K」两格;
+ * 名单照「化石闪光线报」的逐行样式:左「再过 N 场 k= X →」右加成徽章。
+ * 三档(无 / 一种 / 两种同时)命中合并成一条清单,最近一颗淡绿底。 */
+.rs-stat { display:flex; gap:9px; margin:9px 0 7px; }
+.rs-stat-box { flex:1 1 0; min-width:0; padding:8px 10px 7px; border:1px solid var(--pk-surface-line);
+  border-radius:10px; background:var(--pk-surface-2); }
+.rs-stat-box small { display:block; font-size:10px; font-weight:700; color:var(--muted); }
+.rs-stat-box b { display:block; margin:3px 0 2px; font-size:15px; font-weight:900; color:var(--text);
+  font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.rs-stat-box span { display:block; font-size:9.5px; line-height:1.4; color:var(--faint); overflow-wrap:anywhere; }
+.rs-stat-next { border-color:rgba(58,190,158,.42); background:rgba(58,190,158,.09); }
+.rs-stat-next b { color:#2ea868; }
+.rs-stat-next span { color:rgba(46,168,104,.85); }
+[data-theme="dark"] .rs-stat-next { border-color:rgba(94,225,187,.4); background:rgba(94,225,187,.1); }
+[data-theme="dark"] .rs-stat-next b { color:#5ee2bb; }
+[data-theme="dark"] .rs-stat-next span { color:rgba(94,225,187,.8); }
+
+.rs-sum { margin:0 0 8px; font-size:11px; line-height:1.5; color:var(--muted); font-variant-numeric:tabular-nums; }
+.rs-list { list-style:none; padding:0; margin:8px 0; max-height:900px; overflow-y:auto;
+  border:1px solid var(--line); border-radius:8px; }
+.rs-list .rs-empty { padding:14px 9px; font-size:12px; text-align:center; color:var(--muted); }
+.rs-row { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 9px;
+  border-bottom:1px solid var(--row-line); font-size:11px; }
+.rs-row:last-child { border-bottom:0; }
+.rs-row.next { background:rgba(58,190,158,.1); }
+[data-theme="dark"] .rs-row.next { background:rgba(94,225,187,.1); }
+.rs-row-l { min-width:0; flex:1 1 auto; color:var(--text-soft); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.rs-row-l b { color:var(--text); font-size:12px; font-weight:800; }
+.rs-row-l i { font-style:normal; color:var(--faint); }
+.rs-row .rs-arrow { font-style:normal; color:var(--faint); margin-left:2px; }
+.rs-row.next .rs-row-l b { color:#2ea868; }
+[data-theme="dark"] .rs-row.next .rs-row-l b { color:#5ee2bb; }
+.rs-row-r { flex:none; display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap;
+  gap:3px; max-width:48%; }
+.rs-row-r small { font-size:9px; color:var(--faint); }
+.rs-badge { display:inline-block; font-style:normal; font-size:9.5px; font-weight:700;
+  padding:1px 5px; border-radius:8px; white-space:nowrap; border:1px solid var(--line); color:var(--muted); }
+.rs-badge.b0 { color:#2ea868; border-color:rgba(46,168,104,.42); background:rgba(46,168,104,.1); }
+.rs-badge.b1 { color:var(--pk-orange-deep); border-color:var(--pk-orange-line); background:var(--pk-orange-wash); }
+.rs-badge.b2 { color:var(--blue); border-color:var(--blue-line); background:var(--pk-surface-2); }
+.rs-badge.b3 { color:#a15fc8; border-color:rgba(161,95,200,.42); background:rgba(161,95,200,.1); }
+[data-theme="dark"] .rs-badge.b0 { color:#5ee2bb; border-color:rgba(94,225,187,.4); background:rgba(94,225,187,.1); }
+[data-theme="dark"] .rs-badge.b3 { color:#d292f7; border-color:rgba(210,146,247,.42); background:rgba(210,146,247,.1); }
+
+/* v1.177:指定路闪捕捉 */
+/* v1.187:路闪面板里的目标宝可梦卡 —— 外观与「图鉴捕捉」清单的卡片一致,
+ * 但要压住 .dex-plan 的通用行样式(那套是 flex 单行列表),这里按卡片重排。 */
+.rhunt-card-list { max-height:none; overflow:visible; margin:7px 0 2px; }
+.rhunt-card-list li.dx-card { display:block; padding:7px 8px; margin-bottom:0;
+  border-radius:8px; }
+.rhunt-card-list .dx-name { display:flex; align-items:center; gap:3px; }
+.rhunt-card-list .dx-name small { margin-left:2px; }
+.rhunt-card-list .dx-head { align-items:center; }
+.rhunt-card-list .dx-where { margin-top:4px; }
+
+.rhunt { margin:10px 0 4px; padding:9px; border:1px solid var(--pk-orange-line, var(--line));
+  border-radius:9px; background:var(--pk-orange-wash, var(--panel)); }
+.rhunt-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:7px; }
+.rhunt-head b { font-size:12px; color:var(--text); }
+.rhunt-badge { font-size:10px; font-weight:700; padding:1px 7px; border-radius:8px;
+  color:var(--muted); border:1px solid var(--line); background:var(--panel); }
+.rhunt-badge.on { color:#2ea868; border-color:rgba(46,168,104,.45); background:rgba(46,168,104,.1); }
+.rhunt-badge.busy { color:var(--pk-orange-deep); border-color:var(--pk-orange-line); background:var(--panel); }
+.rhunt-badge.won { color:#a15fc8; border-color:rgba(161,95,200,.45); background:rgba(161,95,200,.12); }
+[data-theme="dark"] .rhunt-badge.on { color:#5ee2bb; border-color:rgba(94,225,187,.4); background:rgba(94,225,187,.1); }
+[data-theme="dark"] .rhunt-badge.won { color:#d292f7; border-color:rgba(210,146,247,.42); background:rgba(210,146,247,.12); }
+.rhunt-row { display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end; }
+.rhunt-row label { flex:1 1 auto; min-width:0; font-size:10.5px; color:var(--muted); display:flex; flex-direction:column; gap:3px; }
+.rhunt-row label:last-child { flex:0 0 82px; }
+.rhunt-row input, .rhunt-row select { width:100%; box-sizing:border-box; padding:5px 7px; font-size:11.5px;
+  color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:6px; }
+.rhunt-status { margin:8px 0 2px; font-size:11px; line-height:1.5; color:var(--text-soft);
+  font-variant-numeric:tabular-nums; }
+.rhunt-trace { margin:4px 0 6px; display:flex; flex-wrap:wrap; gap:4px; }
+.rhunt-trace span { font-size:10px; color:var(--muted); padding:2px 6px; border-radius:6px;
+  border:1px solid var(--line); background:var(--panel); font-variant-numeric:tabular-nums; }
+.rhunt-trace span b { color:var(--text); }
+.rhunt-loot { margin:6px 0; padding:8px; border-radius:8px; border:1px solid rgba(161,95,200,.45);
+  background:rgba(161,95,200,.1); font-size:11px; line-height:1.6; }
+.rhunt-loot[hidden] { display:none; }
+.rhunt-loot b { color:#a15fc8; }
+[data-theme="dark"] .rhunt-loot b { color:#d292f7; }
+.rhunt-loot .rl-sub { color:var(--muted); font-size:10px; }
+.rhunt-hint { margin:8px 0 0; font-size:10px; line-height:1.5; }
+
+/* ===== v1.179 路闪辅助:自适应草丛定位 + 路闪提前暂停 ===== */
+.rgear-plan { margin:6px 0; padding:7px 8px; border-radius:8px; font-size:10.5px; line-height:1.6;
+  border:1px dashed var(--pk-orange-line, var(--line)); background:var(--panel);
+  color:var(--text-soft); font-variant-numeric:tabular-nums; }
+.rgear-plan[hidden] { display:none; }
+.rgear-plan b { color:var(--text); }
+.rgear-plan .rp-row { display:flex; flex-wrap:wrap; gap:4px; margin-top:4px; }
+.rgear-plan .rp-row span { font-size:9.5px; padding:2px 6px; border-radius:6px;
+  border:1px solid var(--line); background:var(--bg); color:var(--muted); }
+.rgear-plan .rp-row span.cur { color:var(--pk-orange-deep); border-color:var(--pk-orange-line);
+  background:rgba(255,122,69,.1); font-weight:700; }
+
+/* v1.187:子面板改用与主面板同一套主题色,不再单独一套紫色 ——
+ * 整个路闪区(捕捉 / 提前暂停)现在是一个视觉整体,跟「未捕捉清单」那类卡片一致。 */
+.rgear { margin:11px 0 0; padding:9px; border:1px solid var(--line); border-radius:9px;
+  background:var(--sunken); }
+.rgear-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:7px; }
+.rgear-head b { font-size:12px; color:var(--text); }
+.rgear-row { display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end; margin-bottom:6px; }
+.rgear-row label { flex:1 1 auto; min-width:0; font-size:10.5px; color:var(--muted);
+  display:flex; flex-direction:column; gap:3px; }
+.rgear-row label:last-child { flex:0 0 92px; }
+.rgear-row select { width:100%; box-sizing:border-box; padding:5px 7px; font-size:11.5px;
+  border:1px solid var(--line); border-radius:7px; background:var(--bg); color:var(--text); }
+.rgear-chk { flex-direction:row; align-items:center; gap:6px; font-size:10.5px; line-height:1.5;
+  color:var(--text-soft); }
+.rgear-chk input { flex:0 0 auto; margin:0; }
+
+/* 页面上的「即将路闪」提示条(挂在游戏 #toasts 里) */
+.pcg-roadgear-toast { padding:9px 12px; border-radius:10px; font-size:12px; line-height:1.55;
+  color:#4a1d00; background:linear-gradient(135deg,#ffd76a,#ff9a45);
+  border:1px solid rgba(122,68,0,.35); box-shadow:0 8px 22px rgba(0,0,0,.28); }
+.pcg-roadgear-toast b { display:block; font-size:12.5px; margin-bottom:2px; }
+.pcg-roadgear-toast span { display:block; font-size:10.5px; opacity:.85; }
